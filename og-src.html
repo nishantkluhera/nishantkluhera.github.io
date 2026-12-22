@@ -2,15 +2,21 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-  <meta name="robots" content="noindex" />
+    <meta name="robots" content="noindex" />
+    <title>Kernel Panic — social card</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;700&family=Permanent+Marker&display=swap"
     />
-    <link rel="stylesheet" href="/style.css" />
     <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
       html,
       body {
         width: 1200px;
@@ -18,92 +24,300 @@
         overflow: hidden;
       }
 
-      .og {
+      body {
+        background: #f3ead6;
+        color: #16130f;
+        font-family: "Inter", system-ui, sans-serif;
+        position: relative;
+      }
+
+      .wash {
+        position: absolute;
+        filter: blur(60px);
+        mix-blend-mode: multiply;
+      }
+      .w1 {
+        width: 560px;
+        height: 460px;
+        top: -140px;
+        left: -120px;
+        background: radial-gradient(
+          circle,
+          rgba(232, 29, 118, 0.42),
+          rgba(232, 29, 118, 0) 70%
+        );
+      }
+      .w2 {
+        width: 520px;
+        height: 420px;
+        bottom: -160px;
+        right: -80px;
+        background: radial-gradient(
+          circle,
+          rgba(15, 178, 207, 0.4),
+          rgba(15, 178, 207, 0) 70%
+        );
+      }
+      .w3 {
+        width: 420px;
+        height: 360px;
+        top: 300px;
+        right: 220px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 210, 31, 0.5),
+          rgba(255, 210, 31, 0) 72%
+        );
+      }
+
+      .grain {
+        position: absolute;
+        inset: 0;
+        opacity: 0.4;
+        mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        background-size: 170px 170px;
+      }
+
+      .sheet {
         position: relative;
         width: 1200px;
         height: 630px;
-        padding: 50px 64px 40px;
+        padding: 40px 52px;
+        display: flex;
+        gap: 40px;
+      }
+
+      .left {
+        width: 700px;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
-        overflow: hidden;
-        background: var(--paper);
+        align-items: flex-start;
+        align-self: stretch;
       }
 
-      .og-top {
+      .kicker {
+        display: inline-block;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        background: #ffd21f;
+        border: 3px solid #16130f;
+        padding: 8px 14px;
+        transform: rotate(-2deg);
+        box-shadow: 5px 5px 0 #16130f;
+        margin-bottom: 22px;
+      }
+
+      .masthead {
         display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        border-bottom: 1px solid var(--ink);
-        padding-bottom: 10px;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        margin-bottom: 10px;
+      }
+      .word {
+        display: inline-flex;
+        gap: 4px;
+        align-items: flex-end;
+      }
+      .word i {
+        font-style: normal;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 84px;
+        line-height: 0.92;
+        text-transform: uppercase;
+        background: #f3ead6;
+        border: 3px solid #16130f;
+        padding: 2px 7px 7px;
+        box-shadow: 5px 5px 0 var(--t);
       }
 
-      .og-name {
-        font-family: var(--font-display);
-        font-size: 86px;
-        line-height: 0.95;
-        letter-spacing: -0.035em;
-        font-variation-settings:
-          "SOFT" 24,
-          "WONK" 1,
-          "opsz" 144;
-        margin-top: 20px;
+      .scribble {
+        font-family: "Permanent Marker", cursive;
+        font-size: 20px;
+        color: #a80f52;
+        transform: rotate(-1.6deg);
+        margin-bottom: 14px;
       }
 
-      .og-deck {
-        font-family: var(--font-display);
-        font-size: 27px;
-        line-height: 1.36;
-        color: var(--ink-2);
-        font-variation-settings:
-          "SOFT" 45,
-          "opsz" 20;
-        max-width: 700px;
+      .hook {
+        font-family: "Archivo Black", sans-serif;
+        font-size: 43px;
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      .hook em {
+        font-style: normal;
+        color: #de3a1b;
+      }
+
+      .byline {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: #6d6455;
+        border-top: 2px dashed #cbbfa1;
+        padding-top: 12px;
+        margin-top: auto;
+        align-self: stretch;
+      }
+      .byline b {
+        color: #16130f;
+      }
+
+      .poster {
+        position: relative;
+        width: 356px;
+        align-self: flex-start;
+        background: #ece0c5;
+        border: 3px solid #16130f;
+        box-shadow: 8px 8px 0 #16130f;
+        padding: 22px 20px 18px;
         margin-top: 16px;
       }
-
-      .og-deck em {
-        color: var(--accent);
-        font-style: italic;
+      .poster::before {
+        content: "";
+        position: absolute;
+        top: -13px;
+        left: 50%;
+        width: 108px;
+        height: 26px;
+        transform: translateX(-50%) rotate(-2.4deg);
+        background: rgba(255, 252, 240, 0.62);
+        border-left: 1px solid rgba(22, 19, 15, 0.08);
+        border-right: 1px solid rgba(22, 19, 15, 0.08);
       }
-
-      .og-foot {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        border-top: 1px solid var(--rule);
-        padding-top: 14px;
+      .halftone {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.16;
+        background-image: radial-gradient(#16130f 1.15px, transparent 1.3px);
+        background-size: 5px 5px;
+        -webkit-mask-image: radial-gradient(
+          circle at 50% 100%,
+          #000 8%,
+          transparent 72%
+        );
+        mask-image: radial-gradient(
+          circle at 50% 100%,
+          #000 8%,
+          transparent 72%
+        );
+      }
+      .stamp {
+        display: inline-block;
+        position: relative;
+        z-index: 2;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+        color: #a52b13;
+        border: 2.5px solid #a52b13;
+        padding: 3px 8px;
+        transform: rotate(-4deg);
+        margin-bottom: 12px;
+      }
+      .num {
+        position: relative;
+        z-index: 2;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 104px;
+        line-height: 0.86;
+        letter-spacing: -0.03em;
+        margin-bottom: 6px;
+      }
+      .label {
+        position: relative;
+        z-index: 2;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        line-height: 1.5;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: #3a342a;
+        margin-bottom: 14px;
+      }
+      .stats {
+        position: relative;
+        z-index: 2;
+        border-top: 2px dashed #cbbfa1;
+        padding-top: 12px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: #6d6455;
+        display: grid;
+        gap: 6px;
+      }
+      .stats b {
+        font-family: "Archivo Black", sans-serif;
+        font-size: 18px;
+        color: #a80f52;
+        margin-right: 6px;
+      }
+      .note {
+        position: relative;
+        z-index: 2;
+        font-family: "Permanent Marker", cursive;
+        font-size: 15px;
+        color: #0a6b7d;
+        transform: rotate(-1.5deg);
+        margin-top: 14px;
       }
     </style>
   </head>
 
   <body>
-    <div class="paper-tooth" aria-hidden="true"></div>
-    <div class="og">
-      <div
-        class="cover-ornament"
-        style="top: -250px; right: -210px; opacity: 0.42"
-      ></div>
+    <span class="wash w1"></span>
+    <span class="wash w2"></span>
+    <span class="wash w3"></span>
+    <span class="grain"></span>
 
-      <div>
-        <div class="og-top">
-          <span class="wordmark" style="font-size: 34px">The&nbsp;Kernel</span>
-          <span class="masthead-issue"
-            >Issue&nbsp;01 &middot; Winter&nbsp;2027</span
-          >
+    <div class="sheet">
+      <div class="left">
+        <p class="kicker">Issue #1 · Winter &rsquo;27</p>
+
+        <div class="masthead">
+          <span class="word">
+            <i style="--t: #e81d76">K</i><i style="--t: #0fb2cf">E</i
+            ><i style="--t: #ffd21f">R</i><i style="--t: #16130f">N</i
+            ><i style="--t: #0fb2cf">E</i><i style="--t: #e81d76">L</i>
+          </span>
+          <span class="word">
+            <i style="--t: #16130f">P</i><i style="--t: #ffd21f">A</i
+            ><i style="--t: #e81d76">N</i><i style="--t: #0fb2cf">I</i
+            ><i style="--t: #16130f">C</i>
+          </span>
         </div>
-        <div class="og-name">Nishant Luhera</div>
-        <div class="og-deck">
-          Co-founder at MershLab. Writes inference kernels by hand &mdash; and
-          runs a <em>35B mixture of experts on a single 24&nbsp;GB GPU.</em>
-        </div>
+
+        <p class="scribble">a zine about the layer below the stack</p>
+
+        <p class="hook">35 billion parameters.<br /><em>One 24 GB card.</em></p>
+
+        <p class="byline"><b>Nishant Luhera</b> · co-founder, MershLab</p>
       </div>
 
-      <div class="og-foot">
-        <span class="cover-story-tag" style="margin: 0"
-          >Cover story &mdash; why I write my own kernels</span
-        >
-        <span class="masthead-issue">nishantkluhera.github.io</span>
+      <div class="poster">
+        <span class="halftone"></span>
+        <p class="stamp">Measured, not described</p>
+        <p class="num">35B</p>
+        <p class="label">
+          mixture of experts, resident on a<br />single 24&nbsp;GB NVIDIA L4
+        </p>
+        <div class="stats">
+          <span><b>2.04&times;</b> FP8A16 kernel</span>
+          <span><b>31%</b> of the 4-bit gap cut</span>
+        </div>
+        <p class="note">AtlasInfer 3.0 →</p>
       </div>
     </div>
   </body>

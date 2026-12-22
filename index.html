@@ -3,21 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>The Kernel — Nishant Luhera</title>
+    <title>Kernel Panic — a zine by Nishant Luhera</title>
 
     <!-- Apply the saved edition before first paint, and gate scroll-reveal so
-         content is visible if JS is disabled. -->
+       content is visible if JS is disabled. -->
     <script>
       (function () {
         var d = document.documentElement;
         d.classList.add("js");
         try {
-          // 'night' is the dark edition. Older sessions stored 'dark'.
           var t = localStorage.getItem("theme");
           if (t === "night" || t === "dark") d.classList.add("night");
         } catch (e) {}
-        // Failsafe: if the main script never initializes, still resolve the
-        // cover entrance and reveal all content so nothing stays hidden.
         window.addEventListener("load", function () {
           setTimeout(function () {
             d.classList.add("ready");
@@ -31,53 +28,51 @@
       })();
     </script>
 
-    <!-- Meta tags for SEO -->
     <meta
       name="description"
-      content="The Kernel is a one-man magazine by Nishant Luhera, co-founder at MershLab and systems engineer. Cover story: why he writes his own inference kernels. Also inside: a quantization engine that beats bitsandbytes on NF4 perplexity."
+      content="Kernel Panic is a zine by Nishant Luhera, co-founder at MershLab — on writing inference kernels by hand, running a 35B model on one 24 GB GPU, and shipping AI products that have to prove what they did."
     />
     <meta
       name="keywords"
-      content="Nishant Luhera, co-founder at MershLab and systems engineer, LLM inference, quantization, Triton, CUDA, PyTorch, post-training, MershLab, Saturday, MershTrust, AtlasInfer, CitePulse, CodeQuorum, Gurgaon"
+      content="Nishant Luhera, systems engineer, LLM inference, quantization, Triton, CUDA, PyTorch, post-training, MershLab, Saturday, MershTrust, AtlasInfer, CitePulse, CodeQuorum, Gurgaon"
     />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#f2ece0" />
+    <meta name="theme-color" content="#f3ead6" />
     <link rel="canonical" href="https://nishantkluhera.github.io/" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%226%22 fill=%22%23191712%22/><text y=%2270%22 x=%2250%22 font-size=%2258%22 font-family=%22Georgia,serif%22 font-weight=%22bold%22 fill=%22%23f2ece0%22 text-anchor=%22middle%22>K</text></svg>"
-    />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://nishantkluhera.github.io/" />
-    <meta property="og:title" content="The Kernel — Nishant Luhera" />
+    <meta
+      property="og:title"
+      content="Kernel Panic — a zine by Nishant Luhera"
+    />
     <meta
       property="og:description"
-      content="A one-man magazine about the layer below the stack. Cover story: a 35B mixture of experts running on a single 24 GB GPU."
+      content="35 billion parameters on one 24 GB card. A zine about the layer below the stack, photocopied at 3am."
     />
     <meta
       property="og:image"
       content="https://nishantkluhera.github.io/og-image.png"
     />
 
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://nishantkluhera.github.io/" />
-    <meta name="twitter:title" content="The Kernel — Nishant Luhera" />
+    <meta
+      name="twitter:title"
+      content="Kernel Panic — a zine by Nishant Luhera"
+    />
     <meta
       name="twitter:description"
-      content="A one-man magazine about the layer below the stack. Cover story: a 35B mixture of experts running on a single 24 GB GPU."
+      content="35 billion parameters on one 24 GB card. A zine about the layer below the stack, photocopied at 3am."
     />
     <meta
       name="twitter:image"
       content="https://nishantkluhera.github.io/og-image.png"
     />
 
-    <!-- Structured data for search engines (Person schema) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -85,7 +80,8 @@
         "name": "Nishant Luhera",
         "url": "https://nishantkluhera.github.io/",
         "image": "https://nishantkluhera.github.io/og-image.png",
-        "jobTitle": "Systems Engineer",
+        "jobTitle": "Co-Founder & Founding Engineer",
+        "worksFor": { "@type": "Organization", "name": "MershLab" },
         "description": "Systems engineer working on LLM inference, quantization and developer tools.",
         "alumniOf": {
           "@type": "CollegeOrUniversity",
@@ -97,6 +93,7 @@
           "PyTorch",
           "Triton",
           "CUDA",
+          "Post-training",
           "TypeScript",
           "Distributed Systems",
           "Developer Tools"
@@ -104,1313 +101,957 @@
       }
     </script>
 
-    <!-- Fonts (preconnect + non-blocking load, faster than CSS @import) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Permanent+Marker&display=swap"
     />
 
-    <!-- Stylesheet -->
     <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
     <a href="#hero" class="skip-link">Skip to content</a>
 
-    <!-- Reading progress: a printer's hairline across the top -->
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="paper-grain" aria-hidden="true"></div>
 
-    <!-- Paper tooth: fine fibre texture over the whole sheet -->
-    <div class="paper-tooth" aria-hidden="true"></div>
+    <!-- Marginalia: watercolour blooms that sit behind the whole sheet -->
+    <div class="washes" aria-hidden="true">
+      <span class="wash w1"></span>
+      <span class="wash w2"></span>
+      <span class="wash w3"></span>
+      <span class="wash w4"></span>
+    </div>
 
-    <!-- Masthead -->
-    <header class="masthead">
-      <div class="container">
-        <div class="masthead-top">
-          <a
-            href="#hero"
-            class="wordmark"
-            aria-label="The Kernel — back to the cover"
-            >The&nbsp;Kernel</a
+    <!-- ============================ MASTHEAD ============================ -->
+    <header class="bar">
+      <div class="container bar-inner">
+        <a
+          href="#hero"
+          class="bar-mark"
+          aria-label="Kernel Panic — back to the cover"
+          >KP</a
+        >
+        <nav class="nav-links" id="nav-links" aria-label="Contents">
+          <a href="#about" class="nav-link"><span>01</span> Rant</a>
+          <a href="#essay" class="nav-link"><span>02</span> Centerfold</a>
+          <a href="#experience" class="nav-link"><span>03</span> Clippings</a>
+          <a href="#projects" class="nav-link"><span>04</span> Builds</a>
+          <a href="#skills" class="nav-link"><span>05</span> Stencils</a>
+          <a href="#stats" class="nav-link"><span>06</span> Receipts</a>
+          <a href="#contact" class="nav-link"><span>07</span> Tear-off</a>
+        </nav>
+        <div class="bar-actions">
+          <button
+            id="cmdk-trigger"
+            class="chip"
+            aria-label="Open search (Ctrl or Cmd + K)"
           >
-          <p class="masthead-issue">Issue&nbsp;01 &middot; Winter&nbsp;2027</p>
-          <div class="nav-actions">
-            <button
-              id="cmdk-trigger"
-              class="cmdk-trigger"
-              aria-label="Open search (Ctrl or Cmd + K)"
+            <svg
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              stroke="currentColor"
+              stroke-width="2.25"
+              fill="none"
+              aria-hidden="true"
             >
-              <svg
-                viewBox="0 0 24 24"
-                width="15"
-                height="15"
-                stroke="currentColor"
-                stroke-width="1.75"
-                fill="none"
-                aria-hidden="true"
-              >
-                <circle cx="11" cy="11" r="7"></circle>
-                <line x1="20" y1="20" x2="16" y2="16"></line>
-              </svg>
-              <span>Search</span>
-              <kbd>&#8984;K</kbd>
-            </button>
-            <button
-              id="theme-toggle"
-              class="theme-btn"
-              aria-label="Switch edition"
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16" y2="16"></line>
+            </svg>
+            <span>Find</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <button
+            id="theme-toggle"
+            class="chip theme-btn"
+            aria-label="Switch edition"
+          >
+            <!-- icon injected by script.js -->
+          </button>
+          <button
+            id="nav-toggle"
+            class="chip nav-toggle"
+            aria-label="Open contents"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              stroke="currentColor"
+              stroke-width="2.25"
+              fill="none"
+              stroke-linecap="round"
+              aria-hidden="true"
             >
-              <!-- SVG icon injected by script.js -->
-            </button>
-            <button
-              id="nav-toggle"
-              class="nav-toggle"
-              aria-label="Open contents"
-              aria-expanded="false"
-              aria-controls="nav-links"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                width="22"
-                height="22"
-                stroke="currentColor"
-                stroke-width="1.75"
-                fill="none"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <line x1="3" y1="7" x2="21" y2="7"></line>
-                <line x1="3" y1="12" x2="21" y2="12"></line>
-                <line x1="3" y1="17" x2="21" y2="17"></line>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="masthead-rule" aria-hidden="true"></div>
-
-        <div class="masthead-sub">
-          <p class="masthead-byline">Nishant Luhera — systems engineer</p>
-          <p class="masthead-place">Gurgaon, India</p>
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+          </button>
         </div>
       </div>
     </header>
 
-    <!-- Contents: sticky, so a long issue stays navigable -->
-    <div class="contents-bar">
-      <div class="container">
-        <nav class="nav-links" id="nav-links" aria-label="Contents">
-          <a href="#about" class="nav-link"><span>01</span> Letter</a>
-          <a href="#essay" class="nav-link"><span>02</span> Cover Story</a>
-          <a href="#experience" class="nav-link"><span>03</span> Dispatches</a>
-          <a href="#projects" class="nav-link"><span>04</span> Features</a>
-          <a href="#skills" class="nav-link"><span>05</span> Field Notes</a>
-          <a href="#education" class="nav-link"><span>06</span> The Author</a>
-          <a href="#stats" class="nav-link"><span>07</span> Aggregates</a>
-          <a href="#contact" class="nav-link"><span>08</span> Correspondence</a>
-        </nav>
-      </div>
-    </div>
-
     <main class="container">
-      <!-- ============================ COVER ============================ -->
-      <section id="hero" class="cover">
-        <div class="cover-ornament" aria-hidden="true"></div>
-
-        <p class="cover-kicker">
-          <span class="rule-mark"></span>
-          A one-man magazine about the layer below the stack
-        </p>
-
-        <h1 class="cover-title">Nishant Luhera</h1>
-
-        <p class="cover-deck">
-          Systems engineer. Writes inference kernels by hand, and is politely
-          suspicious of anything described as&nbsp;&ldquo;seamless&rdquo;.
-        </p>
-
-        <div class="cover-hairline" aria-hidden="true"></div>
-
-        <div class="cover-lead">
-          <a href="#essay" class="cover-story">
-            <span class="cover-story-tag">Cover story &middot; p.&nbsp;02</span>
-            <span class="cover-story-title">Why I write my own kernels</span>
-            <span class="cover-story-deck">
-              A 35-billion-parameter mixture of experts, running on one
-              24&nbsp;GB GPU &mdash; and why the arithmetic had to be rewritten
-              to make it fit.
-            </span>
-          </a>
-
-          <div class="cover-issue">
-            <p class="cover-issue-head">Also in this issue</p>
-            <ul class="cover-issue-list">
-              <li>
-                <span>03</span> Dispatches — MershLab, Livepeer, IIT Bombay
-              </li>
-              <li>
-                <span>04</span> Features — four builds and a launch this month
-              </li>
-              <li>
-                <span>05</span> Field Notes — the stack, and where each part
-                earned its place
-              </li>
-              <li><span>07</span> Aggregates — the numbers desk</li>
-              <li><span>08</span> Correspondence — situations wanted</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="hero-contact">
-          <a
-            class="contact-item js-email"
-            data-u="nishantkluhera"
-            data-d="gmail.com"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              stroke-width="1.5"
-              fill="none"
-              aria-hidden="true"
-            >
-              <rect x="3" y="5" width="18" height="14" rx="1.5"></rect>
-              <path d="M3 7l9 6 9-6"></path>
-            </svg>
-            <span class="email-text">Email</span>
-          </a>
-          <a
-            href="https://linkedin.com/in/nishantkluhera"
-            target="_blank"
-            rel="noopener"
-            class="contact-item"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              stroke-width="1.5"
-              fill="none"
-              aria-hidden="true"
-            >
-              <rect x="3" y="3" width="18" height="18" rx="1.5"></rect>
-              <line x1="7.5" y1="10" x2="7.5" y2="17"></line>
-              <circle cx="7.5" cy="7" r="0.9" fill="currentColor"></circle>
-              <path d="M11.5 17v-4a2.5 2.5 0 0 1 5 0v4"></path>
-            </svg>
-            LinkedIn
-          </a>
-          <a
-            href="https://github.com/nishantkluhera"
-            target="_blank"
-            rel="noopener"
-            class="contact-item"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              stroke-width="1.5"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M9 19c-4.3 1.3-4.3-2.2-6-2.8m12 5v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.4 4.4 0 0 0-.1-3.3s-1-.3-3.3 1.2a11.4 11.4 0 0 0-6 0C6.7 1.4 5.7 1.7 5.7 1.7a4.4 4.4 0 0 0-.1 3.3A4.7 4.7 0 0 0 4.3 8.2c0 4.7 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"
-              ></path>
-            </svg>
-            GitHub
-          </a>
-          <a
-            href="https://twitter.com/243nishant"
-            target="_blank"
-            rel="noopener"
-            class="contact-item"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              stroke-width="1.5"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M4 4l7.5 9.5L4.5 20h2.2l5.7-5.5L17 20h3l-7.8-9.9L19.4 4h-2.2l-5.2 5L7 4H4z"
-                fill="currentColor"
-                stroke="none"
-              ></path>
-            </svg>
-            Twitter
-          </a>
-        </div>
-
-        <div class="hero-actions">
-          <a
-            href="resume.pdf"
-            target="_blank"
-            rel="noopener"
-            class="btn btn-primary"
-          >
-            Read the r&eacute;sum&eacute; (PDF)
-          </a>
-          <a href="#contact" class="btn btn-secondary">Situations wanted</a>
-        </div>
-
-      </section>
-
-      <!-- ========================= 01 · LETTER ========================= -->
-      <section
-        id="about"
-        class="reveal department"
-        aria-labelledby="about-title"
-      >
-        <div class="dept-margin">
-          <p class="folio">01</p>
-          <p class="kicker">Letter from<br />the editor</p>
-        </div>
-        <div class="dept-body">
-          <h2 class="section-title" id="about-title">The layer below</h2>
-          <p class="deck">
-            I work on the part of the stack you only notice when it&rsquo;s
-            slow.
+      <!-- ============================== COVER ============================== -->
+      <section id="hero" class="flyer">
+        <div class="flyer-left">
+          <p class="sticker issue">
+            Issue&nbsp;#1 · Winter&nbsp;&rsquo;27 · Free — take one
           </p>
 
-          <div class="prose">
-            <p class="dropcap">
-              I&rsquo;m Nishant. I work one layer below where most people stop
-              &mdash; between a model that works in a notebook and a system that
-              survives a customer. Usually that layer is someone else&rsquo;s
-              code: a library, an abstraction, a <code>pip install</code>. I
-              keep reading inside it rather than trusting it, and every so often
-              I write my own.
-            </p>
+          <h1
+            class="masthead"
+            aria-label="Kernel Panic — a zine by Nishant Luhera"
+          >
+            <span class="ransom" aria-hidden="true">
+              <span class="word"
+                ><i style="--r: -3deg; --t: var(--pink)">K</i
+                ><i style="--r: 2deg; --t: var(--cyan)">E</i
+                ><i style="--r: -1.5deg; --t: var(--yellow)">R</i
+                ><i style="--r: 3deg; --t: var(--ink)">N</i
+                ><i style="--r: -2deg; --t: var(--cyan)">E</i
+                ><i style="--r: 1deg; --t: var(--pink)">L</i></span
+              >
+              <span class="word"
+                ><i style="--r: 2.5deg; --t: var(--ink)">P</i
+                ><i style="--r: -2deg; --t: var(--yellow)">A</i
+                ><i style="--r: 1.5deg; --t: var(--pink)">N</i
+                ><i style="--r: -3deg; --t: var(--cyan)">I</i
+                ><i style="--r: 2deg; --t: var(--ink)">C</i></span
+              >
+            </span>
+          </h1>
 
-            <p>
-              That habit has a price and a payoff. AtlasInfer, my quantization
-              engine, started life matching <code>bitsandbytes</code> at INT8 and
-              not much else. Three versions later it runs a 35-billion-parameter
-              mixture of experts on a single 24&nbsp;GB GPU. Both facts are in
-              this issue&rsquo;s <a href="#essay">cover story</a>, because the
-              second one is only worth anything if you admit the first.
-            </p>
+          <p class="scribble">a zine about the layer below the stack</p>
 
-            <p>
-              Since May 2026 I&rsquo;ve been a co-founder and founding engineer
-              at MershLab, an AI research lab, where we have shipped
-              <a href="https://saturday.mershlab.com" target="_blank" rel="noopener">Saturday</a>
-              &mdash; a free, local-first desktop agent &mdash; and
-              <a href="https://mershtrust.com" target="_blank" rel="noopener">MershTrust</a>,
-              which gives every agent decision a receipt anyone can check. Before
-              that I shipped a paid image-inpainting pipeline into
-              Livepeer&rsquo;s decentralised GPU network, and did NLP research at
-              IIT Bombay, where Indic script detection turned out to be
-              considerably harder than the papers suggest. I also run
-              <a href="#projects">CitePulse</a>, an independent B2B SaaS that goes
-              live this month.
-            </p>
+          <p class="flyer-hook">
+            35 billion parameters.<br />
+            <em>One 24&nbsp;GB card.</em>
+          </p>
 
-            <p>
-              I graduated in 2026. I&rsquo;d rather be measured than described.
-            </p>
+          <p class="flyer-deck">
+            Notes from a systems engineer who writes his own inference kernels,
+            ships AI products for a living, and has opinions about the word
+            &ldquo;seamless&rdquo;.
+          </p>
+
+          <p class="byline">
+            <strong>Nishant Luhera</strong> · co-founder, MershLab · Gurgaon, IN
+          </p>
+
+          <div class="flyer-cta">
+            <a href="#about" class="btn btn-primary">Read the rant</a>
+            <a href="#contact" class="btn btn-ghost">Tear off a coupon</a>
           </div>
 
-          <aside class="corrections" aria-label="Corrections">
-            <p class="corrections-head">Corrections</p>
+          <div class="flyer-links">
+            <a
+              class="js-email stamp-link"
+              data-u="nishantkluhera"
+              data-d="gmail.com"
+            >
+              <span class="email-text">Email</span>
+            </a>
+            <a
+              class="stamp-link"
+              href="https://github.com/nishantkluhera"
+              target="_blank"
+              rel="noopener"
+              >GitHub</a
+            >
+            <a
+              class="stamp-link"
+              href="https://linkedin.com/in/nishantkluhera"
+              target="_blank"
+              rel="noopener"
+              >LinkedIn</a
+            >
+            <a
+              class="stamp-link"
+              href="https://twitter.com/243nishant"
+              target="_blank"
+              rel="noopener"
+              >Twitter</a
+            >
+          </div>
+        </div>
+
+        <!-- Taped-in halftone poster -->
+        <div class="flyer-side">
+        <aside class="flyer-poster taped" aria-label="AtlasInfer at a glance">
+          <div class="poster-halftone" aria-hidden="true"></div>
+          <div class="poster-body">
+            <p class="stamp rotate-l">Measured, not described</p>
+            <p class="poster-num" data-count="35" data-suffix="B">0</p>
+            <p class="poster-label">
+              mixture of experts, resident on a single<br />24&nbsp;GB NVIDIA L4
+            </p>
+            <div class="poster-stats">
+              <span
+                ><b data-count="2.04" data-decimals="2" data-suffix="&times;"
+                  >0</b
+                >
+                FP8A16 kernel</span
+              >
+              <span
+                ><b data-count="31" data-suffix="%">0</b> of the 4-bit gap
+                cut</span
+              >
+            </div>
+            <p class="poster-note">AtlasInfer 3.0 · see centerfold →</p>
+          </div>
+          <span class="staple" aria-hidden="true"></span>
+        </aside>
+
+        <aside class="contents taped" aria-label="In this issue">
+          <p class="label">In this issue</p>
+          <ol class="contents-list">
+            <li><a href="#about"><span>01</span> The Rant &mdash; five opinions, printed while annoyed</a></li>
+            <li><a href="#essay"><span>02</span> Centerfold &mdash; AtlasInfer on one 24&nbsp;GB card</a></li>
+            <li><a href="#experience"><span>03</span> Clippings &mdash; MershLab, Livepeer, IIT Bombay</a></li>
+            <li><a href="#projects"><span>04</span> Builds &mdash; CitePulse, CodeQuorum, ECG, MarkDraft</a></li>
+            <li><a href="#skills"><span>05</span> Stencils &mdash; what I have actually used</a></li>
+            <li><a href="#stats"><span>06</span> Receipts &mdash; live numbers, refreshed on load</a></li>
+            <li><a href="#contact"><span>07</span> Tear-off &mdash; a coupon for one hard problem</a></li>
+          </ol>
+        </aside>
+        </div>
+      </section>
+
+      <!-- ============================== 01 · RANT ============================== -->
+      <section id="about" class="spread reveal" aria-labelledby="rant-title">
+        <div class="cutline" aria-hidden="true"><span>cut here</span></div>
+
+        <div class="spread-head">
+          <span class="spread-num">01</span>
+          <h2 class="plate" id="rant-title" data-text="THE RANT">The Rant</h2>
+          <p class="scribble">printed while annoyed, unedited since</p>
+        </div>
+
+        <div class="spread-body">
+          <ol class="rants">
+            <li class="rant">
+              <p class="rant-line">Match the library before you beat it.</p>
+              <p>
+                <code>bitsandbytes</code> was right there, and I used it as a
+                ruler instead of an excuse. My first engine matched it at INT8
+                and lost on NF4. That was the useful result — everything I did
+                afterwards had a number attached to it.
+              </p>
+            </li>
+            <li class="rant">
+              <p class="rant-line">Batch-1 is a lie you tell yourself.</p>
+              <p>
+                It is the most flattering benchmark in LLM serving and the one
+                everyone quotes. I quote it too — the 2.04&times; is batch-1 —
+                but I say so in the caption, because the serving batch is the
+                only reason the GPU was worth renting.
+              </p>
+            </li>
+            <li class="rant">
+              <p class="rant-line">
+                Every &ldquo;seamless&rdquo; abstraction has a hole in it.
+              </p>
+              <p>
+                Seamless means the seam moved somewhere you are not looking.
+                Read the source until you find it. That is usually where the
+                last 20% lives, and it is never in the README.
+              </p>
+            </li>
+            <li class="rant">
+              <p class="rant-line">
+                Hand-rolling is a tax you pay once, not a personality.
+              </p>
+              <p>
+                I will write a dequant-GEMM kernel by hand and still call
+                <code>scrypt</code> for password hashing. Knowing which is which
+                is the entire skill; doing both yourself is how you ship a
+                vulnerability with your name on it.
+              </p>
+            </li>
+            <li class="rant">
+              <p class="rant-line">
+                A benchmark you cannot reproduce is a press release.
+              </p>
+              <p>
+                Which is why the engine has an eager CPU fallback and a Colab
+                notebook. If you cannot run it on your own machine, my numbers
+                are just claims with better formatting.
+              </p>
+            </li>
+          </ol>
+
+          <aside class="cut taped bio" aria-labelledby="bio-title">
+            <p class="label" id="bio-title">Who is this guy</p>
             <p>
-              In Issue&nbsp;00 this page described the author as
-              &ldquo;passionate about technology&rdquo;. The author regrets the
-              error. Readers are encouraged to hold him to specifics.
+              I&rsquo;m Nishant. I work one layer below where most people stop:
+              the quantization kernels, inference engines and backends that
+              decide whether a model survives contact with a customer.
+            </p>
+            <p>
+              Co-founder at <strong>MershLab</strong>, where we ship agents that
+              have to prove what they did. Before that: a paid pipeline into
+              Livepeer&rsquo;s GPU network, and NLP research at IIT Bombay.
+              B.Tech from BML Munjal, 2026.
+            </p>
+            <p class="erratum">
+              <span class="stamp sm rotate-l">erratum</span>
+              An earlier draft called me &ldquo;passionate about
+              technology&rdquo;. It has been cut out.
             </p>
           </aside>
         </div>
       </section>
 
-      <!-- ====================== 02 · COVER STORY ====================== -->
-<section id="essay" class="reveal department" aria-labelledby="essay-title">
-  <div class="dept-margin">
-    <p class="folio">02</p>
-    <p class="kicker">Cover<br />story</p>
-  </div>
-  <div class="dept-body">
-    <h2 class="section-title" id="essay-title">Why I write my own kernels</h2>
-    <p class="deck">
-      A 35-billion-parameter mixture of experts, running on one 24&nbsp;GB GPU.
-      That is the whole argument.
-    </p>
-    <p class="byline">
-      By Nishant Luhera &middot; on quantization, kernels, and not importing the
-      answer
-    </p>
+      <!-- =========================== 02 · CENTERFOLD =========================== -->
+      <section id="essay" class="spread reveal" aria-labelledby="fold-title">
+        <div class="cutline" aria-hidden="true"><span>cut here</span></div>
 
-    <div class="prose prose-wide">
-      <p class="dropcap">
-        The most common question I get about AtlasInfer is why it exists.
-        <code>bitsandbytes</code> is right there. It is maintained, it is faster
-        to adopt, and it will never be my problem at 2&nbsp;a.m.
-      </p>
+        <div class="spread-head">
+          <span class="spread-num">02</span>
+          <h2 class="plate" id="fold-title" data-text="Centerfold">
+            Centerfold
+          </h2>
+          <p class="scribble">pull out, tape to the wall</p>
+        </div>
 
-      <p>
-        The honest answer is that I could not measure it. Repeating a number you
-        did not compute is not a result, it is a coincidence. So I wrote a
-        mixed-precision quantizer from scratch &mdash; INT8, FP8 E4M3, NF4,
-        MXFP4 and NVFP4, no <code>bitsandbytes</code>, no
-        <code>auto-gptq</code> &mdash; on the theory that the only way to find a
-        ceiling is to build something that hits it.
-      </p>
+        <div class="fold taped">
+          <div class="fold-halftone" aria-hidden="true"></div>
 
-      <p>
-        Three versions later, the ceiling moved. AtlasInfer&nbsp;3.0 runs
-        Qwen4-35B-A3B &mdash; a 35-billion-parameter mixture of experts that
-        wants roughly 108&nbsp;GB in BF16 &mdash; on a single 24&nbsp;GB NVIDIA
-        L4, at 8.095 perplexity, with no VRAM spilled to the host. That is not a
-        benchmark trick. It is what happens when every layer gets its own
-        bit-width instead of a policy imposed from above.
-      </p>
+          <p class="stamp rotate-r fold-stamp">why I write my own kernels</p>
 
-      <p>Two things got it there.</p>
-
-      <p>
-        <strong>The first is the allocation.</strong> Quantization usually picks
-        a bit-width per layer by looking at that layer alone. I solve the whole
-        assignment at once: a Fisher-based sensitivity profile gives every layer
-        a cost curve, the memory ceiling is the constraint, and a dynamic
-        program minimises total perplexity damage across the network. At 4.47
-        bits that cuts <strong>31% of the 4-bit perplexity gap</strong> (+0.194
-        against +0.283), and at 8 bits INT8 is <strong>lossless</strong> &mdash;
-        +0.000 perplexity on the 4B and +0.001 on the 9B.
-      </p>
-
-      <p>
-        <strong
-          >The second is that none of it matters until something can multiply
-          against it.</strong
-        >
-        A 4-bit model is not smaller in any useful sense if the dequant happens
-        in six separate passes. So the fused dequant-GEMM kernels are written by
-        hand in Triton &mdash; W4A16 and FP8A16 &mdash; and they reach
-        <strong>85&ndash;95% of the theoretical HBM bandwidth ceiling</strong>
-        on Ada Lovelace: 2.04&times; over FP16 for FP8A16, 3.54&times; for
-        W4A16.
-      </p>
-
-      <blockquote class="pullquote">
-        <p>
-          A library tells you what is possible. Only the source tells you what
-          it costs.
-        </p>
-      </blockquote>
-
-      <p>
-        Here is the part that keeps the claim honest. The 35B result is a
-        mixture of experts, where only a fraction of the parameters fire per
-        token &mdash; the win comes as much from where the experts live as from
-        the bit-widths, and a small dense model will not buy you the same
-        multiple. Single-stream, batch-1 decode is also the most forgiving
-        workload you can quote; real serving batches, for the reason that
-        batching is the entire reason a GPU is worth renting.
-      </p>
-
-      <p>
-        3.0 runs on Apple Silicon too. The engine resolves CUDA, then MPS, then
-        CPU, and profiling a 0.8B model takes 28 seconds on an M5. I do not have
-        a datacentre, and neither do most of the people this is for. That is the
-        constraint the whole project is designed around.
-      </p>
-
-      <p>
-        I still do not hand-roll everything. The collaborative editor uses
-        <code>scrypt</code> for password hashing. I did not write my own crypto
-        and I would not let you watch me try.
-      </p>
-
-      <aside class="aside-box">
-        <p class="aside-head">
-          Technical aside &mdash; the allocation, in one line
-        </p>
-        <pre><code>minimise  &Sigma;<sub>i</sub> loss<sub>i</sub>(b<sub>i</sub>)
-subject to  &Sigma;<sub>i</sub> mem<sub>i</sub>(b<sub>i</sub>) &le; budget
-            b<sub>i</sub> &isin; {INT8, FP8, NF4, MXFP4, NVFP4}</code></pre>
-        <p>
-          Solved by dynamic programming over layers &times; budget, with a
-          Fisher-information profiler supplying
-          <code>loss<sub>i</sub></code
-          >. The layers are not independent decisions &mdash; that is the whole
-          point, and it is why a per-layer heuristic leaves 31% on the table.
-        </p>
-      </aside>
-
-      <p class="footnote">
-        <strong>Footnote.</strong> The 2.04&times; and 3.54&times; figures come
-        from <code>triton.testing.do_bench</code> on a coalesced
-        <code>(K, N)</code> weight layout with <code>@triton.autotune</code>.
-        The eager CPU and Windows fallback is the least interesting code in the
-        repository, and the reason the numbers exist at all: a benchmark you
-        cannot reproduce is a press release.
-      </p>
-
-      <p class="essay-close">
-        If your team owns a layer like this &mdash; kernels, quantized
-        inference, the last 20% that no library will get for you &mdash;
-        <a href="#contact">write to me</a>. I would like to be measured.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= 03 · DISPATCHES ======================= -->
-<section
-  id="experience"
-  class="reveal department"
-  aria-labelledby="experience-title"
->
-  <div class="dept-margin">
-    <p class="folio">03</p>
-    <p class="kicker">Dispatches</p>
-  </div>
-  <div class="dept-body">
-    <h2 class="section-title" id="experience-title">Where I&rsquo;ve been</h2>
-    <p class="deck">Three datelines, and what each one actually paid.</p>
-
-    <div class="timeline">
-      <div
-        class="timeline-progress"
-        id="timeline-progress"
-        aria-hidden="true"
-      ></div>
-
-      <article class="timeline-item">
-        <div class="timeline-dot" aria-hidden="true"></div>
-        <div class="timeline-content">
-          <div class="timeline-header">
-            <div class="timeline-title-group">
-              <p class="dispatch-num">Dispatch one</p>
-              <h3>Co-Founder &amp; Founding Engineer</h3>
-              <p class="company-meta">
-                MershLab <span>&middot;</span> AI research lab, Gurgaon &amp;
-                remote
-              </p>
+          <div class="fold-chips">
+            <div class="chip-big" style="--t: var(--pink)">
+              <b data-count="35" data-suffix="B">0</b>
+              <span>parameters</span>
             </div>
-            <p class="timeline-date">May 2026 &mdash; present</p>
-          </div>
-          <p class="dispatch-deck">
-            Two products shipping, three still in the lab, and enough
-            autonomous agents to make &ldquo;did it really do that?&rdquo; a
-            design problem.
-          </p>
-          <div class="timeline-body">
-            <ul>
-              <li>
-                <strong>Saturday</strong> &mdash; the lab&rsquo;s desktop agent
-                for Windows, macOS and Linux: 72 built-in tools across 22
-                providers, an approval before anything risky, and a hash-chained
-                receipt of every run. Free while in beta, with managed plans from
-                $5 a month.
-              </li>
-              <li>
-                <strong>MershTrust</strong> &mdash; a tamper-evident audit layer
-                for models and agents: Python and TypeScript SDKs, a hosted cloud
-                API, and Base L2 anchoring, so a disputed decision can be
-                replayed and a changed one cannot pass. Free tier, then $49 and
-                $299 plans.
-              </li>
-              <li>
-                In the lab: <strong>MershBrain</strong> turns a company&rsquo;s
-                scattered knowledge into a living map, then into skills an agent
-                can run; <strong>MershHuman</strong> reads intent, register and
-                tone rather than only text; <strong>MershMarket</strong> runs a
-                business&rsquo;s growth conversations end to end.
-              </li>
-              <li>
-                Wrote three submissions for the
-                <strong>White Circle Halo Competition 2026</strong>
-                (1,500+ entries): preference and RL post-training &mdash; DPO,
-                verifiable DAPO offline GRPO and guardrail-to-weights
-                distillation &mdash; each published as a zero-login research
-                site with a technical ledger.
-              </li>
-              <li>
-                The first build here was an AI-driven WhatsApp lead-acquisition
-                platform for Indian SMBs: a 4-package TypeScript monorepo, a
-                custom DAG workflow engine of 66 nodes on multi-tenant SQLite
-                (WAL), an in-process job queue with per-tenant fairness, and an
-                AI gateway with token metering and BYOK. That product has since
-                been shelved. The engineering is not.
-              </li>
-            </ul>
-          </div>
-        </div>
-      </article>
-
-      <article class="timeline-item">
-        <div class="timeline-dot" aria-hidden="true"></div>
-        <div class="timeline-content">
-          <div class="timeline-header">
-            <div class="timeline-title-group">
-              <p class="dispatch-num">Dispatch two</p>
-              <h3>
-                Open-source contributor
-                <span class="muted">(paid bounty)</span>
-              </h3>
-              <p class="company-meta">Livepeer <span>&middot;</span> remote</p>
+            <div class="chip-big" style="--t: var(--cyan)">
+              <b>24<small>GB</small></b>
+              <span>one L4 card</span>
             </div>
-            <p class="timeline-date">Oct &mdash; Nov 2025</p>
-          </div>
-          <p class="dispatch-deck">
-            Mask-guided diffusion, shipped into a decentralised GPU network for
-            $850.
-          </p>
-          <div class="timeline-body">
-            <ul>
-              <li>
-                Implemented an image-inpainting pipeline for Livepeer&rsquo;s AI
-                Worker (<code>ai-worker</code>), adding mask-guided diffusion
-                image generation to the network&rsquo;s decentralised GPU
-                inference jobs.
-              </li>
-              <li>
-                Wrapped a Stable Diffusion inpainting model (HuggingFace
-                diffusers) behind the runner&rsquo;s standard pipeline interface
-                &mdash; FastAPI route, typed request/response schemas, and a
-                containerised GPU runtime matching the repo&rsquo;s existing
-                contract.
-              </li>
-              <li>
-                Completed and paid as an <strong>$850 bounty</strong>;
-                Livepeer&rsquo;s core team carried the contribution forward for
-                upstream integration.
-              </li>
-            </ul>
-          </div>
-        </div>
-      </article>
-
-      <article class="timeline-item">
-        <div class="timeline-dot" aria-hidden="true"></div>
-        <div class="timeline-content">
-          <div class="timeline-header">
-            <div class="timeline-title-group">
-              <p class="dispatch-num">Dispatch three</p>
-              <h3>Research Intern <span class="muted">&mdash; NLP</span></h3>
-              <p class="company-meta">
-                Indian Institute of Technology, Bombay
-                <span>&middot;</span> remote
-              </p>
+            <div class="chip-big" style="--t: var(--yellow)">
+              <b data-count="2.04" data-decimals="2" data-suffix="&times;">0</b>
+              <span>FP8A16 over FP16</span>
             </div>
-            <p class="timeline-date">Mar &mdash; Jul 2024</p>
+            <div class="chip-big" style="--t: var(--ink)">
+              <b data-count="31" data-suffix="%">0</b>
+              <span>of the 4-bit gap cut</span>
+            </div>
           </div>
-          <p class="dispatch-deck">
-            Teaching models to tell Devanagari from Bengali, and finding out
-            where they fail.
-          </p>
-          <div class="timeline-body">
-            <ul>
-              <li>
-                Researched LLM-based approaches to script detection &mdash;
-                automatically identifying the writing script of multilingual
-                text &mdash; with a focus on Indic scripts (Devanagari, Bengali,
-                Tamil).
-              </li>
-              <li>
-                Designed an evaluation pipeline benchmarking language models for
-                classification accuracy across Indic scripts, comparing models
-                and surfacing systematic failure cases on low-resource scripts.
-              </li>
-            </ul>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
 
-<!-- ======================== 04 · FEATURES ======================== -->
-<section
-  id="projects"
-  class="reveal department"
-  aria-labelledby="projects-title"
->
-  <div class="dept-margin">
-    <p class="folio">04</p>
-    <p class="kicker">Features</p>
-  </div>
-  <div class="dept-body">
-    <h2 class="section-title" id="projects-title">
-      Four builds, and what they measured
-    </h2>
-    <p class="deck">
-      Two shipped products, one engine, and a launch that is about to happen.
-    </p>
-
-    <div class="projects-grid">
-      <article class="card project-card">
-        <div class="project-header">
-          <div>
-            <p class="project-index">Feature 01 &middot; Inference</p>
-            <h3 class="project-title">AtlasInfer 3.0</h3>
-          </div>
-          <div class="project-links">
-            <a
-              href="https://github.com/nishantkluhera/AtlasInfer"
-              target="_blank"
-              rel="noopener"
-              class="project-link"
-            >
-              Source
-              <svg
-                viewBox="0 0 24 24"
-                width="13"
-                height="13"
-                stroke="currentColor"
-                stroke-width="1.75"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path d="M7 17L17 7"></path>
-                <path d="M9 7h8v8"></path>
-              </svg>
-            </a>
-          </div>
-        </div>
-        <p class="project-desc">
-          A from-scratch mixed-precision quantization and inference engine for
-          consumer GPUs and Apple Silicon &mdash; INT8, IEEE FP8 E4M3, NF4, OCP
-          MXFP4 and Blackwell NVFP4 &mdash; with no
-          <code>bitsandbytes</code> or <code>auto-gptq</code> dependency. It
-          runs a 35B mixture of experts on a single 24&nbsp;GB L4, with a
-          quantized KV-cache, safetensors round-tripping and a
-          <code>torch.compile</code>-ready forward path.
-        </p>
-        <p class="project-desc">
-          Per-layer bit-widths are chosen by dynamic programming over a
-          Fisher-information sensitivity profile rather than a per-layer
-          heuristic, and the fused dequant-GEMM Triton kernels reach
-          85&ndash;95% of the theoretical HBM bandwidth ceiling on Ada Lovelace.
-        </p>
-        <div class="project-metrics">
-          <div class="project-metric">
-            <span
-              class="metric-num"
-              data-count="2.04"
-              data-decimals="2"
-              data-suffix="&times;"
-              >0</span
-            >
-            <span class="metric-label">FP8A16 over FP16</span>
-          </div>
-          <div class="project-metric">
-            <span class="metric-num" data-count="31" data-suffix="%">0</span>
-            <span class="metric-label">of the 4-bit gap cut</span>
-          </div>
-          <div class="project-metric">
-            <span class="metric-num" data-count="35" data-suffix="B">0</span>
-            <span class="metric-label">MoE on one 24 GB GPU</span>
-          </div>
-        </div>
-        <p class="figure-caption">
-          <strong>Fig.&nbsp;1</strong> &mdash; GEMM latency via
-          <code>triton.testing.do_bench</code> on Ada Lovelace, and a 35B MoE
-          resident on a 24&nbsp;GB L4 at 8.095 WikiText-2 perplexity. The MoE
-          result leans on sparse activation; a dense model of the same size will
-          not fit.
-        </p>
-        <div class="project-tags">
-          <span class="project-tag">PyTorch</span>
-          <span class="project-tag">Triton</span>
-          <span class="project-tag">CUDA</span>
-          <span class="project-tag">Apple MPS</span>
-          <span class="project-tag">Quantization</span>
-        </div>
-      </article>
-
-      <article class="card project-card">
-        <div class="project-header">
-          <div>
-            <p class="project-index">
-              Feature 02 &middot; Launching December 2026
+          <div class="fold-copy">
+            <p class="dropcap">
+              The most common question I get about AtlasInfer is why it exists.
+              <code>bitsandbytes</code> is right there, it is maintained, and it
+              will never be my problem at 2&nbsp;a.m.
             </p>
-            <h3 class="project-title">CitePulse</h3>
+            <p>
+              The honest answer is that I could not measure it. So I wrote a
+              mixed-precision quantizer from scratch — INT8, FP8 E4M3, NF4,
+              MXFP4, NVFP4 — and three versions later it runs Qwen4-35B-A3B, a
+              35B mixture of experts that wants ~108&nbsp;GB in BF16, on a
+              single 24&nbsp;GB L4. Every layer gets its own bit-width from a
+              dynamic program over a Fisher sensitivity profile; the fused
+              dequant-GEMM Triton kernels reach 85&ndash;95% of the theoretical
+              HBM bandwidth ceiling.
+            </p>
+            <p>
+              What keeps the claim honest: INT8 is lossless, but the 35B result
+              leans on sparse expert activation, and a dense model of the same
+              size will not fit. Small models gain less. A library tells you
+              what is possible; only the source tells you what it costs.
+            </p>
+            <p class="fold-marginalia" aria-hidden="true">
+            the eager CPU fallback is the least interesting code in the repo, and the
+            reason any of these numbers exist
+          </p>
+          <p class="footnote">
+              <strong>Footnote.</strong> Kernel figures via
+              <code>triton.testing.do_bench</code>, coalesced
+              <code>(K, N)</code> layout, <code>@triton.autotune</code>. Batch-1
+              decode isolates the kernel from the scheduler, which is the only
+              thing I changed. Full tables in the repository.
+            </p>
           </div>
-        </div>
-        <p class="project-desc">
-          A B2B SaaS, independent of MershLab, for the question nobody can
-          answer yet: why does AI search keep recommending your competitors
-          instead of you? CitePulse audits that directly &mdash; mapping the
-          third-party consensus gaps that decide who gets cited, generating
-          technical fixes for the crawlers that read your site, and building
-          white-label prospect teardowns that an agency can hand to a client on
-          Monday.
-        </p>
-        <p class="project-desc">
-          Built for agencies and SaaS teams. The buyer is not buying a
-          dashboard; they are buying the artefact they can forward.
-        </p>
-        <div class="project-tags">
-          <span class="project-tag">SaaS</span>
-          <span class="project-tag">AI search</span>
-          <span class="project-tag">Agencies</span>
-          <span class="project-tag">Independent</span>
-        </div>
-      </article>
 
-      <article class="card project-card">
-        <div class="project-header">
-          <div>
-            <p class="project-index">Feature 03 &middot; Collaboration</p>
-            <h3 class="project-title">CodeQuorum</h3>
-          </div>
-          <div class="project-links">
+          <span class="staple" aria-hidden="true"></span>
+          <span class="staple s2" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <!-- ========================== 03 · CLIPPINGS ========================== -->
+      <section
+        id="experience"
+        class="spread reveal"
+        aria-labelledby="clip-title"
+      >
+        <div class="cutline" aria-hidden="true"><span>cut here</span></div>
+
+        <div class="spread-head">
+          <span class="spread-num">03</span>
+          <h2 class="plate" id="clip-title" data-text="Clippings">Clippings</h2>
+          <p class="scribble">xeroxed from the real thing</p>
+        </div>
+
+        <div class="clippings">
+          <article class="clip cut">
+            <p class="stamp sm rotate-r clip-stamp">shipped</p>
+            <p class="clip-date">May 2026 — present · Gurgaon &amp; remote</p>
+            <h3 class="clip-title">Co-Founder &amp; Founding Engineer</h3>
+            <p class="clip-org">MershLab — an AI research lab</p>
+            <ul>
+              <li>
+                <strong>Saturday</strong> — desktop agent for Windows, macOS and
+                Linux: 72 built-in tools across 22 providers, an approval before
+                anything risky, and a hash-chained receipt of every run. Free in
+                beta, managed plans from $5/mo.
+              </li>
+              <li>
+                <strong>MershTrust</strong> — tamper-evident audit layer for
+                models and agents: Python and TypeScript SDKs, hosted cloud API,
+                Base L2 anchoring. Free tier, then $49 and $299.
+              </li>
+              <li>
+                In the lab: <strong>MershBrain</strong> (company knowledge into
+                agent-runnable skills), <strong>MershHuman</strong> (intent,
+                register and tone), <strong>MershMarket</strong> (growth
+                conversations end to end).
+              </li>
+              <li>
+                Three post-training entries for the White Circle Halo
+                Competition 2026 — DPO, verifiable DAPO offline GRPO,
+                guardrail-to-weights distillation.
+              </li>
+              <li>
+                Earlier: an AI-driven WhatsApp lead platform, built end to end
+                (66-node DAG engine, multi-tenant SQLite, per-tenant fair job
+                queue, AI gateway with token metering). Product since shelved —
+                the engineering is not.
+              </li>
+            </ul>
+          </article>
+
+          <article class="clip cut">
+            <p class="stamp sm rotate-l clip-stamp">paid $850</p>
+            <p class="clip-date">Oct — Nov 2025 · remote</p>
+            <h3 class="clip-title">Open-source contributor</h3>
+            <p class="clip-org">Livepeer — paid bounty</p>
+            <ul>
+              <li>
+                Image-inpainting pipeline for the network&rsquo;s AI Worker:
+                mask-guided diffusion added to decentralised GPU inference jobs.
+              </li>
+              <li>
+                Stable Diffusion inpainting behind the runner&rsquo;s pipeline
+                contract — FastAPI route, typed schemas, containerised GPU
+                runtime. The core team carried it upstream.
+              </li>
+            </ul>
+          </article>
+
+          <article class="clip cut">
+            <p class="stamp sm rotate-r clip-stamp">researched</p>
+            <p class="clip-date">Mar — Jul 2024 · remote</p>
+            <h3 class="clip-title">Research Intern, NLP</h3>
+            <p class="clip-org">Indian Institute of Technology, Bombay</p>
+            <ul>
+              <li>
+                LLM-based script detection for multilingual text, focused on
+                Indic scripts.
+              </li>
+              <li>
+                Built the evaluation pipeline and surfaced the systematic
+                failures on low-resource scripts.
+              </li>
+            </ul>
+          </article>
+
+          <article class="clip cut" id="education">
+            <p class="stamp sm rotate-l clip-stamp">school</p>
+            <p class="clip-date">2022 — 2026 · India</p>
+            <h3 class="clip-title">
+              B.Tech, Computer Science &amp; Engineering
+            </h3>
+            <p class="clip-org">BML Munjal University</p>
+            <p class="clip-note">
+              Data Structures &amp; Algorithms (C++), Probability &amp;
+              Statistics in CS (Python), Operating Systems, Database Systems,
+              Linear Algebra.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================== 04 · BUILDS =========================== -->
+      <section
+        id="projects"
+        class="spread reveal"
+        aria-labelledby="builds-title"
+      >
+        <div class="cutline" aria-hidden="true"><span>cut here</span></div>
+
+        <div class="spread-head">
+          <span class="spread-num">04</span>
+          <h2 class="plate" id="builds-title" data-text="Builds">Builds</h2>
+          <p class="scribble">cut out and keep</p>
+        </div>
+
+        <div class="builds">
+          <article class="card build taped">
+            <p class="build-index">Build one</p>
+            <h3 class="build-title">CitePulse</h3>
+            <p class="build-tags">
+              <span>SaaS</span><span>AI search</span><span>agencies</span>
+            </p>
+            <p class="build-desc">
+              Why does AI search keep recommending your competitors instead of
+              you? CitePulse audits that: maps the third-party consensus gaps
+              that decide who gets cited, generates technical fixes for the
+              crawlers reading your site, and builds white-label prospect
+              teardowns an agency can forward on Monday.
+            </p>
+            <p class="build-note">
+              <span class="stamp sm rotate-l">launching</span> Independent of
+              MershLab, December 2026.
+            </p>
+          </article>
+
+          <article class="card build taped">
+            <p class="build-index">Build two</p>
+            <h3 class="build-title">CodeQuorum</h3>
+            <p class="build-tags">
+              <span>Node.js</span><span>Yjs CRDT</span><span>Socket.IO</span
+              ><span>SQLite</span>
+            </p>
+            <p class="build-desc">
+              Share a link, code together live. Concurrent edits converge
+              conflict-free over Yjs CRDTs, with live cursors and follow modes.
+              Authorisation is server-side (private and read-only rooms), behind
+              scrypt+JWT and GitHub OAuth, with the authoritative document
+              persisted per room.
+            </p>
+            <p class="build-note">
+              Typed shared protocol, Docker, CI, and a threat model that is
+              actually written down.
+            </p>
             <a
+              class="build-link"
               href="https://github.com/nishantkluhera/CodeQuorum"
               target="_blank"
               rel="noopener"
-              class="project-link"
+              >source ↗</a
             >
-              Source
-              <svg
-                viewBox="0 0 24 24"
-                width="13"
-                height="13"
-                stroke="currentColor"
-                stroke-width="1.75"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path d="M7 17L17 7"></path>
-                <path d="M9 7h8v8"></path>
-              </svg>
-            </a>
-          </div>
-        </div>
-        <p class="project-desc">
-          Share a link and code together, live. Concurrent edits converge
-          conflict-free over Yjs CRDTs on Socket.IO, with live cursors, presence
-          and follow/spotlight modes. Authorisation is enforced server-side
-          &mdash; private and read-only rooms, dropped viewer edits &mdash;
-          behind scrypt+JWT auth and GitHub OAuth, with the authoritative
-          per-room document persisted to SQLite.
-        </p>
-        <p class="project-desc">
-          Ships a typed shared protocol, a Dockerfile and compose file, CI, and
-          a documented threat model in <code>SECURITY.md</code>, plus a
-          two-client end-to-end collaboration script that genuinely holds two
-          sockets open.
-        </p>
-        <div class="project-tags">
-          <span class="project-tag">Node.js</span>
-          <span class="project-tag">TypeScript</span>
-          <span class="project-tag">Yjs CRDT</span>
-          <span class="project-tag">Socket.IO</span>
-          <span class="project-tag">SQLite</span>
-        </div>
-      </article>
+          </article>
 
-      <article class="card project-card">
-        <div class="project-header">
-          <div>
-            <p class="project-index">Feature 04 &middot; Medical AI</p>
-            <h3 class="project-title">ECG Analysis Suite</h3>
-          </div>
-          <div class="project-links">
+          <article class="card build taped">
+            <p class="build-index">Build three</p>
+            <h3 class="build-title">ECG Analysis Suite</h3>
+            <p class="build-tags">
+              <span>PyTorch</span><span>OpenCV</span
+              ><span>225 tests? no — 19</span>
+            </p>
+            <p class="build-desc">
+              A 1D-CNN beat classifier at 98.5% test accuracy (MIT-BIH) and a
+              1D-ResNet ensemble at 0.935 macro-AUROC on PTB-XL official folds,
+              above the best published single-CNN benchmark. The image route
+              digitises a strip, calibrates against the grid, and explains
+              itself with Grad-CAM.
+            </p>
+            <p class="build-note">
+              Includes the clinical operating-point analysis that argues a high
+              AUROC is not a deployable medical device.
+            </p>
             <a
+              class="build-link"
               href="https://github.com/nishantkluhera/ECG-Heartbeat-Classification"
               target="_blank"
               rel="noopener"
-              class="project-link"
+              >source ↗</a
             >
-              Source
+          </article>
+
+          <article class="card build taped">
+            <p class="build-index">Build four</p>
+            <h3 class="build-title">MarkDraft</h3>
+            <p class="build-tags">
+              <span>Node</span><span>docx</span><span>PDF</span>
+            </p>
+            <p class="build-desc">
+              Paste your AI&rsquo;s Markdown, get a clean <code>.docx</code> or
+              PDF with a live preview. I built it because I kept fixing ChatGPT
+              output by hand in Google Docs.
+            </p>
+            <p class="build-note">
+              Sanitised HTML, CSP with no third-party origins, per-IP rate
+              limiting.
+            </p>
+            <a
+              class="build-link"
+              href="https://markdraft.onrender.com/"
+              target="_blank"
+              rel="noopener"
+              >markdraft ↗</a
+            >
+          </article>
+
+          <article class="card build taped wide">
+            <p class="build-index">The big one — see centerfold</p>
+            <h3 class="build-title">AtlasInfer 3.0</h3>
+            <p class="build-tags">
+              <span>PyTorch</span><span>Triton</span><span>CUDA</span
+              ><span>Apple MPS</span>
+            </p>
+            <p class="build-desc">
+              A from-scratch mixed-precision quantization and inference engine
+              for consumer GPUs and Apple Silicon. No
+              <code>bitsandbytes</code>, no <code>auto-gptq</code>, no excuses:
+              quantized KV-cache, safetensors round-tripping, and a CUDA → MPS →
+              CPU device resolution so it runs on hardware people actually own.
+            </p>
+            <a
+              class="build-link"
+              href="https://github.com/nishantkluhera/AtlasInfer"
+              target="_blank"
+              rel="noopener"
+              >source ↗</a
+            >
+          </article>
+        </div>
+      </section>
+
+      <!-- ========================== 05 · STENCILS ========================== -->
+      <section
+        id="skills"
+        class="spread reveal"
+        aria-labelledby="stencil-title"
+      >
+        <div class="cutline" aria-hidden="true"><span>cut here</span></div>
+
+        <div class="spread-head">
+          <span class="spread-num">05</span>
+          <h2 class="plate" id="stencil-title" data-text="Stencils">
+            Stencils
+          </h2>
+          <p class="scribble">spray what you have actually used</p>
+        </div>
+
+        <p class="stencil-help">
+          Hover or focus a stencil to see where it earned its place.
+        </p>
+
+        <div
+          class="skills-filter"
+          role="group"
+          aria-label="Filter stencils by category"
+        >
+          <button class="filter-btn active" data-category="all">All</button>
+          <button class="filter-btn" data-category="languages">
+            Languages
+          </button>
+          <button class="filter-btn" data-category="ai-ml">AI &amp; ML</button>
+          <button class="filter-btn" data-category="infrastructure">
+            Infra
+          </button>
+          <button class="filter-btn" data-category="backend">Backend</button>
+          <button class="filter-btn" data-category="frontend">Frontend</button>
+        </div>
+
+        <div class="skills-grid">
+          <div class="card skill-category-card" data-category="languages">
+            <h3 class="skill-category-title">Languages</h3>
+            <div class="skill-list">
+              <button class="skill-badge">Python</button>
+              <button class="skill-badge">TypeScript</button>
+              <button class="skill-badge">Go</button>
+              <button class="skill-badge">Rust</button>
+              <button class="skill-badge">C/C++</button>
+            </div>
+          </div>
+
+          <div class="card skill-category-card" data-category="ai-ml">
+            <h3 class="skill-category-title">AI &amp; Machine Learning</h3>
+            <div class="skill-list">
+              <button class="skill-badge">PyTorch</button>
+              <button class="skill-badge">TensorFlow</button>
+              <button class="skill-badge">CUDA</button>
+              <button class="skill-badge">Triton</button>
+              <button class="skill-badge">HuggingFace Diffusers</button>
+              <button class="skill-badge">
+                LLM APIs (Anthropic, DeepSeek)
+              </button>
+              <button class="skill-badge">Quantization (INT8/NF4)</button>
+              <button class="skill-badge">scikit-learn</button>
+              <button class="skill-badge">OpenCV</button>
+            </div>
+          </div>
+
+          <div class="card skill-category-card" data-category="infrastructure">
+            <h3 class="skill-category-title">Infrastructure</h3>
+            <div class="skill-list">
+              <button class="skill-badge">Linux/Unix</button>
+              <button class="skill-badge">Docker</button>
+              <button class="skill-badge">Git</button>
+              <button class="skill-badge">CI/CD</button>
+              <button class="skill-badge">SQLite (WAL)</button>
+              <button class="skill-badge">Cloud Computing</button>
+              <button class="skill-badge">Multi-tenant Architecture</button>
+            </div>
+          </div>
+
+          <div class="card skill-category-card" data-category="backend">
+            <h3 class="skill-category-title">Backend</h3>
+            <div class="skill-list">
+              <button class="skill-badge">Node.js</button>
+              <button class="skill-badge">Express.js</button>
+              <button class="skill-badge">FastAPI</button>
+              <button class="skill-badge">Django</button>
+              <button class="skill-badge">Flask</button>
+              <button class="skill-badge">REST APIs</button>
+              <button class="skill-badge">WebSockets / Socket.IO</button>
+            </div>
+          </div>
+
+          <div class="card skill-category-card" data-category="frontend">
+            <h3 class="skill-category-title">Frontend</h3>
+            <div class="skill-list">
+              <button class="skill-badge">React.js</button>
+              <button class="skill-badge">Next.js</button>
+              <button class="skill-badge">Tailwind CSS</button>
+              <button class="skill-badge">HTML5/CSS3</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================== 06 · RECEIPTS ========================== -->
+      <section
+        id="stats"
+        class="spread reveal"
+        aria-labelledby="receipts-title"
+      >
+        <div class="cutline" aria-hidden="true"><span>cut here</span></div>
+
+        <div class="spread-head">
+          <span class="spread-num">06</span>
+          <h2 class="plate" id="receipts-title" data-text="Receipts">
+            Receipts
+          </h2>
+          <p class="scribble">fetched live — wrong by the time you read it</p>
+        </div>
+
+        <div class="card gh-panel cut" id="gh-panel" data-user="nishantkluhera">
+          <div class="gh-head">
+            <h3 class="gh-title">
               <svg
                 viewBox="0 0 24 24"
-                width="13"
-                height="13"
+                width="17"
+                height="17"
                 stroke="currentColor"
                 stroke-width="1.75"
                 fill="none"
                 aria-hidden="true"
               >
-                <path d="M7 17L17 7"></path>
-                <path d="M9 7h8v8"></path>
+                <path
+                  d="M9 19c-4.3 1.3-4.3-2.2-6-2.8m12 5v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.4 4.4 0 0 0-.1-3.3s-1-.3-3.3 1.2a11.4 11.4 0 0 0-6 0C6.7 1.4 5.7 1.7 5.7 1.7a4.4 4.4 0 0 0-.1 3.3A4.7 4.7 0 0 0 4.3 8.2c0 4.7 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"
+                ></path>
               </svg>
-            </a>
-          </div>
-        </div>
-        <p class="project-desc">
-          Two models and one pipeline. A 1D-CNN beat classifier at 98.5% test
-          accuracy (MIT-BIH), and a 1D-ResNet ensemble at 0.935 macro-AUROC on
-          PTB-XL official folds, above the best published single-CNN benchmark.
-          The image route digitises a single-lead ECG strip with OpenCV,
-          calibrates against the grid, and returns five diagnostic superclasses
-          with a Grad-CAM explanation.
-        </p>
-        <p class="project-desc">
-          Includes clinical operating-point analysis (sensitivity
-          &ge;&nbsp;0.90, PPV at realistic prevalence), which is really an
-          argument that a high AUROC is not a deployable medical device.
-          Nineteen tests cover preprocessing, digitisation round-trips and
-          Grad-CAM.
-        </p>
-        <div class="project-metrics">
-          <div class="project-metric">
-            <span
-              class="metric-num"
-              data-count="98.5"
-              data-decimals="1"
-              data-suffix="%"
-              >0</span
-            >
-            <span class="metric-label">test accuracy</span>
-          </div>
-          <div class="project-metric">
-            <span class="metric-num" data-count="0.935" data-decimals="3"
-              >0</span
-            >
-            <span class="metric-label">macro-AUROC</span>
-          </div>
-        </div>
-        <p class="figure-caption">
-          <strong>Fig.&nbsp;2</strong> &mdash; Accuracy flatters a model that
-          will be read at one operating point by one tired clinician at
-          3&nbsp;a.m.
-        </p>
-        <div class="project-tags">
-          <span class="project-tag">PyTorch</span>
-          <span class="project-tag">OpenCV</span>
-          <span class="project-tag">scikit-learn</span>
-          <span class="project-tag">Streamlit</span>
-        </div>
-      </article>
-    </div>
-
-    <aside class="also-shipped">
-      <p class="also-head">Also shipped</p>
-      <p>
-        <strong>MarkDraft</strong> &mdash; paste your AI&rsquo;s Markdown, get a
-        clean <code>.docx</code> or PDF, with a live preview. Built because I
-        kept fixing ChatGPT output by hand in Google Docs.
-        <a href="https://markdraft.onrender.com/" target="_blank" rel="noopener"
-          >markdraft.onrender.com</a
-        >
-      </p>
-    </aside>
-  </div>
-</section>
-<!-- ====================== 05 · FIELD NOTES ====================== -->
-      <section
-        id="skills"
-        class="reveal department"
-        aria-labelledby="skills-title"
-      >
-        <div class="dept-margin">
-          <p class="folio">05</p>
-          <p class="kicker">Field<br />notes</p>
-        </div>
-        <div class="dept-body">
-          <h2 class="section-title" id="skills-title">
-            The stack, and where it earned its place
-          </h2>
-          <p class="deck">
-            Every tool here has a job attached to it. Hover or focus one to see
-            where it was actually used.
-          </p>
-
-          <div class="skills-container">
-            <div
-              class="skills-filter"
-              role="group"
-              aria-label="Filter skills by category"
-            >
-              <button class="filter-btn active" data-category="all">All</button>
-              <button class="filter-btn" data-category="languages">
-                Languages
-              </button>
-              <button class="filter-btn" data-category="ai-ml">
-                AI &amp; ML
-              </button>
-              <button class="filter-btn" data-category="infrastructure">
-                Infrastructure
-              </button>
-              <button class="filter-btn" data-category="backend">
-                Backend
-              </button>
-              <button class="filter-btn" data-category="frontend">
-                Frontend
-              </button>
-            </div>
-
-            <div class="skills-grid">
-              <div class="card skill-category-card" data-category="languages">
-                <h3 class="skill-category-title">Languages</h3>
-                <div class="skill-list">
-                  <button class="skill-badge">Python</button>
-                  <button class="skill-badge">TypeScript</button>
-                  <button class="skill-badge">Go</button>
-                  <button class="skill-badge">Rust</button>
-                  <button class="skill-badge">C/C++</button>
-                </div>
-              </div>
-
-              <div class="card skill-category-card" data-category="ai-ml">
-                <h3 class="skill-category-title">AI &amp; Machine Learning</h3>
-                <div class="skill-list">
-                  <button class="skill-badge">PyTorch</button>
-                  <button class="skill-badge">TensorFlow</button>
-                  <button class="skill-badge">CUDA</button>
-                  <button class="skill-badge">Triton</button>
-                  <button class="skill-badge">HuggingFace Diffusers</button>
-                  <button class="skill-badge">
-                    LLM APIs (Anthropic, DeepSeek)
-                  </button>
-                  <button class="skill-badge">Quantization (INT8/NF4)</button>
-                  <button class="skill-badge">scikit-learn</button>
-                  <button class="skill-badge">OpenCV</button>
-                </div>
-              </div>
-
-              <div
-                class="card skill-category-card"
-                data-category="infrastructure"
-              >
-                <h3 class="skill-category-title">Infrastructure</h3>
-                <div class="skill-list">
-                  <button class="skill-badge">Linux/Unix</button>
-                  <button class="skill-badge">Docker</button>
-                  <button class="skill-badge">Git</button>
-                  <button class="skill-badge">CI/CD</button>
-                  <button class="skill-badge">SQLite (WAL)</button>
-                  <button class="skill-badge">Cloud Computing</button>
-                  <button class="skill-badge">Multi-tenant Architecture</button>
-                </div>
-              </div>
-
-              <div class="card skill-category-card" data-category="backend">
-                <h3 class="skill-category-title">Backend</h3>
-                <div class="skill-list">
-                  <button class="skill-badge">Node.js</button>
-                  <button class="skill-badge">Express.js</button>
-                  <button class="skill-badge">FastAPI</button>
-                  <button class="skill-badge">Django</button>
-                  <button class="skill-badge">Flask</button>
-                  <button class="skill-badge">REST APIs</button>
-                  <button class="skill-badge">WebSockets / Socket.IO</button>
-                </div>
-              </div>
-
-              <div class="card skill-category-card" data-category="frontend">
-                <h3 class="skill-category-title">Frontend</h3>
-                <div class="skill-list">
-                  <button class="skill-badge">React.js</button>
-                  <button class="skill-badge">Next.js</button>
-                  <button class="skill-badge">Tailwind CSS</button>
-                  <button class="skill-badge">HTML5/CSS3</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ======================= 06 · THE AUTHOR ======================= -->
-      <section
-        id="education"
-        class="reveal department"
-        aria-labelledby="education-title"
-      >
-        <div class="dept-margin">
-          <p class="folio">06</p>
-          <p class="kicker">About<br />the author</p>
-        </div>
-        <div class="dept-body">
-          <h2 class="section-title" id="education-title">The author</h2>
-          <p class="deck">Printed once, in the interests of accuracy.</p>
-
-          <div class="card education-card">
-            <div class="education-header">
-              <div class="education-title-group">
-                <h3>BML Munjal University</h3>
-                <p class="education-degree">
-                  B.Tech, Computer Science &amp; Engineering
-                </p>
-              </div>
-              <p class="education-date">2022 &mdash; 2026 &middot; India</p>
-            </div>
-            <div class="education-coursework">
-              <h4 class="coursework-title">Relevant coursework</h4>
-              <div class="coursework-chips">
-                <span class="coursework-chip"
-                  >Data Structures &amp; Algorithms (C++)</span
-                >
-                <span class="coursework-chip"
-                  >Probability &amp; Statistics in CS (Python)</span
-                >
-                <span class="coursework-chip">Operating Systems</span>
-                <span class="coursework-chip">Database Systems</span>
-                <span class="coursework-chip">Linear Algebra</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ======================= 07 · AGGREGATES ======================= -->
-      <section
-        id="stats"
-        class="reveal department"
-        aria-labelledby="stats-title"
-      >
-        <div class="dept-margin">
-          <p class="folio">07</p>
-          <p class="kicker">Aggregates<br />&mdash; the numbers desk</p>
-        </div>
-        <div class="dept-body">
-          <h2 class="section-title" id="stats-title">
-            Numbers, mostly automated
-          </h2>
-          <p class="deck">
-            Fetched live, which is why the totals will be wrong by the time you
-            read them.
-          </p>
-
-          <div class="card gh-panel" id="gh-panel" data-user="nishantkluhera">
-            <div class="gh-head">
-              <h3 class="stats-title">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="18"
-                  height="18"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M9 19c-4.3 1.3-4.3-2.2-6-2.8m12 5v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.4 4.4 0 0 0-.1-3.3s-1-.3-3.3 1.2a11.4 11.4 0 0 0-6 0C6.7 1.4 5.7 1.7 5.7 1.7a4.4 4.4 0 0 0-.1 3.3A4.7 4.7 0 0 0 4.3 8.2c0 4.7 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"
-                  ></path>
-                </svg>
-                GitHub
-              </h3>
-              <div class="gh-handle">
-                <span>@nishantkluhera</span>
-                <a
-                  class="gh-profile-link"
-                  href="https://github.com/nishantkluhera"
-                  target="_blank"
-                  rel="noopener"
-                  >Profile</a
-                >
-              </div>
-            </div>
-            <div class="gh-stats" id="gh-stats" aria-live="polite"></div>
-            <div class="gh-langs" id="gh-langs"></div>
-            <div class="gh-repos" id="gh-repos">
-              <p class="repos-loading">
-                <span class="spinner" aria-hidden="true"></span>
-                Loading latest repositories&hellip;
-              </p>
-            </div>
-          </div>
-
-          <div class="stats-grid stats-secondary">
-            <div class="stats-card">
-              <h3 class="stats-title">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="17"
-                  height="17"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path>
-                </svg>
-                Codeforces
-              </h3>
-              <div class="stats-content">
-                <img
-                  id="codeforces-card-img"
-                  src="https://codeforces-stats-vlx.vercel.app/api/card?username=nishantluhera&v2&theme=default"
-                  alt="Codeforces statistics for nishantluhera"
-                  loading="lazy"
-                  decoding="async"
-                  data-fallback="https://codeforces.com/profile/nishantluhera"
-                  data-fallback-label="View Codeforces profile"
-                />
-              </div>
-            </div>
-
-            <div class="stats-card">
-              <h3 class="stats-title">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="17"
-                  height="17"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path d="M12 3l9 6-9 12L3 9l9-6z"></path>
-                  <path d="M3 9h18"></path>
-                </svg>
-                LeetCode
-              </h3>
-              <div class="stats-content">
-                <img
-                  id="leetcode-stats-img"
-                  src="https://github-readme-leetcode-card.romitsagu.com/nishantluhera?theme=light&show=graph,recent"
-                  alt="LeetCode statistics for nishantluhera"
-                  loading="lazy"
-                  decoding="async"
-                  data-fallback="https://leetcode.com/u/nishantluhera/"
-                  data-fallback-label="View LeetCode profile"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 08 · CORRESPONDENCE ==================== -->
-      <section
-        id="contact"
-        class="reveal department"
-        aria-labelledby="contact-title"
-      >
-        <div class="dept-margin">
-          <p class="folio">08</p>
-          <p class="kicker">Correspondence</p>
-        </div>
-        <div class="dept-body">
-          <h2 class="section-title" id="contact-title">Situations wanted</h2>
-          <p class="deck">
-            The classified section, in which the author seeks employment.
-          </p>
-
-          <div class="classified">
-            <p class="classified-head">
-              <span>Situations wanted</span>
-              <span>No fee to the right team</span>
-            </p>
-            <div class="classified-body">
-              <p>
-                Systems engineer, graduated 2026. Python, C++, Rust, Go, Triton.
-                Writes kernels by hand; will not hand-roll your auth. Interested
-                in hard problems in inference, infrastructure and developer
-                tools &mdash; the kind that come with a number attached.
-              </p>
-              <p>
-                <strong>Wants:</strong> India on-site or hybrid, remote
-                anywhere, or relocation to Singapore, Japan or the Nordics.
-              </p>
-              <p>
-                <strong>Replies to:</strong> the address below. Measured
-                applicants only.
-              </p>
-            </div>
-          </div>
-
-          <div class="contact-cta">
-            <p>
-              If that sounds like your team &mdash; or you just want to argue
-              about batch sizes &mdash; the inbox is open.
-            </p>
-            <div class="hero-contact">
+              GitHub
+            </h3>
+            <div class="gh-handle">
+              <span>@nishantkluhera</span>
               <a
-                class="contact-item js-email"
-                data-u="nishantkluhera"
-                data-d="gmail.com"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  stroke-width="1.5"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <rect x="3" y="5" width="18" height="14" rx="1.5"></rect>
-                  <path d="M3 7l9 6 9-6"></path>
-                </svg>
-                <span class="email-text">Email</span>
-              </a>
-              <a
-                href="https://linkedin.com/in/nishantkluhera"
-                target="_blank"
-                rel="noopener"
-                class="contact-item"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  stroke-width="1.5"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <rect x="3" y="3" width="18" height="18" rx="1.5"></rect>
-                  <line x1="7.5" y1="10" x2="7.5" y2="17"></line>
-                  <circle cx="7.5" cy="7" r="0.9" fill="currentColor"></circle>
-                  <path d="M11.5 17v-4a2.5 2.5 0 0 1 5 0v4"></path>
-                </svg>
-                LinkedIn
-              </a>
-              <a
+                class="gh-profile-link"
                 href="https://github.com/nishantkluhera"
                 target="_blank"
                 rel="noopener"
-                class="contact-item"
+                >profile</a
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  stroke-width="1.5"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M9 19c-4.3 1.3-4.3-2.2-6-2.8m12 5v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.4 4.4 0 0 0-.1-3.3s-1-.3-3.3 1.2a11.4 11.4 0 0 0-6 0C6.7 1.4 5.7 1.7 5.7 1.7a4.4 4.4 0 0 0-.1 3.3A4.7 4.7 0 0 0 4.3 8.2c0 4.7 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"
-                  ></path>
-                </svg>
-                GitHub
-              </a>
-              <a
-                href="https://twitter.com/243nishant"
-                target="_blank"
-                rel="noopener"
-                class="contact-item"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  stroke-width="1.5"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M4 4l7.5 9.5L4.5 20h2.2l5.7-5.5L17 20h3l-7.8-9.9L19.4 4h-2.2l-5.2 5L7 4H4z"
-                    fill="currentColor"
-                    stroke="none"
-                  ></path>
-                </svg>
-                Twitter
-              </a>
             </div>
-            <a
-              href="resume.pdf"
-              target="_blank"
-              rel="noopener"
-              class="btn btn-primary"
-            >
-              Read the r&eacute;sum&eacute; (PDF)
-            </a>
+          </div>
+          <div class="gh-stats" id="gh-stats" aria-live="polite"></div>
+          <div class="gh-langs" id="gh-langs"></div>
+          <div class="gh-repos" id="gh-repos">
+            <p class="repos-loading">
+              <span class="spinner" aria-hidden="true"></span> pulling the
+              latest…
+            </p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="card stats-card cut">
+            <h3 class="gh-title">
+              <svg
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                stroke="currentColor"
+                stroke-width="1.75"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path>
+              </svg>
+              Codeforces
+            </h3>
+            <div class="stats-content">
+              <img
+                id="codeforces-card-img"
+                src="https://codeforces-stats-vlx.vercel.app/api/card?username=nishantluhera&v2&theme=default"
+                alt="Codeforces statistics for nishantluhera"
+                loading="lazy"
+                decoding="async"
+                data-fallback="https://codeforces.com/profile/nishantluhera"
+                data-fallback-label="View Codeforces profile"
+              />
+            </div>
+          </div>
+
+          <div class="card stats-card cut">
+            <h3 class="gh-title">
+              <svg
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                stroke="currentColor"
+                stroke-width="1.75"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path d="M12 3l9 6-9 12L3 9l9-6z"></path>
+                <path d="M3 9h18"></path>
+              </svg>
+              LeetCode
+            </h3>
+            <div class="stats-content">
+              <img
+                id="leetcode-stats-img"
+                src="https://github-readme-leetcode-card.romitsagu.com/nishantluhera?theme=light&show=graph,recent"
+                alt="LeetCode statistics for nishantluhera"
+                loading="lazy"
+                decoding="async"
+                data-fallback="https://leetcode.com/u/nishantluhera/"
+                data-fallback-label="View LeetCode profile"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Giant closing publisher's mark -->
-      <div class="bleed-word" aria-hidden="true">The Kernel</div>
+      <!-- ========================= 07 · TEAR-OFF ========================= -->
+      <section id="contact" class="spread reveal" aria-labelledby="tear-title">
+        <div class="cutline" aria-hidden="true"><span>cut here</span></div>
+
+        <div class="spread-head">
+          <span class="spread-num">07</span>
+          <h2 class="plate" id="tear-title" data-text="Tear-off">Tear-off</h2>
+          <p class="scribble">
+            tear along the dotted line, post it, get an answer
+          </p>
+        </div>
+
+        <div class="coupon">
+          <span class="scissors" aria-hidden="true">&#9986;</span>
+          <p class="coupon-head">KERNEL PANIC — subscription coupon</p>
+
+          <div class="coupon-grid">
+            <div class="coupon-field">
+              <span class="coup-label">Name</span>
+              <span class="coup-line" aria-hidden="true"></span>
+            </div>
+            <div class="coupon-field">
+              <span class="coup-label">Team</span>
+              <span class="coup-line" aria-hidden="true"></span>
+            </div>
+            <div class="coupon-field full">
+              <span class="coup-label">The problem, in one sentence</span>
+              <span class="coup-line" aria-hidden="true"></span>
+            </div>
+            <div class="coupon-field full">
+              <span class="coup-label">What it is worth to you</span>
+              <span class="coup-line" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <p class="coupon-copy">
+            I&rsquo;m looking for hard problems in inference, infrastructure and
+            developer tools — the kind that come with a number attached. India
+            on-site or hybrid, remote anywhere, or relocation to Singapore,
+            Japan or the Nordics.
+            <strong
+              >Résumé available on request, and it is a normal résumé</strong
+            >
+            — this page is the one that shouts.
+          </p>
+
+          <div class="coupon-actions">
+            <a
+              class="btn btn-primary js-email"
+              data-u="nishantkluhera"
+              data-d="gmail.com"
+            >
+              <span class="email-text">Email me</span>
+            </a>
+            <a
+              class="btn btn-ghost"
+              href="resume.pdf"
+              target="_blank"
+              rel="noopener"
+              >Résumé (PDF)</a
+            >
+          </div>
+
+          <div class="coupon-links">
+            <a
+              class="stamp-link"
+              href="https://github.com/nishantkluhera"
+              target="_blank"
+              rel="noopener"
+              >GitHub</a
+            >
+            <a
+              class="stamp-link"
+              href="https://linkedin.com/in/nishantkluhera"
+              target="_blank"
+              rel="noopener"
+              >LinkedIn</a
+            >
+            <a
+              class="stamp-link"
+              href="https://twitter.com/243nishant"
+              target="_blank"
+              rel="noopener"
+              >Twitter</a
+            >
+          </div>
+
+          <p class="coupon-fine">
+            No fee to the right team · replies within a day, usually two · will
+            not hand-roll your auth
+          </p>
+        </div>
+      </section>
     </main>
 
-    <!-- Colophon -->
-    <footer class="colophon">
+    <!-- ============================ BACK PAGE ============================ -->
+    <footer class="backpage">
       <div class="container">
-        <div class="colophon-grid">
+        <div class="backpage-grid">
           <div>
-            <p class="colophon-head">Colophon</p>
+            <p class="backpage-title">Kernel Panic</p>
             <p>
-              The Kernel is written, edited, typeset and fact-checked by Nishant
-              Luhera, who is also the only subscriber. Set in
-              <em>Fraunces</em> and <em>Inter</em>. Hand-written HTML, CSS and
-              JavaScript &mdash; no framework, no build step. Ornaments drawn in
-              CSS. Printed on the world wide web.
+              Written, cut out, taped and stapled by Nishant Luhera, who is also
+              the editor, the fact-checker and the only subscriber. Set in
+              Archivo Black, Inter and a marker pen. Hand-written HTML and CSS —
+              no framework, no build step. Torn edges drawn with
+              <code>clip-path</code>, halftone in a gradient, watercolour in a
+              blur.
             </p>
             <p>
               Made with Claude, which is faster and easier to maintain than
@@ -1418,23 +1059,22 @@ subject to  &Sigma;<sub>i</sub> mem<sub>i</sub>(b<sub>i</sub>) &le; budget
             </p>
           </div>
           <div>
-            <p class="colophon-head">Corrections &amp; letters</p>
+            <p class="backpage-title">Colophon</p>
             <p>
               <a class="js-email" data-u="nishantkluhera" data-d="gmail.com"
-                ><span class="email-text"
-                  >nishantkluhera [at] gmail.com</span
-                ></a
+                ><span class="email-text">nishantkluhera [at] gmail</span></a
               >
             </p>
+            <p class="barcode" aria-hidden="true"></p>
             <p class="footer-seed">
-              &copy; 2027 Nishant Luhera &middot; Issue 01 &middot; MIT licensed
+              &copy; 2027 Nishant Luhera · Issue #1 · MIT licensed
             </p>
           </div>
         </div>
       </div>
     </footer>
 
-    <!-- Command palette (⌘K / Ctrl+K) -->
+    <!-- Command palette -->
     <div
       class="cmdk"
       id="cmdk"
@@ -1451,7 +1091,7 @@ subject to  &Sigma;<sub>i</sub> mem<sub>i</sub>(b<sub>i</sub>) &le; budget
             width="18"
             height="18"
             stroke="currentColor"
-            stroke-width="1.75"
+            stroke-width="2.25"
             fill="none"
             aria-hidden="true"
           >
@@ -1462,7 +1102,7 @@ subject to  &Sigma;<sub>i</sub> mem<sub>i</sub>(b<sub>i</sub>) &le; budget
             id="cmdk-input"
             class="cmdk-input"
             type="text"
-            placeholder="Search the issue or jump to…"
+            placeholder="Find a page, a project, a way out…"
             autocomplete="off"
             autocorrect="off"
             spellcheck="false"
@@ -1480,7 +1120,7 @@ subject to  &Sigma;<sub>i</sub> mem<sub>i</sub>(b<sub>i</sub>) &le; budget
           aria-label="Commands"
         ></ul>
         <div class="cmdk-empty" id="cmdk-empty" hidden>
-          Nothing in this issue. Try “work”, “kernel” or “contact”.
+          Nothing here. Try “kernel”, “work” or “email”.
         </div>
       </div>
     </div>

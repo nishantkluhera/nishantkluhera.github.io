@@ -3,10 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Erratum — Page Not Found | The Kernel</title>
+    <title>404 — cut from the issue | Kernel Panic</title>
     <meta name="robots" content="noindex" />
 
-    <!-- Apply the saved edition before first paint -->
     <script>
       (function () {
         try {
@@ -18,106 +17,80 @@
       })();
     </script>
 
-    <meta name="theme-color" content="#f2ece0" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%226%22 fill=%22%23191712%22/><text y=%2270%22 x=%2250%22 font-size=%2258%22 font-family=%22Georgia,serif%22 font-weight=%22bold%22 fill=%22%23f2ece0%22 text-anchor=%22middle%22>K</text></svg>"
-    />
+    <meta name="theme-color" content="#f3ead6" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;700&family=Permanent+Marker&display=swap"
     />
-
     <link rel="stylesheet" href="/style.css" />
-
-    <style>
-      .erratum {
-        position: relative;
-        z-index: 2;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        padding: clamp(2rem, 8vw, 6rem) 0;
-      }
-
-      .erratum-folio {
-        font-family: var(--font-display);
-        font-size: clamp(4rem, 16vw, 9rem);
-        line-height: 0.85;
-        letter-spacing: -0.045em;
-        font-variation-settings:
-          "SOFT" 20,
-          "WONK" 1,
-          "opsz" 144;
-        border-bottom: 1px solid var(--ink);
-        padding-bottom: 0.15em;
-        margin-bottom: 0.45em;
-      }
-
-      .erratum-slip {
-        border: 1px solid var(--ink);
-        padding: clamp(1.1rem, 3vw, 1.75rem);
-        max-width: 34rem;
-        background: var(--paper-2);
-      }
-
-      .erratum-slip p {
-        font-size: 0.95rem;
-        line-height: 1.68;
-        color: var(--ink-2);
-        margin-bottom: 0.85rem;
-      }
-
-      .erratum-slip p:last-child {
-        margin-bottom: 0;
-      }
-
-      .erratum-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.7rem;
-        margin-top: 1.75rem;
-      }
-    </style>
   </head>
 
   <body>
-    <div class="paper-tooth" aria-hidden="true"></div>
+    <div class="paper-grain" aria-hidden="true"></div>
+    <div class="washes" aria-hidden="true">
+      <span class="wash w1"></span>
+      <span class="wash w3"></span>
+    </div>
 
-    <main class="erratum container">
-      <p class="cover-kicker" style="margin-bottom: 1.1rem">
-        <span class="rule-mark"></span>
-        Erratum &middot; The Kernel
-      </p>
+    <main class="container">
+      <section class="spread" style="padding-top: clamp(2.5rem, 8vw, 5rem)">
+        <p class="sticker issue">Issue #1 · Erratum</p>
 
-      <p class="erratum-folio">404</p>
+        <h1
+          class="plate"
+          data-text="404"
+          style="font-size: clamp(4.5rem, 20vw, 10rem); margin-bottom: 0.6rem"
+        >
+          404
+        </h1>
 
-      <h1 class="section-title" style="margin-bottom: 1.1rem">
-        This page is not in the issue
-      </h1>
+        <p class="scribble">this page never made it to the photocopier</p>
 
-      <div class="erratum-slip">
-        <p>
-          <strong>Correction.</strong> The page you asked for does not exist. It
-          may have been cut at the last minute, spiked, or the link may have
-          been set wrong in the previous edition.
-        </p>
-        <p>
-          The typesetter has been spoken to. The typesetter is the author, so it
-          was an awkward conversation.
-        </p>
-        <p>The rest of the issue is intact and, frankly, better.</p>
-      </div>
+        <div class="cut taped" style="max-width: 40rem; margin-top: 1.6rem">
+          <p class="label">What happened</p>
+          <p class="body">
+            The page you asked for was cut at the last minute. It may have been
+            spiked, mistyped, or stapled into the wrong copy.
+          </p>
+          <p class="body">
+            The typesetter has been spoken to. The typesetter is also the
+            author, so it was an awkward conversation.
+          </p>
+          <p
+            class="erratum"
+            style="
+              border-top: 2px dashed var(--line);
+              padding-top: 0.7rem;
+              margin-top: 0.9rem;
+            "
+          >
+            <span class="stamp sm rotate-l">erratum</span>
+            The rest of the issue is intact and, frankly, better.
+          </p>
+        </div>
 
-      <div class="erratum-actions">
-        <a href="/" class="btn btn-primary">Back to the cover</a>
-        <a href="/#contact" class="btn btn-secondary">Write to the editor</a>
-      </div>
+        <div class="flyer-cta" style="margin-top: 1.8rem">
+          <a href="/" class="btn btn-primary">Back to the cover</a>
+          <a href="/#contact" class="btn btn-ghost">Write to the editor</a>
+        </div>
+      </section>
     </main>
+
+    <style>
+      .cut .body {
+        font-size: 0.94rem;
+        line-height: 1.62;
+        color: var(--ink-2);
+        margin-bottom: 0.7rem;
+      }
+
+      .cut .body:last-of-type {
+        margin-bottom: 0;
+      }
+    </style>
   </body>
 </html>

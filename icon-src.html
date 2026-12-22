@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>Kernel Panic — icon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap"
+    />
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .mark {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffd21f;
+      }
+
+      /* Cut-out chip with a misregistered shadow, scaled by viewport so one file
+       renders 512 / 192 / 180 px. */
+      .chip {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 62vmin;
+        height: 62vmin;
+        background: #f3ead6;
+        border: 3.2vmin solid #16130f;
+        transform: rotate(-4deg);
+      }
+
+      .chip::after {
+        content: "";
+        position: absolute;
+        inset: -3.2vmin;
+        transform: translate(3.4vmin, 3.4vmin);
+        border: 3.2vmin solid #e81d76;
+        z-index: -1;
+      }
+
+      .chip span {
+        font-family: "Archivo Black", "Arial Black", sans-serif;
+        font-size: 30vmin;
+        line-height: 1;
+        color: #16130f;
+        letter-spacing: -0.04em;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="mark">
+      <div class="chip"><span>KP</span></div>
+    </div>
+  </body>
+</html>

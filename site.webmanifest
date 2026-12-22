@@ -1,12 +1,12 @@
 {
-  "name": "The Kernel — Nishant Luhera",
-  "short_name": "The Kernel",
-  "description": "A one-man magazine about the layer below the stack, by Nishant Luhera — systems engineer working on LLM inference, quantization and developer tools.",
+  "name": "Kernel Panic — a zine by Nishant Luhera",
+  "short_name": "Kernel Panic",
+  "description": "A zine about the layer below the stack, by Nishant Luhera — co-founder at MershLab, writing inference kernels by hand.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f2ece0",
-  "theme_color": "#f2ece0",
+  "background_color": "#f3ead6",
+  "theme_color": "#f3ead6",
   "icons": [
     {
       "src": "/icon-192.png",
