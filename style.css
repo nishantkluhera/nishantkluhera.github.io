@@ -1280,6 +1280,34 @@ html:not(.js) .cover-title .char {
   white-space: nowrap;
 }
 
+/* Also shipped — the compact strip that closes the features department */
+.also-shipped {
+  margin-top: 1.6rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.also-head {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.55rem;
+}
+
+.also-shipped p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+  max-width: 46rem;
+}
+
+.also-shipped a {
+  color: var(--accent);
+  border-bottom: 1px solid currentColor;
+}
+
 /* ---------------------------------------------------------- field notes -- */
 .skills-container {
   display: grid;

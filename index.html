@@ -34,11 +34,11 @@
     <!-- Meta tags for SEO -->
     <meta
       name="description"
-      content="The Kernel is a one-man magazine by Nishant Luhera, systems engineer. Cover story: why he writes his own inference kernels. Also inside: a quantization engine that beats bitsandbytes on NF4 perplexity."
+      content="The Kernel is a one-man magazine by Nishant Luhera, co-founder at MershLab and systems engineer. Cover story: why he writes his own inference kernels. Also inside: a quantization engine that beats bitsandbytes on NF4 perplexity."
     />
     <meta
       name="keywords"
-      content="Nishant Luhera, systems engineer, LLM inference, quantization, Triton, CUDA, PyTorch, MershLab, AtlasInfer, CodeQuorum, Gurgaon"
+      content="Nishant Luhera, co-founder at MershLab and systems engineer, LLM inference, quantization, Triton, CUDA, PyTorch, post-training, MershLab, Saturday, MershTrust, AtlasInfer, CitePulse, CodeQuorum, Gurgaon"
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#f2ece0" />
@@ -57,7 +57,7 @@
     <meta property="og:title" content="The Kernel — Nishant Luhera" />
     <meta
       property="og:description"
-      content="A one-man magazine about the layer below the stack. Cover story: why I write my own inference kernels."
+      content="A one-man magazine about the layer below the stack. Cover story: a 35B mixture of experts running on a single 24 GB GPU."
     />
     <meta
       property="og:image"
@@ -70,7 +70,7 @@
     <meta name="twitter:title" content="The Kernel — Nishant Luhera" />
     <meta
       name="twitter:description"
-      content="A one-man magazine about the layer below the stack. Cover story: why I write my own inference kernels."
+      content="A one-man magazine about the layer below the stack. Cover story: a 35B mixture of experts running on a single 24 GB GPU."
     />
     <meta
       name="twitter:image"
@@ -238,9 +238,9 @@
             <span class="cover-story-tag">Cover story &middot; p.&nbsp;02</span>
             <span class="cover-story-title">Why I write my own kernels</span>
             <span class="cover-story-deck">
-              A quantization engine that matches <code>bitsandbytes</code> on
-              INT8, beats its NF4 perplexity, and decodes 1.95&times; faster
-              than FP16 on a batch of one.
+              A 35-billion-parameter mixture of experts, running on one
+              24&nbsp;GB GPU &mdash; and why the arithmetic had to be rewritten
+              to make it fit.
             </span>
           </a>
 
@@ -251,7 +251,7 @@
                 <span>03</span> Dispatches — MershLab, Livepeer, IIT Bombay
               </li>
               <li>
-                <span>04</span> Features — three builds and what they measured
+                <span>04</span> Features — four builds and a launch this month
               </li>
               <li>
                 <span>05</span> Field Notes — the stack, and where each part
@@ -351,10 +351,6 @@
           <a href="#contact" class="btn btn-secondary">Situations wanted</a>
         </div>
 
-        <p class="availability">
-          Available for work from 2027 &mdash; see
-          <a href="#contact">p.&nbsp;08</a>
-        </p>
       </section>
 
       <!-- ========================= 01 · LETTER ========================= -->
@@ -385,21 +381,27 @@
             </p>
 
             <p>
-              That habit has a price. AtlasInfer, my quantization engine,
-              <em>matches</em> <code>bitsandbytes</code> at INT8 rather than
-              beating it. I wrote the whole thing from scratch partly to find
-              out where that ceiling came from, and the answer turned out to be
-              interesting enough to be this issue&rsquo;s
-              <a href="#essay">cover story</a>.
+              That habit has a price and a payoff. AtlasInfer, my quantization
+              engine, started life matching <code>bitsandbytes</code> at INT8 and
+              not much else. Three versions later it runs a 35-billion-parameter
+              mixture of experts on a single 24&nbsp;GB GPU. Both facts are in
+              this issue&rsquo;s <a href="#essay">cover story</a>, because the
+              second one is only worth anything if you admit the first.
             </p>
 
             <p>
-              Since May 2026 I&rsquo;ve been a founding engineer at MershLab,
-              building an AI-driven WhatsApp lead platform for Indian SMBs with
-              two other people. Before that I shipped a paid image-inpainting
-              pipeline into Livepeer&rsquo;s decentralised GPU network, and did
-              NLP research at IIT Bombay, where Indic script detection turned
-              out to be considerably harder than the papers suggest.
+              Since May 2026 I&rsquo;ve been a co-founder and founding engineer
+              at MershLab, an AI research lab, where we have shipped
+              <a href="https://saturday.mershlab.com" target="_blank" rel="noopener">Saturday</a>
+              &mdash; a free, local-first desktop agent &mdash; and
+              <a href="https://mershtrust.com" target="_blank" rel="noopener">MershTrust</a>,
+              which gives every agent decision a receipt anyone can check. Before
+              that I shipped a paid image-inpainting pipeline into
+              Livepeer&rsquo;s decentralised GPU network, and did NLP research at
+              IIT Bombay, where Indic script detection turned out to be
+              considerably harder than the papers suggest. I also run
+              <a href="#projects">CitePulse</a>, an independent B2B SaaS that goes
+              live this month.
             </p>
 
             <p>
@@ -419,516 +421,568 @@
       </section>
 
       <!-- ====================== 02 · COVER STORY ====================== -->
-      <section
-        id="essay"
-        class="reveal department"
-        aria-labelledby="essay-title"
-      >
-        <div class="dept-margin">
-          <p class="folio">02</p>
-          <p class="kicker">Cover<br />story</p>
-        </div>
-        <div class="dept-body">
-          <h2 class="section-title" id="essay-title">
-            Why I write my own kernels
-          </h2>
-          <p class="deck">
-            &ldquo;It matches <code>bitsandbytes</code>&rdquo; is a much weaker
-            sentence than it sounds.
-          </p>
-          <p class="byline">
-            By Nishant Luhera &middot; on quantizing a model without importing
-            the answer
-          </p>
+<section id="essay" class="reveal department" aria-labelledby="essay-title">
+  <div class="dept-margin">
+    <p class="folio">02</p>
+    <p class="kicker">Cover<br />story</p>
+  </div>
+  <div class="dept-body">
+    <h2 class="section-title" id="essay-title">Why I write my own kernels</h2>
+    <p class="deck">
+      A 35-billion-parameter mixture of experts, running on one 24&nbsp;GB GPU.
+      That is the whole argument.
+    </p>
+    <p class="byline">
+      By Nishant Luhera &middot; on quantization, kernels, and not importing the
+      answer
+    </p>
 
-          <div class="prose prose-wide">
-            <p class="dropcap">
-              The most common question I get about AtlasInfer is why it exists.
-              <code>bitsandbytes</code> is right there. It&rsquo;s maintained,
-              it&rsquo;s faster to adopt, and it will never be my problem at
-              2&nbsp;a.m.
-            </p>
+    <div class="prose prose-wide">
+      <p class="dropcap">
+        The most common question I get about AtlasInfer is why it exists.
+        <code>bitsandbytes</code> is right there. It is maintained, it is faster
+        to adopt, and it will never be my problem at 2&nbsp;a.m.
+      </p>
 
-            <p>
-              The honest answer is that I couldn&rsquo;t measure it. Repeating a
-              number you didn&rsquo;t compute isn&rsquo;t a result, it&rsquo;s a
-              coincidence. So I wrote a mixed-precision quantizer from scratch
-              &mdash; per-layer FP16, INT8 and 4-bit NF4, no
-              <code>bitsandbytes</code>, no <code>auto-gptq</code> &mdash; on
-              the theory that the only way to find a ceiling is to build
-              something that hits it.
-            </p>
+      <p>
+        The honest answer is that I could not measure it. Repeating a number you
+        did not compute is not a result, it is a coincidence. So I wrote a
+        mixed-precision quantizer from scratch &mdash; INT8, FP8 E4M3, NF4,
+        MXFP4 and NVFP4, no <code>bitsandbytes</code>, no
+        <code>auto-gptq</code> &mdash; on the theory that the only way to find a
+        ceiling is to build something that hits it.
+      </p>
 
-            <p>Two things came out of that.</p>
+      <p>
+        Three versions later, the ceiling moved. AtlasInfer&nbsp;3.0 runs
+        Qwen4-35B-A3B &mdash; a 35-billion-parameter mixture of experts that
+        wants roughly 108&nbsp;GB in BF16 &mdash; on a single 24&nbsp;GB NVIDIA
+        L4, at 8.095 perplexity, with no VRAM spilled to the host. That is not a
+        benchmark trick. It is what happens when every layer gets its own
+        bit-width instead of a policy imposed from above.
+      </p>
 
-            <p>
-              The first is a decision no per-layer heuristic can make.
-              Quantization usually picks a bit-width for each layer by looking
-              at that layer alone. I cast the whole assignment as a
-              <strong>multiple-choice knapsack</strong> and solved it with
-              dynamic programming over a sensitivity profile: every layer gets a
-              menu of bit-widths with a measured cost, the memory budget is the
-              constraint, and the solver minimises total perplexity damage
-              across the network. At equal memory, that cut 4-bit perplexity
-              loss by about <strong>35%</strong> against uniform assignment.
-            </p>
+      <p>Two things got it there.</p>
 
-            <p>
-              The second is that the win wasn&rsquo;t only in the arithmetic. A
-              4-bit model isn&rsquo;t smaller in any useful sense until
-              something can multiply against it. So I wrote fused dequant-GEMM
-              kernels in Triton &mdash; W8A16 and W4A16 &mdash; and reached
-              <strong
-                >1.4&ndash;1.95&times; faster batch-1 decode than FP16</strong
-              >
-              on an RTX&nbsp;3060, with an eager fallback so the engine still
-              runs on a CPU or on Windows.
-            </p>
+      <p>
+        <strong>The first is the allocation.</strong> Quantization usually picks
+        a bit-width per layer by looking at that layer alone. I solve the whole
+        assignment at once: a Fisher-based sensitivity profile gives every layer
+        a cost curve, the memory ceiling is the constraint, and a dynamic
+        program minimises total perplexity damage across the network. At 4.47
+        bits that cuts <strong>31% of the 4-bit perplexity gap</strong> (+0.194
+        against +0.283), and at 8 bits INT8 is <strong>lossless</strong> &mdash;
+        +0.000 perplexity on the 4B and +0.001 on the 9B.
+      </p>
 
-            <blockquote class="pullquote">
-              <p>
-                A library tells you what is possible. Only the source tells you
-                what it costs.
-              </p>
-            </blockquote>
+      <p>
+        <strong
+          >The second is that none of it matters until something can multiply
+          against it.</strong
+        >
+        A 4-bit model is not smaller in any useful sense if the dequant happens
+        in six separate passes. So the fused dequant-GEMM kernels are written by
+        hand in Triton &mdash; W4A16 and FP8A16 &mdash; and they reach
+        <strong>85&ndash;95% of the theoretical HBM bandwidth ceiling</strong>
+        on Ada Lovelace: 2.04&times; over FP16 for FP8A16, 3.54&times; for
+        W4A16.
+      </p>
 
-            <p>
-              Here is the part that keeps the claim honest. At INT8 I match
-              <code>bitsandbytes</code> and no better. It&rsquo;s a good library
-              and I have no interest in pretending otherwise. The advantage
-              shows up at NF4 perplexity and at decode speed, and both of those
-              are narrower claims than &ldquo;faster inference&rdquo;.
-            </p>
+      <blockquote class="pullquote">
+        <p>
+          A library tells you what is possible. Only the source tells you what
+          it costs.
+        </p>
+      </blockquote>
 
-            <p>
-              The 1.95&times; is batch-1 decode, which is the least
-              representative benchmark in LLM serving &mdash; real serving
-              batches, because batching is the entire reason GPUs are worth
-              paying for. I quote it anyway because it isolates the kernel from
-              the scheduler, and the kernel is the only thing I changed.
-            </p>
+      <p>
+        Here is the part that keeps the claim honest. The 35B result is a
+        mixture of experts, where only a fraction of the parameters fire per
+        token &mdash; the win comes as much from where the experts live as from
+        the bit-widths, and a small dense model will not buy you the same
+        multiple. Single-stream, batch-1 decode is also the most forgiving
+        workload you can quote; real serving batches, for the reason that
+        batching is the entire reason a GPU is worth renting.
+      </p>
 
-            <p>
-              I don&rsquo;t hand-roll everything, either. My collaborative
-              editor uses <code>scrypt</code> for password hashing. I
-              didn&rsquo;t write my own crypto and I wouldn&rsquo;t let you
-              watch me try.
-            </p>
+      <p>
+        3.0 runs on Apple Silicon too. The engine resolves CUDA, then MPS, then
+        CPU, and profiling a 0.8B model takes 28 seconds on an M5. I do not have
+        a datacentre, and neither do most of the people this is for. That is the
+        constraint the whole project is designed around.
+      </p>
 
-            <aside class="aside-box">
-              <p class="aside-head">
-                Technical aside &mdash; the knapsack, in one line
-              </p>
-              <pre><code>minimise  &Sigma;<sub>i</sub> loss<sub>i</sub>(b<sub>i</sub>)
+      <p>
+        I still do not hand-roll everything. The collaborative editor uses
+        <code>scrypt</code> for password hashing. I did not write my own crypto
+        and I would not let you watch me try.
+      </p>
+
+      <aside class="aside-box">
+        <p class="aside-head">
+          Technical aside &mdash; the allocation, in one line
+        </p>
+        <pre><code>minimise  &Sigma;<sub>i</sub> loss<sub>i</sub>(b<sub>i</sub>)
 subject to  &Sigma;<sub>i</sub> mem<sub>i</sub>(b<sub>i</sub>) &le; budget
-            b<sub>i</sub> &isin; {FP16, INT8, NF4}</code></pre>
-              <p>
-                Solved by dynamic programming over layers &times; budget, using
-                a calibration-based sensitivity profiler for
-                <code>loss<sub>i</sub></code
-                >. The layers are not independent decisions &mdash; that&rsquo;s
-                the whole point.
+            b<sub>i</sub> &isin; {INT8, FP8, NF4, MXFP4, NVFP4}</code></pre>
+        <p>
+          Solved by dynamic programming over layers &times; budget, with a
+          Fisher-information profiler supplying
+          <code>loss<sub>i</sub></code
+          >. The layers are not independent decisions &mdash; that is the whole
+          point, and it is why a per-layer heuristic leaves 31% on the table.
+        </p>
+      </aside>
+
+      <p class="footnote">
+        <strong>Footnote.</strong> The 2.04&times; and 3.54&times; figures come
+        from <code>triton.testing.do_bench</code> on a coalesced
+        <code>(K, N)</code> weight layout with <code>@triton.autotune</code>.
+        The eager CPU and Windows fallback is the least interesting code in the
+        repository, and the reason the numbers exist at all: a benchmark you
+        cannot reproduce is a press release.
+      </p>
+
+      <p class="essay-close">
+        If your team owns a layer like this &mdash; kernels, quantized
+        inference, the last 20% that no library will get for you &mdash;
+        <a href="#contact">write to me</a>. I would like to be measured.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 03 · DISPATCHES ======================= -->
+<section
+  id="experience"
+  class="reveal department"
+  aria-labelledby="experience-title"
+>
+  <div class="dept-margin">
+    <p class="folio">03</p>
+    <p class="kicker">Dispatches</p>
+  </div>
+  <div class="dept-body">
+    <h2 class="section-title" id="experience-title">Where I&rsquo;ve been</h2>
+    <p class="deck">Three datelines, and what each one actually paid.</p>
+
+    <div class="timeline">
+      <div
+        class="timeline-progress"
+        id="timeline-progress"
+        aria-hidden="true"
+      ></div>
+
+      <article class="timeline-item">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-content">
+          <div class="timeline-header">
+            <div class="timeline-title-group">
+              <p class="dispatch-num">Dispatch one</p>
+              <h3>Co-Founder &amp; Founding Engineer</h3>
+              <p class="company-meta">
+                MershLab <span>&middot;</span> AI research lab, Gurgaon &amp;
+                remote
               </p>
-            </aside>
-
-            <p class="footnote">
-              <strong>Footnote.</strong> The eager CPU/Windows fallback
-              isn&rsquo;t the interesting code. It&rsquo;s the reason the
-              numbers above exist at all: without it the engine could only be
-              tested on one machine, and a benchmark you can&rsquo;t reproduce
-              is a press release.
-            </p>
-
-            <p class="essay-close">
-              If your team owns a layer like this &mdash; kernels, quantized
-              inference, the last 20% that no library will get for you &mdash;
-              <a href="#contact">write to me</a>. I&rsquo;d like to be measured.
-            </p>
+            </div>
+            <p class="timeline-date">May 2026 &mdash; present</p>
           </div>
-        </div>
-      </section>
-
-      <!-- ======================= 03 · DISPATCHES ======================= -->
-      <section
-        id="experience"
-        class="reveal department"
-        aria-labelledby="experience-title"
-      >
-        <div class="dept-margin">
-          <p class="folio">03</p>
-          <p class="kicker">Dispatches</p>
-        </div>
-        <div class="dept-body">
-          <h2 class="section-title" id="experience-title">
-            Where I&rsquo;ve been
-          </h2>
-          <p class="deck">Three datelines, and what each one actually paid.</p>
-
-          <div class="timeline">
-            <div
-              class="timeline-progress"
-              id="timeline-progress"
-              aria-hidden="true"
-            ></div>
-
-            <article class="timeline-item">
-              <div class="timeline-dot" aria-hidden="true"></div>
-              <div class="timeline-content">
-                <div class="timeline-header">
-                  <div class="timeline-title-group">
-                    <p class="dispatch-num">Dispatch one</p>
-                    <h3>Founding Engineer</h3>
-                    <p class="company-meta">
-                      MershLab <span>&middot;</span> stealth startup
-                    </p>
-                  </div>
-                  <p class="timeline-date">May 2026 &mdash; present</p>
-                </div>
-                <p class="dispatch-deck">
-                  An AI-driven WhatsApp lead-acquisition platform for Indian
-                  SMBs, built by three people.
-                </p>
-                <div class="timeline-body">
-                  <ul>
-                    <li>
-                      Architected and largely built, end to end, a 4-package
-                      TypeScript monorepo (Next.js&nbsp;14, Node.js, Express)
-                      around a custom DAG workflow engine of 66 reusable nodes
-                      on a multi-tenant SQLite (better-sqlite3, WAL) data layer.
-                    </li>
-                    <li>
-                      Orchestrated an event-driven backend with an in-process
-                      job queue: per-tenant round-robin fairness, automatic
-                      retries, idempotent webhook processing, and ingestion from
-                      IndiaMART webhooks, Click-to-WhatsApp and CSV import.
-                    </li>
-                    <li>
-                      Integrated a provider-agnostic AI gateway abstracting
-                      Anthropic Claude and DeepSeek behind a config-driven
-                      two-tier (quality/fast) interface, with per-tenant token
-                      metering, prompt caching and bring-your-own-key support.
-                    </li>
-                    <li>
-                      Secured the platform with AES-256-GCM credential
-                      encryption, JWT auth, signature-verified webhooks, SSRF
-                      protection, rate limiting and a DPDP-aware
-                      tenant-isolation model, wiring in the Meta WhatsApp Cloud
-                      API through a pluggable transport seam.
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </article>
-
-            <article class="timeline-item">
-              <div class="timeline-dot" aria-hidden="true"></div>
-              <div class="timeline-content">
-                <div class="timeline-header">
-                  <div class="timeline-title-group">
-                    <p class="dispatch-num">Dispatch two</p>
-                    <h3>
-                      Open-source contributor
-                      <span class="muted">(paid bounty)</span>
-                    </h3>
-                    <p class="company-meta">
-                      Livepeer <span>&middot;</span> remote
-                    </p>
-                  </div>
-                  <p class="timeline-date">Oct &mdash; Nov 2025</p>
-                </div>
-                <p class="dispatch-deck">
-                  Mask-guided diffusion, shipped into a decentralised GPU
-                  network for $850.
-                </p>
-                <div class="timeline-body">
-                  <ul>
-                    <li>
-                      Implemented an image-inpainting pipeline for
-                      Livepeer&rsquo;s AI Worker (<code>ai-worker</code>),
-                      adding mask-guided diffusion image generation to the
-                      network&rsquo;s decentralised GPU inference jobs.
-                    </li>
-                    <li>
-                      Wrapped a Stable Diffusion inpainting model (HuggingFace
-                      diffusers) behind the runner&rsquo;s standard pipeline
-                      interface &mdash; FastAPI route, typed request/response
-                      schemas, and a containerised GPU runtime matching the
-                      repo&rsquo;s existing contract.
-                    </li>
-                    <li>
-                      Completed and paid as an <strong>$850 bounty</strong>;
-                      Livepeer&rsquo;s core team carried the contribution
-                      forward for upstream integration.
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </article>
-
-            <article class="timeline-item">
-              <div class="timeline-dot" aria-hidden="true"></div>
-              <div class="timeline-content">
-                <div class="timeline-header">
-                  <div class="timeline-title-group">
-                    <p class="dispatch-num">Dispatch three</p>
-                    <h3>Research Intern <span class="muted">— NLP</span></h3>
-                    <p class="company-meta">
-                      Indian Institute of Technology, Bombay
-                      <span>&middot;</span> remote
-                    </p>
-                  </div>
-                  <p class="timeline-date">Mar &mdash; Jul 2024</p>
-                </div>
-                <p class="dispatch-deck">
-                  Teaching models to tell Devanagari from Bengali, and finding
-                  out where they fail.
-                </p>
-                <div class="timeline-body">
-                  <ul>
-                    <li>
-                      Researched LLM-based approaches to script detection
-                      &mdash; automatically identifying the writing script of
-                      multilingual text &mdash; with a focus on Indic scripts
-                      (Devanagari, Bengali, Tamil).
-                    </li>
-                    <li>
-                      Designed an evaluation pipeline benchmarking language
-                      models for classification accuracy across Indic scripts,
-                      comparing models and surfacing systematic failure cases on
-                      low-resource scripts.
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ======================== 04 · FEATURES ======================== -->
-      <section
-        id="projects"
-        class="reveal department"
-        aria-labelledby="projects-title"
-      >
-        <div class="dept-margin">
-          <p class="folio">04</p>
-          <p class="kicker">Features</p>
-        </div>
-        <div class="dept-body">
-          <h2 class="section-title" id="projects-title">
-            Three builds, and what they measured
-          </h2>
-          <p class="deck">
-            Including the two numbers I&rsquo;d want someone to ask me about.
+          <p class="dispatch-deck">
+            Three products, one of them free, and enough autonomous agents to
+            make &ldquo;did it really do that?&rdquo; a design problem.
           </p>
-
-          <div class="projects-grid">
-            <article class="card project-card">
-              <div class="project-header">
-                <div>
-                  <p class="project-index">Feature 01 &middot; Inference</p>
-                  <h3 class="project-title">AtlasInfer</h3>
-                </div>
-                <div class="project-links">
-                  <a
-                    href="https://github.com/nishantkluhera/AtlasInfer"
-                    target="_blank"
-                    rel="noopener"
-                    class="project-link"
-                  >
-                    Source
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="13"
-                      height="13"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path d="M7 17L17 7"></path>
-                      <path d="M9 7h8v8"></path>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <p class="project-desc">
-                A from-scratch mixed-precision LLM quantization engine &mdash;
-                per-layer FP16, INT8 and 4-bit NF4 &mdash; on PyTorch, with no
-                <code>bitsandbytes</code> or <code>auto-gptq</code> dependency.
-                Matches bitsandbytes at INT8 and beats its NF4 perplexity on
-                Qwen3-0.6B and Qwen2.5.
-              </p>
-              <p class="project-desc">
-                Per-layer bit-width assignment is cast as a multiple-choice
-                knapsack and solved by dynamic programming over a sensitivity
-                profiler, cutting 4-bit perplexity loss ~35% at equal memory.
-                Fused dequant-GEMM Triton kernels (W8A16/W4A16) reach
-                1.4&ndash;1.95&times; faster batch-1 decode than FP16 on an
-                RTX&nbsp;3060.
-              </p>
-              <div class="project-metrics">
-                <div class="project-metric">
-                  <span
-                    class="metric-num"
-                    data-count="1.95"
-                    data-decimals="2"
-                    data-suffix="&times;"
-                    >0</span
-                  >
-                  <span class="metric-label">faster batch-1 decode</span>
-                </div>
-                <div class="project-metric">
-                  <span class="metric-num" data-count="35" data-suffix="%"
-                    >0</span
-                  >
-                  <span class="metric-label">less 4-bit perplexity loss</span>
-                </div>
-              </div>
-              <p class="figure-caption">
-                <strong>Fig.&nbsp;1</strong> &mdash; FP16 vs. W4A16 decode
-                throughput, RTX&nbsp;3060, batch size 1. The most favourable and
-                least representative benchmark in serving; quoted because it
-                isolates the kernel.
-              </p>
-              <div class="project-tags">
-                <span class="project-tag">PyTorch</span>
-                <span class="project-tag">Triton</span>
-                <span class="project-tag">CUDA</span>
-                <span class="project-tag">Quantization</span>
-              </div>
-            </article>
-
-            <article class="card project-card">
-              <div class="project-header">
-                <div>
-                  <p class="project-index">Feature 02 &middot; Collaboration</p>
-                  <h3 class="project-title">CodeQuorum</h3>
-                </div>
-                <div class="project-links">
-                  <a
-                    href="https://github.com/nishantkluhera/CodeQuorum"
-                    target="_blank"
-                    rel="noopener"
-                    class="project-link"
-                  >
-                    Source
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="13"
-                      height="13"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path d="M7 17L17 7"></path>
-                      <path d="M9 7h8v8"></path>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <p class="project-desc">
-                A real-time collaborative multi-file IDE where concurrent edits
-                converge conflict-free via Yjs CRDTs over Socket.IO, with live
-                cursors, presence and follow/spotlight modes. Authorisation is
-                enforced server-side &mdash; private and read-only rooms,
-                dropped viewer edits &mdash; behind scrypt+JWT auth and GitHub
-                OAuth, with the authoritative per-room CRDT document persisted
-                to SQLite.
-              </p>
-              <p class="project-desc">
-                Ships collaborative Jupyter notebooks with in-browser Python
-                through a self-hosted Pyodide kernel, plus sandboxed JS/HTML
-                execution in a timed Web Worker and a locked-down CSP iframe.
-              </p>
-              <div class="project-tags">
-                <span class="project-tag">Node.js</span>
-                <span class="project-tag">TypeScript</span>
-                <span class="project-tag">Yjs CRDT</span>
-                <span class="project-tag">Socket.IO</span>
-                <span class="project-tag">SQLite</span>
-              </div>
-            </article>
-
-            <article class="card project-card">
-              <div class="project-header">
-                <div>
-                  <p class="project-index">Feature 03 &middot; Medical AI</p>
-                  <h3 class="project-title">ECG Analysis Suite</h3>
-                </div>
-                <div class="project-links">
-                  <a
-                    href="https://github.com/nishantkluhera/ECG-Heartbeat-Classification"
-                    target="_blank"
-                    rel="noopener"
-                    class="project-link"
-                  >
-                    Source
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="13"
-                      height="13"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path d="M7 17L17 7"></path>
-                      <path d="M9 7h8v8"></path>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <p class="project-desc">
-                A 1D-CNN beat classifier at 98.5% test accuracy (MIT-BIH) and a
-                1D-ResNet ensemble at 0.935 macro-AUROC on PTB-XL official
-                folds, exceeding the best published single-CNN benchmark. Ships
-                an ECG-image-to-diagnosis pipeline &mdash; OpenCV signal
-                digitisation, calibrated ResNet, Grad-CAM explanation &mdash; as
-                an interactive Streamlit demo.
-              </p>
-              <p class="project-desc">
-                Includes clinical operating-point analysis (sensitivity
-                &ge;&nbsp;0.90, PPV at realistic prevalence), which is really an
-                argument that a high AUROC is not a deployable medical device.
-              </p>
-              <div class="project-metrics">
-                <div class="project-metric">
-                  <span
-                    class="metric-num"
-                    data-count="98.5"
-                    data-decimals="1"
-                    data-suffix="%"
-                    >0</span
-                  >
-                  <span class="metric-label">test accuracy</span>
-                </div>
-                <div class="project-metric">
-                  <span class="metric-num" data-count="0.935" data-decimals="3"
-                    >0</span
-                  >
-                  <span class="metric-label">macro-AUROC</span>
-                </div>
-              </div>
-              <p class="figure-caption">
-                <strong>Fig.&nbsp;2</strong> &mdash; Accuracy flatters a model
-                that will be read at one operating point by one tired clinician
-                at 3&nbsp;a.m.
-              </p>
-              <div class="project-tags">
-                <span class="project-tag">PyTorch</span>
-                <span class="project-tag">OpenCV</span>
-                <span class="project-tag">scikit-learn</span>
-                <span class="project-tag">Streamlit</span>
-              </div>
-            </article>
+          <div class="timeline-body">
+            <ul>
+              <li>
+                <strong>Saturday</strong> &mdash; a free, local-first desktop
+                agent for Windows, macOS and Linux that works inside your
+                installed apps with whatever model you bring. It asks before
+                anything risky and keeps a tamper-evident audit trail, with
+                plugins shipped through a public marketplace.
+              </li>
+              <li>
+                <strong>MershTrust</strong> &mdash; seals every model and agent
+                decision into a record anyone can verify, so a disputed decision
+                can be replayed and a changed one cannot pass.
+              </li>
+              <li>
+                <strong>Dural</strong> &mdash; the lab&rsquo;s own product, in
+                the works.
+              </li>
+              <li>
+                Wrote three submissions for the
+                <strong>White Circle Halo Competition 2026</strong>
+                (1,500+ entries): preference and RL post-training &mdash; DPO,
+                verifiable DAPO offline GRPO and guardrail-to-weights
+                distillation &mdash; each published as a zero-login research
+                site with a technical ledger.
+              </li>
+              <li>
+                The first build here was an AI-driven WhatsApp lead-acquisition
+                platform for Indian SMBs: a 4-package TypeScript monorepo, a
+                custom DAG workflow engine of 66 nodes on multi-tenant SQLite
+                (WAL), an in-process job queue with per-tenant fairness, and an
+                AI gateway with token metering and BYOK. That product has since
+                been shelved. The engineering is not.
+              </li>
+            </ul>
           </div>
         </div>
-      </section>
+      </article>
 
-      <!-- ====================== 05 · FIELD NOTES ====================== -->
+      <article class="timeline-item">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-content">
+          <div class="timeline-header">
+            <div class="timeline-title-group">
+              <p class="dispatch-num">Dispatch two</p>
+              <h3>
+                Open-source contributor
+                <span class="muted">(paid bounty)</span>
+              </h3>
+              <p class="company-meta">Livepeer <span>&middot;</span> remote</p>
+            </div>
+            <p class="timeline-date">Oct &mdash; Nov 2025</p>
+          </div>
+          <p class="dispatch-deck">
+            Mask-guided diffusion, shipped into a decentralised GPU network for
+            $850.
+          </p>
+          <div class="timeline-body">
+            <ul>
+              <li>
+                Implemented an image-inpainting pipeline for Livepeer&rsquo;s AI
+                Worker (<code>ai-worker</code>), adding mask-guided diffusion
+                image generation to the network&rsquo;s decentralised GPU
+                inference jobs.
+              </li>
+              <li>
+                Wrapped a Stable Diffusion inpainting model (HuggingFace
+                diffusers) behind the runner&rsquo;s standard pipeline interface
+                &mdash; FastAPI route, typed request/response schemas, and a
+                containerised GPU runtime matching the repo&rsquo;s existing
+                contract.
+              </li>
+              <li>
+                Completed and paid as an <strong>$850 bounty</strong>;
+                Livepeer&rsquo;s core team carried the contribution forward for
+                upstream integration.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="timeline-item">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-content">
+          <div class="timeline-header">
+            <div class="timeline-title-group">
+              <p class="dispatch-num">Dispatch three</p>
+              <h3>Research Intern <span class="muted">&mdash; NLP</span></h3>
+              <p class="company-meta">
+                Indian Institute of Technology, Bombay
+                <span>&middot;</span> remote
+              </p>
+            </div>
+            <p class="timeline-date">Mar &mdash; Jul 2024</p>
+          </div>
+          <p class="dispatch-deck">
+            Teaching models to tell Devanagari from Bengali, and finding out
+            where they fail.
+          </p>
+          <div class="timeline-body">
+            <ul>
+              <li>
+                Researched LLM-based approaches to script detection &mdash;
+                automatically identifying the writing script of multilingual
+                text &mdash; with a focus on Indic scripts (Devanagari, Bengali,
+                Tamil).
+              </li>
+              <li>
+                Designed an evaluation pipeline benchmarking language models for
+                classification accuracy across Indic scripts, comparing models
+                and surfacing systematic failure cases on low-resource scripts.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 04 · FEATURES ======================== -->
+<section
+  id="projects"
+  class="reveal department"
+  aria-labelledby="projects-title"
+>
+  <div class="dept-margin">
+    <p class="folio">04</p>
+    <p class="kicker">Features</p>
+  </div>
+  <div class="dept-body">
+    <h2 class="section-title" id="projects-title">
+      Four builds, and what they measured
+    </h2>
+    <p class="deck">
+      Two shipped products, one engine, and a launch that is about to happen.
+    </p>
+
+    <div class="projects-grid">
+      <article class="card project-card">
+        <div class="project-header">
+          <div>
+            <p class="project-index">Feature 01 &middot; Inference</p>
+            <h3 class="project-title">AtlasInfer 3.0</h3>
+          </div>
+          <div class="project-links">
+            <a
+              href="https://github.com/nishantkluhera/AtlasInfer"
+              target="_blank"
+              rel="noopener"
+              class="project-link"
+            >
+              Source
+              <svg
+                viewBox="0 0 24 24"
+                width="13"
+                height="13"
+                stroke="currentColor"
+                stroke-width="1.75"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path d="M7 17L17 7"></path>
+                <path d="M9 7h8v8"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <p class="project-desc">
+          A from-scratch mixed-precision quantization and inference engine for
+          consumer GPUs and Apple Silicon &mdash; INT8, IEEE FP8 E4M3, NF4, OCP
+          MXFP4 and Blackwell NVFP4 &mdash; with no
+          <code>bitsandbytes</code> or <code>auto-gptq</code> dependency. It
+          runs a 35B mixture of experts on a single 24&nbsp;GB L4, with a
+          quantized KV-cache, safetensors round-tripping and a
+          <code>torch.compile</code>-ready forward path.
+        </p>
+        <p class="project-desc">
+          Per-layer bit-widths are chosen by dynamic programming over a
+          Fisher-information sensitivity profile rather than a per-layer
+          heuristic, and the fused dequant-GEMM Triton kernels reach
+          85&ndash;95% of the theoretical HBM bandwidth ceiling on Ada Lovelace.
+        </p>
+        <div class="project-metrics">
+          <div class="project-metric">
+            <span
+              class="metric-num"
+              data-count="2.04"
+              data-decimals="2"
+              data-suffix="&times;"
+              >0</span
+            >
+            <span class="metric-label">FP8A16 over FP16</span>
+          </div>
+          <div class="project-metric">
+            <span class="metric-num" data-count="31" data-suffix="%">0</span>
+            <span class="metric-label">of the 4-bit gap cut</span>
+          </div>
+          <div class="project-metric">
+            <span class="metric-num" data-count="35" data-suffix="B">0</span>
+            <span class="metric-label">MoE on one 24 GB GPU</span>
+          </div>
+        </div>
+        <p class="figure-caption">
+          <strong>Fig.&nbsp;1</strong> &mdash; GEMM latency via
+          <code>triton.testing.do_bench</code> on Ada Lovelace, and a 35B MoE
+          resident on a 24&nbsp;GB L4 at 8.095 WikiText-2 perplexity. The MoE
+          result leans on sparse activation; a dense model of the same size will
+          not fit.
+        </p>
+        <div class="project-tags">
+          <span class="project-tag">PyTorch</span>
+          <span class="project-tag">Triton</span>
+          <span class="project-tag">CUDA</span>
+          <span class="project-tag">Apple MPS</span>
+          <span class="project-tag">Quantization</span>
+        </div>
+      </article>
+
+      <article class="card project-card">
+        <div class="project-header">
+          <div>
+            <p class="project-index">
+              Feature 02 &middot; Launching December 2026
+            </p>
+            <h3 class="project-title">CitePulse</h3>
+          </div>
+        </div>
+        <p class="project-desc">
+          A B2B SaaS, independent of MershLab, for the question nobody can
+          answer yet: why does AI search keep recommending your competitors
+          instead of you? CitePulse audits that directly &mdash; mapping the
+          third-party consensus gaps that decide who gets cited, generating
+          technical fixes for the crawlers that read your site, and building
+          white-label prospect teardowns that an agency can hand to a client on
+          Monday.
+        </p>
+        <p class="project-desc">
+          Built for agencies and SaaS teams. The buyer is not buying a
+          dashboard; they are buying the artefact they can forward.
+        </p>
+        <div class="project-tags">
+          <span class="project-tag">SaaS</span>
+          <span class="project-tag">AI search</span>
+          <span class="project-tag">Agencies</span>
+          <span class="project-tag">Independent</span>
+        </div>
+      </article>
+
+      <article class="card project-card">
+        <div class="project-header">
+          <div>
+            <p class="project-index">Feature 03 &middot; Collaboration</p>
+            <h3 class="project-title">CodeQuorum</h3>
+          </div>
+          <div class="project-links">
+            <a
+              href="https://github.com/nishantkluhera/CodeQuorum"
+              target="_blank"
+              rel="noopener"
+              class="project-link"
+            >
+              Source
+              <svg
+                viewBox="0 0 24 24"
+                width="13"
+                height="13"
+                stroke="currentColor"
+                stroke-width="1.75"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path d="M7 17L17 7"></path>
+                <path d="M9 7h8v8"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <p class="project-desc">
+          Share a link and code together, live. Concurrent edits converge
+          conflict-free over Yjs CRDTs on Socket.IO, with live cursors, presence
+          and follow/spotlight modes. Authorisation is enforced server-side
+          &mdash; private and read-only rooms, dropped viewer edits &mdash;
+          behind scrypt+JWT auth and GitHub OAuth, with the authoritative
+          per-room document persisted to SQLite.
+        </p>
+        <p class="project-desc">
+          Ships a typed shared protocol, a Dockerfile and compose file, CI, and
+          a documented threat model in <code>SECURITY.md</code>, plus a
+          two-client end-to-end collaboration script that genuinely holds two
+          sockets open.
+        </p>
+        <div class="project-tags">
+          <span class="project-tag">Node.js</span>
+          <span class="project-tag">TypeScript</span>
+          <span class="project-tag">Yjs CRDT</span>
+          <span class="project-tag">Socket.IO</span>
+          <span class="project-tag">SQLite</span>
+        </div>
+      </article>
+
+      <article class="card project-card">
+        <div class="project-header">
+          <div>
+            <p class="project-index">Feature 04 &middot; Medical AI</p>
+            <h3 class="project-title">ECG Analysis Suite</h3>
+          </div>
+          <div class="project-links">
+            <a
+              href="https://github.com/nishantkluhera/ECG-Heartbeat-Classification"
+              target="_blank"
+              rel="noopener"
+              class="project-link"
+            >
+              Source
+              <svg
+                viewBox="0 0 24 24"
+                width="13"
+                height="13"
+                stroke="currentColor"
+                stroke-width="1.75"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path d="M7 17L17 7"></path>
+                <path d="M9 7h8v8"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <p class="project-desc">
+          Two models and one pipeline. A 1D-CNN beat classifier at 98.5% test
+          accuracy (MIT-BIH), and a 1D-ResNet ensemble at 0.935 macro-AUROC on
+          PTB-XL official folds, above the best published single-CNN benchmark.
+          The image route digitises a single-lead ECG strip with OpenCV,
+          calibrates against the grid, and returns five diagnostic superclasses
+          with a Grad-CAM explanation.
+        </p>
+        <p class="project-desc">
+          Includes clinical operating-point analysis (sensitivity
+          &ge;&nbsp;0.90, PPV at realistic prevalence), which is really an
+          argument that a high AUROC is not a deployable medical device.
+          Nineteen tests cover preprocessing, digitisation round-trips and
+          Grad-CAM.
+        </p>
+        <div class="project-metrics">
+          <div class="project-metric">
+            <span
+              class="metric-num"
+              data-count="98.5"
+              data-decimals="1"
+              data-suffix="%"
+              >0</span
+            >
+            <span class="metric-label">test accuracy</span>
+          </div>
+          <div class="project-metric">
+            <span class="metric-num" data-count="0.935" data-decimals="3"
+              >0</span
+            >
+            <span class="metric-label">macro-AUROC</span>
+          </div>
+        </div>
+        <p class="figure-caption">
+          <strong>Fig.&nbsp;2</strong> &mdash; Accuracy flatters a model that
+          will be read at one operating point by one tired clinician at
+          3&nbsp;a.m.
+        </p>
+        <div class="project-tags">
+          <span class="project-tag">PyTorch</span>
+          <span class="project-tag">OpenCV</span>
+          <span class="project-tag">scikit-learn</span>
+          <span class="project-tag">Streamlit</span>
+        </div>
+      </article>
+    </div>
+
+    <aside class="also-shipped">
+      <p class="also-head">Also shipped</p>
+      <p>
+        <strong>MarkDraft</strong> &mdash; paste your AI&rsquo;s Markdown, get a
+        clean <code>.docx</code> or PDF, with a live preview. Built because I
+        kept fixing ChatGPT output by hand in Google Docs.
+        <a href="https://markdraft.onrender.com/" target="_blank" rel="noopener"
+          >markdraft.onrender.com</a
+        >
+      </p>
+    </aside>
+  </div>
+</section>
+<!-- ====================== 05 · FIELD NOTES ====================== -->
       <section
         id="skills"
         class="reveal department"
