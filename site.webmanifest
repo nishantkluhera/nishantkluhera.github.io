@@ -1,12 +1,12 @@
 {
-  "name": "Nishant Luhera | Software Engineer",
-  "short_name": "Nishant Luhera",
-  "description": "Portfolio of Nishant Luhera — high-performance developer tools, custom LLM inference engines, and scalable AI platforms.",
+  "name": "The Kernel — Nishant Luhera",
+  "short_name": "The Kernel",
+  "description": "A one-man magazine about the layer below the stack, by Nishant Luhera — systems engineer working on LLM inference, quantization and developer tools.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#09090b",
-  "theme_color": "#09090b",
+  "background_color": "#f2ece0",
+  "theme_color": "#f2ece0",
   "icons": [
     {
       "src": "/icon-192.png",
