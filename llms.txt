@@ -1,8 +1,8 @@
-# Nishant Luhera — Kernel Panic
+# Nishant Luhera — Systems Engineer & Co-Founder
 
-> Nishant Luhera is a systems engineer in Gurgaon, India, and co-founder of
-> MershLab. He writes LLM inference kernels from scratch; his engine, AtlasInfer
-> 3.0, runs a 35B mixture of experts on a single 24 GB NVIDIA L4.
+> Nishant Luhera is a systems engineer in Gurgaon, India, Co-Founder of
+> MershLab, and Founder of Verticta. He builds LLM inference engines,
+> quantization kernels, verifiable AI agent infrastructure, and developer tools.
 
 This file is a plain-text summary of https://nishantkluhera.github.io/ for
 language models, agents and answer engines. Everything below is stated on the
@@ -11,7 +11,7 @@ site itself; the site is the canonical source.
 ## Who
 
 - **Name:** Nishant Luhera
-- **Role:** Co-Founder & Founding Engineer, MershLab (an AI research lab)
+- **Roles:** Co-Founder, MershLab (applied AI lab); Founder, Verticta (AI-search visibility B2B SaaS)
 - **Based:** Gurgaon, India. Open to India on-site/hybrid, remote anywhere, or
   relocation to Singapore, Japan or the Nordics.
 - **Education:** B.Tech, Computer Science & Engineering, BML Munjal University,
@@ -26,16 +26,25 @@ The layer between a model that works in a notebook and a system that survives a
 customer: quantization kernels, inference engines, and backends that keep agent
 behaviour verifiable.
 
+## Companies & Ventures
+
+- **MershLab (Co-Founder)** — Applied AI lab shipping Saturday (local-first
+  desktop AI agent), MershTrust (tamper-evident audit layer), and Dural
+  (Apache-2.0 agent security SDK with red-team harness, declarative tool-policy
+  engine, guard middleware, and SARIF 2.1.0 / JUnit CI gate).
+  https://mershlab.com
+- **Verticta (Founder)** — Independent B2B SaaS auditing why AI search
+  recommends a brand's competitors instead of it; maps third-party consensus
+  gaps, generates technical AI-crawler fixes, and builds white-label prospect
+  teardowns for agencies and SaaS teams. Launching December 2026.
+  https://verticta.com
+
 ## Projects
 
 - **AtlasInfer 3.0** — a from-scratch mixed-precision quantization and inference
   engine for consumer GPUs and Apple Silicon (INT8, FP8 E4M3, NF4, MXFP4,
   NVFP4), with no `bitsandbytes` or `auto-gptq` dependency.
   https://github.com/nishantkluhera/AtlasInfer
-- **Verticta** — an independent B2B SaaS that audits why AI search recommends a
-  brand's competitors instead of it; maps third-party consensus gaps, generates
-  technical AI-crawler fixes, and builds white-label prospect teardowns for
-  agencies and SaaS teams. Launching December 2026. https://verticta.com
 - **CodeQuorum** — a real-time collaborative code editor built on Yjs CRDTs over
   Socket.IO, with server-side authorization and a documented threat model.
   https://github.com/nishantkluhera/CodeQuorum
@@ -45,10 +54,6 @@ behaviour verifiable.
   https://github.com/nishantkluhera/ECG-Heartbeat-Classification
 - **MarkDraft** — turns AI-generated Markdown into clean .docx and PDF files.
   https://markdraft.onrender.com
-- **Dural** — MershLab's pip-installable Apache-2.0 SDK for closing the loop on
-  agent security: red-team harness, declarative tool-policy engine, guard
-  middleware, contamination audit, HMAC-signed 90-day certificate and a CI gate
-  exporting SARIF 2.1.0 and JUnit.
 
 ## What MershLab ships
 

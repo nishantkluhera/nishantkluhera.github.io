@@ -1,0 +1,5 @@
+{
+  "name": "Kernel Panic — a zine by Nishant Luhera",
+  "description": "A zine by Nishant Luhera on writing inference kernels by hand, running a 35B model on one 24 GB GPU, and shipping AI products that prove what they did.",
+  "requestFramePermissions": []
+}

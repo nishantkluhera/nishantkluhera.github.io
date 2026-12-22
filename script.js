@@ -20,7 +20,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const savedTheme = localStorage.getItem("theme");
 
   const isNight = () => root.classList.contains("night");
+  const syncThemeMeta = () => {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", isNight() ? "#14110d" : "#f5eddc");
+  };
   updateThemeIcon(isNight() ? "night" : "paper");
+  syncThemeMeta();
 
   themeBtn.addEventListener("click", () => {
     const apply = () => {
@@ -29,6 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const cardTheme = currentTheme === "night" ? "dark" : "light";
       localStorage.setItem("theme", currentTheme);
       updateThemeIcon(currentTheme);
+      syncThemeMeta();
       updateLeetCodeCardTheme(cardTheme);
       updateCodeforcesCardTheme(cardTheme);
     };
@@ -107,7 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // 4. Stats Theme Sync
-  const initialTheme = savedTheme === "light" ? "light" : "dark";
+  const initialTheme = isNight() ? "dark" : "light";
   updateLeetCodeCardTheme(initialTheme);
   updateGitHubCardTheme(initialTheme);
   updateCodeforcesCardTheme(initialTheme);
@@ -418,7 +424,83 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 17. Skill usage tooltips (where each skill was used)
   initSkillUsage();
+
+  // 18. Print-proof artwork lightbox
+  initLightbox();
+
+  // 19. Copy email address button in Contact
+  const copyEmailBtn = document.getElementById("copy-email-btn");
+  if (copyEmailBtn) {
+    let resetTimer = null;
+    copyEmailBtn.addEventListener("click", async () => {
+      const addr = "nishantkluhera" + "@" + "gmail" + ".com";
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(addr);
+        }
+        copyEmailBtn.textContent = "Copied!";
+      } catch (e) {
+        copyEmailBtn.textContent = addr;
+      }
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        copyEmailBtn.textContent = "Copy email";
+      }, 2200);
+    });
+  }
 });
+
+// ---------- Print-proof artwork lightbox ----------
+function initLightbox() {
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  const closeBtn = document.getElementById("lightbox-close");
+  if (!lightbox || !lightboxImg || !closeBtn) return;
+
+  let lastTrigger = null;
+
+  const openLightbox = (img, caption, trigger) => {
+    lastTrigger = trigger || null;
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt || "";
+    if (lightboxCaption) lightboxCaption.textContent = caption || img.alt || "";
+    lightbox.hidden = false;
+    document.documentElement.style.overflow = "hidden";
+    closeBtn.focus();
+  };
+
+  const closeLightbox = () => {
+    if (lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.documentElement.style.overflow = "";
+    lightboxImg.src = "";
+    if (lastTrigger && typeof lastTrigger.focus === "function") {
+      lastTrigger.focus();
+    }
+    lastTrigger = null;
+  };
+
+  document.querySelectorAll(".art-plate").forEach((plate) => {
+    const btn = plate.querySelector(".art-plate-btn");
+    const img = plate.querySelector("img");
+    if (!btn || !img) return;
+    btn.addEventListener("click", () => {
+      openLightbox(img, plate.dataset.lightboxCaption || "", btn);
+    });
+  });
+
+  closeBtn.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", (e) => {
+    if (e.target.hasAttribute("data-lightbox-close")) closeLightbox();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !lightbox.hidden) {
+      e.preventDefault();
+      closeLightbox();
+    }
+  });
+}
 
 // ---------- Count-up animation ----------
 function animateCount(el, target, decimals, suffix, prefix, duration) {
@@ -659,6 +741,7 @@ function initTimelineProgress() {
 // 'p' = project, 'e' = experience. A string value = a plain note (no list).
 const SKILL_USAGE = {
   Python: [
+    ["MershLab (Dural)", "e"],
     ["AtlasInfer", "p"],
     ["ECG Analysis Suite", "p"],
     ["Livepeer", "e"],
@@ -666,6 +749,7 @@ const SKILL_USAGE = {
   ],
   TypeScript: [
     ["MershLab", "e"],
+    ["Verticta", "e"],
     ["CodeQuorum", "p"],
   ],
   "C/C++": "Coursework — Data Structures & Operating Systems",
@@ -678,13 +762,21 @@ const SKILL_USAGE = {
   "HuggingFace Diffusers": [["Livepeer", "e"]],
   "LLM APIs (Anthropic, DeepSeek)": [
     ["MershLab", "e"],
+    ["Verticta", "e"],
     ["IIT Bombay (NLP)", "e"],
   ],
   "Quantization (INT8/NF4)": [["AtlasInfer", "p"]],
   "scikit-learn": [["ECG Analysis Suite", "p"]],
   OpenCV: [["ECG Analysis Suite", "p"]],
-  Docker: [["Livepeer", "e"]],
+  Docker: [
+    ["Livepeer", "e"],
+    ["CodeQuorum", "p"],
+  ],
   Git: "Used across every project and role",
+  "CI/CD": [
+    ["MershLab (Dural)", "e"],
+    ["CodeQuorum", "p"],
+  ],
   "SQLite (WAL)": [
     ["MershLab", "e"],
     ["CodeQuorum", "p"],
@@ -693,14 +785,27 @@ const SKILL_USAGE = {
   "Node.js": [
     ["MershLab", "e"],
     ["CodeQuorum", "p"],
+    ["MarkDraft", "p"],
   ],
-  "Express.js": [["MershLab", "e"]],
+  "Express.js": [
+    ["MershLab", "e"],
+    ["MarkDraft", "p"],
+  ],
   FastAPI: [["Livepeer", "e"]],
-  "REST APIs": [["MershLab", "e"]],
+  "REST APIs": [
+    ["MershLab", "e"],
+    ["Verticta", "e"],
+  ],
   "WebSockets / Socket.IO": [["CodeQuorum", "p"]],
-  "React.js": [["MershLab", "e"]],
-  "Next.js": [["MershLab", "e"]],
-  "HTML5/CSS3": "Including this portfolio (hand-written, no framework)",
+  "React.js": [
+    ["MershLab", "e"],
+    ["Verticta", "e"],
+  ],
+  "Next.js": [
+    ["MershLab", "e"],
+    ["Verticta", "e"],
+  ],
+  "HTML5/CSS3": "Hand-crafted CSS & mixed-media layout on this portfolio",
 };
 
 function initSkillUsage() {
@@ -856,66 +961,66 @@ function initCommandPalette() {
 
   const commands = [
     {
-      label: "The Rant",
+      label: "About Me — what I build",
       hint: "01",
       type: "nav",
-      kw: "about manifesto opinions bio who am i",
+      kw: "about bio nishant luhera principles agents systems",
       action: goTo("#about"),
     },
     {
-      label: "Centerfold — AtlasInfer",
+      label: "Experience — MershLab, Verticta, Livepeer, IIT Bombay",
       hint: "02",
       type: "nav",
-      kw: "atlasinfer kernel quantization 35b triton inference centerfold",
-      action: goTo("#essay"),
-    },
-    {
-      label: "Clippings — where I've worked",
-      hint: "03",
-      type: "nav",
-      kw: "experience work history jobs mershlab livepeer iit bombay clippings",
+      kw: "experience work history ventures jobs mershlab verticta saturday mershtrust dural livepeer iit bombay",
       action: goTo("#experience"),
     },
     {
-      label: "Builds — projects",
-      hint: "04",
+      label: "Education — BML Munjal University",
+      hint: "02",
       type: "nav",
-      kw: "projects builds verticta citepulse codequorum ecg markdraft",
-      action: goTo("#projects"),
-    },
-    {
-      label: "Stencils — the stack",
-      hint: "05",
-      type: "nav",
-      kw: "skills stack languages tools tech stencils",
-      action: goTo("#skills"),
-    },
-    {
-      label: "School",
-      hint: "03",
-      type: "nav",
-      kw: "education university degree bml munjal",
+      kw: "education university degree bml munjal school",
       action: goTo("#education"),
     },
     {
-      label: "Receipts — the numbers",
-      hint: "06",
+      label: "Projects — AtlasInfer, CodeQuorum, ECG, MarkDraft",
+      hint: "03",
       type: "nav",
-      kw: "github open source stats codeforces leetcode repos contributions receipts",
+      kw: "projects builds atlasinfer codequorum ecg markdraft triton cuda",
+      action: goTo("#projects"),
+    },
+    {
+      label: "Tech Stack — languages & tools",
+      hint: "04",
+      type: "nav",
+      kw: "skills stack languages tools python typescript pytorch triton cuda",
+      action: goTo("#skills"),
+    },
+    {
+      label: "Activity — GitHub, Codeforces & LeetCode",
+      hint: "05",
+      type: "nav",
+      kw: "github open source stats codeforces leetcode repos activity",
       action: goTo("#stats"),
     },
     {
-      label: "Tear-off — contact",
-      hint: "07",
+      label: "Contact — get in touch",
+      hint: "06",
       type: "nav",
-      kw: "contact email hire reach out coupon tear off",
+      kw: "contact email hire reach out collaboration",
       action: goTo("#contact"),
     },
     {
-      label: "Toggle theme",
+      label: "Quick Answers — FAQ",
+      hint: "07",
+      type: "nav",
+      kw: "faq answers questions location",
+      action: goTo("#answers"),
+    },
+    {
+      label: "Toggle light / dark theme",
       hint: "Action",
       type: "action",
-      kw: "dark light mode appearance",
+      kw: "dark light mode appearance theme paper night",
       action: () => {
         const b = document.getElementById("theme-toggle");
         if (b) b.click();
@@ -950,7 +1055,7 @@ function initCommandPalette() {
       action: openUrl("https://twitter.com/243nishant"),
     },
     {
-      label: "Email me",
+      label: "Email Nishant",
       hint: "Action",
       type: "action",
       kw: "mail contact hire",
