@@ -869,7 +869,7 @@ function initCommandPalette() {
       label: "Builds — projects",
       hint: "04",
       type: "nav",
-      kw: "projects builds citepulse codequorum ecg markdraft",
+      kw: "projects builds verticta citepulse codequorum ecg markdraft",
       action: goTo("#projects"),
     },
     {
