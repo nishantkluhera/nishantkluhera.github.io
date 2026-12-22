@@ -665,7 +665,9 @@ code {
   position: relative;
   background: var(--paper-2);
   border: 3px solid var(--ink);
-  padding: 1.4rem 1.2rem 1.1rem;
+  /* Extra bottom room so the contents panel can tuck over the poster without
+     eating the "see centerfold" line. */
+  padding: 1.4rem 1.2rem 3.2rem;
   box-shadow: 8px 8px 0 var(--ink);
   overflow: hidden;
 }
@@ -2136,6 +2138,173 @@ code {
   }
 }
 
+/* ------------------------------------------------------- the chaos layer -- */
+/* Deliberate collisions: things bleed off the sheet, over each other and over
+   the rules. Body copy still never overlaps anything readable. */
+
+.spread {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Ghost word bleeding off each spread */
+.ghost {
+  position: absolute;
+  top: -0.16em;
+  right: -0.5rem;
+  z-index: -1;
+  font-family: var(--display);
+  font-size: clamp(3.4rem, 13vw, 11rem);
+  line-height: 0.72;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--line);
+  opacity: 0.6;
+  transform: rotate(-2.2deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+.night .ghost {
+  opacity: 0.45;
+}
+
+/* Section furniture crosses the cut line above it */
+@media (min-width: 760px) {
+  .spread-head {
+    position: relative;
+    z-index: 3;
+    margin-top: -1.7rem;
+  }
+}
+
+/* The folio chip sits on top of the plate */
+.spread-num {
+  position: relative;
+  z-index: 2;
+  margin-right: -0.75rem;
+}
+
+/* Second tape, pinned diagonally across the top-right corner */
+.taped::after {
+  content: '';
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  width: 74px;
+  height: 26px;
+  transform: rotate(27deg);
+  background: var(--tape);
+  border-left: 1px solid var(--tape-edge);
+  border-right: 1px solid var(--tape-edge);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Stamps straddle the card edge instead of sitting politely inside it */
+.clip-stamp {
+  top: -0.7rem;
+  right: -0.6rem;
+}
+
+.rant::before {
+  left: -0.45rem;
+}
+
+/* Cards shove each other around. Rather than a one-sided negative margin
+   (which yanks whichever card happens to start a row out of the grid), every
+   card claims a little of both gutters, so neighbours overlap symmetrically. */
+@media (min-width: 900px) {
+  .builds,
+  .clippings {
+    gap: 0.5rem 0;
+  }
+
+  .builds .build,
+  .clippings .clip {
+    position: relative;
+    margin: 0 -0.25rem;
+  }
+
+  .builds .build,
+  .clippings .clip {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .builds .build:nth-child(2n),
+  .clippings .clip:nth-child(2n) {
+    margin-top: 2rem;
+    transform: rotate(0.5deg);
+    z-index: 2;
+  }
+
+  .builds .build:nth-child(3n),
+  .clippings .clip:nth-child(3n) {
+    margin-top: -0.9rem;
+    transform: rotate(-0.5deg);
+    z-index: 1;
+  }
+
+  .builds .build:hover,
+  .clippings .clip:hover {
+    z-index: 20;
+  }
+}
+
+/* Cover: the poster hangs crooked, the contents tucks over it */
+.flyer-poster {
+  transform: rotate(-1.3deg);
+}
+
+.contents {
+  position: relative;
+  z-index: 3;
+  transform: rotate(0.9deg);
+}
+
+@media (min-width: 980px) {
+  .flyer-side {
+    gap: 0;
+  }
+
+  .contents {
+    margin-top: -2rem;
+    margin-left: -1.4rem;
+  }
+}
+
+/* Centre fold: the number chips pile up on each other */
+.fold-chips {
+  gap: 0.5rem;
+}
+
+.chip-big {
+  margin-right: -0.7rem;
+}
+
+.chip-big:nth-child(2n) {
+  margin-top: 0.9rem;
+}
+
+.chip-big:nth-child(3n) {
+  margin-bottom: -0.5rem;
+}
+
+/* Back page sticker straddling the ink block */
+.backpage-stamp {
+  position: absolute;
+  top: -0.85rem;
+  left: clamp(1rem, 4vw, 2.5rem);
+  z-index: 3;
+  background: var(--paper);
+  padding: 0.22rem 0.55rem;
+  transform: rotate(-3deg);
+}
+
 /* ------------------------------------------------------------- printing -- */
 @media print {
   .bar,
@@ -2147,8 +2316,14 @@ code {
   .bar-actions,
   .skill-tip,
   .cutline,
-  .scissors {
+  .scissors,
+  .ghost,
+  .backpage-stamp {
     display: none !important;
+  }
+
+  .taped::after {
+    display: none;
   }
 
   body {
