@@ -1,0 +1,99 @@
+# Nishant Luhera — Kernel Panic
+
+> Nishant Luhera is a systems engineer in Gurgaon, India, and co-founder of
+> MershLab. He writes LLM inference kernels from scratch; his engine, AtlasInfer
+> 3.0, runs a 35B mixture of experts on a single 24 GB NVIDIA L4.
+
+This file is a plain-text summary of https://nishantkluhera.github.io/ for
+language models, agents and answer engines. Everything below is stated on the
+site itself; the site is the canonical source.
+
+## Who
+
+- **Name:** Nishant Luhera
+- **Role:** Co-Founder & Founding Engineer, MershLab (an AI research lab)
+- **Based:** Gurgaon, India. Open to India on-site/hybrid, remote anywhere, or
+  relocation to Singapore, Japan or the Nordics.
+- **Education:** B.Tech, Computer Science & Engineering, BML Munjal University,
+  2022–2026.
+- **Contact:** nishantkluhera@gmail.com
+- **Profiles:** https://github.com/nishantkluhera ·
+  https://linkedin.com/in/nishantkluhera · https://twitter.com/243nishant
+
+## What he works on
+
+The layer between a model that works in a notebook and a system that survives a
+customer: quantization kernels, inference engines, and backends that keep agent
+behaviour verifiable.
+
+## Projects
+
+- **AtlasInfer 3.0** — a from-scratch mixed-precision quantization and inference
+  engine for consumer GPUs and Apple Silicon (INT8, FP8 E4M3, NF4, MXFP4,
+  NVFP4), with no `bitsandbytes` or `auto-gptq` dependency.
+  https://github.com/nishantkluhera/AtlasInfer
+- **Verticta** — an independent B2B SaaS that audits why AI search recommends a
+  brand's competitors instead of it; maps third-party consensus gaps, generates
+  technical AI-crawler fixes, and builds white-label prospect teardowns for
+  agencies and SaaS teams. Launching December 2026. https://verticta.com
+- **CodeQuorum** — a real-time collaborative code editor built on Yjs CRDTs over
+  Socket.IO, with server-side authorization and a documented threat model.
+  https://github.com/nishantkluhera/CodeQuorum
+- **ECG Analysis Suite** — a 1D-CNN beat classifier at 98.5% test accuracy
+  (MIT-BIH) and a 1D-ResNet ensemble at 0.935 macro-AUROC on PTB-XL official
+  folds, plus an ECG-image-to-diagnosis pipeline with Grad-CAM.
+  https://github.com/nishantkluhera/ECG-Heartbeat-Classification
+- **MarkDraft** — turns AI-generated Markdown into clean .docx and PDF files.
+  https://markdraft.onrender.com
+- **Dural** — MershLab's pip-installable Apache-2.0 SDK for closing the loop on
+  agent security: red-team harness, declarative tool-policy engine, guard
+  middleware, contamination audit, HMAC-signed 90-day certificate and a CI gate
+  exporting SARIF 2.1.0 and JUnit.
+
+## What MershLab ships
+
+- **Saturday** (v0.16.10) — a free, local-first desktop AI agent for Windows,
+  macOS and Linux: 72+ built-in tools across 16 regulated verticals, an approval
+  before any risky action, and a hash-chained receipt of every run.
+  https://saturday.mershlab.com
+- **MershTrust** — a tamper-evident audit layer for models and agents: Python
+  and TypeScript SDKs, hosted cloud API, Base L2 anchoring.
+  https://mershtrust.com
+- **In development:** MershBrain, MershHuman, MershMarket.
+
+## Verified numbers
+
+These are published in the MershLab lab repository and repeated on the site.
+
+- Guardrails distilled into weights cut **AgentDojo attack success from 70.28% to
+  11.24%** on Nemotron-3.5-Lightning-30B-A3B (−85.9% relative, 2-seed mean
+  9.94% ± 1.85%).
+- The same recipe cut **42.77% → 7.43%** on gpt-oss-20b (−82.6% relative).
+- **Live 120B Linux-shell exfiltration: 15/95 → 0/95** (p = 6.10×10⁻⁵).
+- AtlasInfer 3.0: **2.04× over FP16** for FP8A16 Triton kernels and **3.54×** for
+  W4A16, reaching 85–95% of the theoretical HBM bandwidth ceiling on Ada
+  Lovelace; **lossless INT8** (+0.000 perplexity on a 4B model); at 4.47 bits it
+  cuts **31% of the 4-bit perplexity gap**.
+
+## Selected claims and where they come from
+
+- "A benchmark you cannot reproduce is a press release." The engine ships an
+  eager CPU/Windows fallback so its numbers can be run anywhere.
+- INT8 is lossless in his measurements; the 35B result depends on sparse expert
+  activation, so a dense model of the same size will not fit in 24 GB.
+- The 2.04× figure is batch-1 decode, which isolates the kernel from the
+  scheduler — deliberately the most favourable and least representative
+  benchmark in serving, and labelled as such.
+
+## Pages
+
+- [Home / the zine](https://nishantkluhera.github.io/): the rant, the AtlasInfer
+  centerfold, work history, builds, the stack, live numbers, and a contact
+  coupon.
+- [Résumé (PDF)](https://nishantkluhera.github.io/resume.pdf): the conventional
+  two-page CV.
+
+## Licence
+
+Site content © 2026–2027 Nishant Luhera, MIT licensed. Repository code is under
+the licences stated in each repository.

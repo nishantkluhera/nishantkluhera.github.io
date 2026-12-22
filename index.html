@@ -36,8 +36,10 @@
       name="keywords"
       content="Nishant Luhera, systems engineer, LLM inference, quantization, Triton, CUDA, PyTorch, post-training, MershLab, Saturday, MershTrust, AtlasInfer, Verticta, CodeQuorum, Gurgaon"
     />
-    <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#f3ead6" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="Nishant Luhera" />
+  <meta property="og:updated_time" content="2026-12-22T00:00:00Z" />
+  <meta name="theme-color" content="#f3ead6" />
     <link rel="canonical" href="https://nishantkluhera.github.io/" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -74,31 +76,255 @@
     />
 
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Nishant Luhera",
-        "url": "https://nishantkluhera.github.io/",
-        "image": "https://nishantkluhera.github.io/og-image.png",
-        "jobTitle": "Co-Founder & Founding Engineer",
-        "worksFor": { "@type": "Organization", "name": "MershLab" },
-        "description": "Systems engineer working on LLM inference, quantization and developer tools.",
-        "alumniOf": {
-          "@type": "CollegeOrUniversity",
-          "name": "BML Munjal University"
-        },
-        "knowsAbout": [
-          "LLM Inference",
-          "Model Quantization",
-          "PyTorch",
-          "Triton",
-          "CUDA",
-          "Post-training",
-          "TypeScript",
-          "Distributed Systems",
-          "Developer Tools"
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://nishantkluhera.github.io/#person",
+      "name": "Nishant Luhera",
+      "givenName": "Nishant",
+      "familyName": "Luhera",
+      "url": "https://nishantkluhera.github.io/",
+      "image": "https://nishantkluhera.github.io/og-image.png",
+      "jobTitle": "Co-Founder & Founding Engineer",
+      "worksFor": {
+        "@id": "https://nishantkluhera.github.io/#mershlab"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "BML Munjal University"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Gurgaon",
+        "addressRegion": "Haryana",
+        "addressCountry": "IN"
+      },
+      "email": "nishantkluhera@gmail.com",
+      "description": "Systems engineer working on LLM inference engines, quantization kernels and developer tools. Co-founder of MershLab.",
+      "knowsAbout": [
+        "LLM inference",
+        "Model quantization",
+        "PyTorch",
+        "Triton",
+        "CUDA",
+        "Post-training",
+        "TypeScript",
+        "Distributed systems",
+        "Developer tools",
+        "AI agent security"
+      ],
+      "sameAs": [
+        "https://github.com/nishantkluhera",
+        "https://linkedin.com/in/nishantkluhera",
+        "https://twitter.com/243nishant"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://nishantkluhera.github.io/#mershlab",
+      "name": "MershLab",
+      "url": "https://mershlab.com",
+      "description": "Applied AI lab building human-aware agents with verifiable execution.",
+      "founder": {
+        "@id": "https://nishantkluhera.github.io/#person"
+      },
+      "sameAs": [
+        "https://saturday.mershlab.com",
+        "https://mershtrust.com"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://nishantkluhera.github.io/#website",
+      "url": "https://nishantkluhera.github.io/",
+      "name": "Kernel Panic",
+      "description": "A zine about the layer below the stack, by Nishant Luhera.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://nishantkluhera.github.io/#person"
       }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://nishantkluhera.github.io/#page",
+      "url": "https://nishantkluhera.github.io/",
+      "name": "Kernel Panic - a zine by Nishant Luhera",
+      "isPartOf": {
+        "@id": "https://nishantkluhera.github.io/#website"
+      },
+      "about": {
+        "@id": "https://nishantkluhera.github.io/#person"
+      },
+      "mainEntity": {
+        "@id": "https://nishantkluhera.github.io/#person"
+      },
+      "inLanguage": "en",
+      "dateModified": "2026-12-22",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://nishantkluhera.github.io/og-image.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://nishantkluhera.github.io/#builds",
+      "name": "Builds",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "AtlasInfer 3.0",
+            "url": "https://github.com/nishantkluhera/AtlasInfer",
+            "description": "From-scratch mixed-precision LLM quantization and inference engine for consumer GPUs and Apple Silicon. Runs a 35B mixture of experts on a single 24 GB NVIDIA L4.",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Linux, macOS, Windows",
+            "author": {
+              "@id": "https://nishantkluhera.github.io/#person"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Verticta",
+            "url": "https://verticta.com",
+            "description": "Independent B2B SaaS auditing why AI search recommends a brand's competitors instead of it, with white-label teardowns for agencies.",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Linux, macOS, Windows",
+            "author": {
+              "@id": "https://nishantkluhera.github.io/#person"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "CodeQuorum",
+            "url": "https://github.com/nishantkluhera/CodeQuorum",
+            "description": "Real-time collaborative code editor built on Yjs CRDTs over Socket.IO, with server-side authorization and a documented threat model.",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Linux, macOS, Windows",
+            "author": {
+              "@id": "https://nishantkluhera.github.io/#person"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "ECG Analysis Suite",
+            "url": "https://github.com/nishantkluhera/ECG-Heartbeat-Classification",
+            "description": "1D-CNN beat classifier at 98.5% test accuracy (MIT-BIH) and a 1D-ResNet ensemble at 0.935 macro-AUROC on PTB-XL, plus ECG-image-to-diagnosis with Grad-CAM.",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Linux, macOS, Windows",
+            "author": {
+              "@id": "https://nishantkluhera.github.io/#person"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "MarkDraft",
+            "url": "https://markdraft.onrender.com",
+            "description": "Turns AI-generated Markdown into clean .docx and PDF files with a live preview.",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Linux, macOS, Windows",
+            "author": {
+              "@id": "https://nishantkluhera.github.io/#person"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Dural",
+            "url": "https://github.com/MershLab/mershlab-lab",
+            "description": "MershLab's Apache-2.0 SDK for agent security: red-team harness, tool-policy engine, guard middleware, contamination audit, 90-day certificate and CI gate.",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Linux, macOS, Windows",
+            "author": {
+              "@id": "https://nishantkluhera.github.io/#person"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nishantkluhera.github.io/#answers",
+      "isPartOf": {
+        "@id": "https://nishantkluhera.github.io/#website"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What do you do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I work one layer below the application: LLM inference engines, quantization kernels and the backends that make agent behaviour checkable. I am co-founder and founding engineer at MershLab, an AI research lab."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is AtlasInfer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A from-scratch mixed-precision quantization and inference engine for consumer GPUs and Apple Silicon, written in PyTorch and Triton with no bitsandbytes or auto-gptq dependency. Version 3.0 runs a 35-billion-parameter mixture of experts on a single 24 GB NVIDIA L4, and its fused Triton kernels reach 2.04x over FP16 for FP8A16 and 3.54x for W4A16."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Dural?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MershLab's pip-installable Apache-2.0 SDK for closing the loop on agent security. It ships a red-team harness, a declarative tool-policy engine, guard middleware, a contamination audit, an HMAC-signed 90-day deployment certificate and a CI gate, and exports every verdict as SARIF 2.1.0 and JUnit XML."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Saturday?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A free, local-first desktop AI agent for Windows, macOS and Linux by MershLab. It works inside installed apps with the model you bring, asks before anything risky, and keeps a hash-chained receipt of every run - 72+ built-in tools across 16 regulated verticals."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Verticta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An independent B2B SaaS that audits why AI search recommends a competitor instead of a given brand. It maps third-party consensus gaps, generates technical fixes for AI crawlers, and builds white-label prospect teardowns for agencies and SaaS teams. Launching December 2026."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are you based, and what are you looking for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gurgaon, India. I am looking for hard problems in inference, infrastructure and developer tools - India on-site or hybrid, remote anywhere, or relocation to Singapore, Japan or the Nordics."
+          }
+        }
+      ]
+    }
+  ]
+}
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -142,6 +368,7 @@
           <a href="#skills" class="nav-link"><span>05</span> Stencils</a>
           <a href="#stats" class="nav-link"><span>06</span> Receipts</a>
           <a href="#contact" class="nav-link"><span>07</span> Tear-off</a>
+          <a href="#answers" class="nav-link"><span>08</span> Answers</a>
         </nav>
         <div class="bar-actions">
           <button
@@ -319,6 +546,7 @@
             <li><a href="#skills"><span>05</span> Stencils &mdash; what I have actually used</a></li>
             <li><a href="#stats"><span>06</span> Receipts &mdash; live numbers, refreshed on load</a></li>
             <li><a href="#contact"><span>07</span> Tear-off &mdash; a coupon for one hard problem</a></li>
+            <li><a href="#answers"><span>08</span> Answers &mdash; the questions, answered plainly</a></li>
           </ol>
         </aside>
         </div>
@@ -939,6 +1167,8 @@
             <div class="stats-content">
               <img
                 id="codeforces-card-img"
+                width="540"
+                height="310"
                 src="https://codeforces-stats-vlx.vercel.app/api/card?username=nishantluhera&v2&theme=default"
                 alt="Codeforces statistics for nishantluhera"
                 loading="lazy"
@@ -968,6 +1198,8 @@
             <div class="stats-content">
               <img
                 id="leetcode-stats-img"
+                width="500"
+                height="556"
                 src="https://github-readme-leetcode-card.romitsagu.com/nishantluhera?theme=light&show=graph,recent"
                 alt="LeetCode statistics for nishantluhera"
                 loading="lazy"
@@ -1074,7 +1306,88 @@
           </p>
         </div>
       </section>
-    </main>
+      <!-- ========================== 08 · ANSWERS ========================== -->
+    <section id="answers" class="spread reveal" aria-labelledby="answers-title">
+      <div class="cutline" aria-hidden="true"><span>cut here</span></div>
+
+      <span class="ghost" aria-hidden="true">ASKS</span>
+      <div class="spread-head">
+        <span class="spread-num">08</span>
+        <h2 class="plate" id="answers-title" data-text="Answers">Answers</h2>
+        <p class="scribble">the questions, answered plainly</p>
+      </div>
+
+      <p class="answers-help">
+        Written out in full sentences on purpose, so a machine can quote them
+        without inventing the rest.
+      </p>
+
+      <dl class="answers">
+        <div class="answer">
+          <dt>What do you do?</dt>
+          <dd>
+            I work one layer below the application: LLM inference engines,
+            quantization kernels and the backends that make agent behaviour
+            checkable. I am co-founder and founding engineer at MershLab, an AI
+            research lab.
+          </dd>
+        </div>
+
+        <div class="answer">
+          <dt>What is AtlasInfer?</dt>
+          <dd>
+            A from-scratch mixed-precision quantization and inference engine for
+            consumer GPUs and Apple Silicon, written in PyTorch and Triton with no
+            <code>bitsandbytes</code> or <code>auto-gptq</code> dependency.
+            Version 3.0 runs a 35-billion-parameter mixture of experts on a single
+            24&nbsp;GB NVIDIA L4, and its fused Triton kernels reach 2.04&times;
+            over FP16 for FP8A16 and 3.54&times; for W4A16.
+          </dd>
+        </div>
+
+        <div class="answer">
+          <dt>What is Dural?</dt>
+          <dd>
+            MershLab&rsquo;s pip-installable Apache-2.0 SDK for closing the loop
+            on agent security. It ships a red-team harness, a declarative
+            tool-policy engine, guard middleware, a contamination audit, an
+            HMAC-signed 90-day deployment certificate and a CI gate, and exports
+            every verdict as SARIF 2.1.0 and JUnit XML.
+          </dd>
+        </div>
+
+        <div class="answer">
+          <dt>What is Saturday?</dt>
+          <dd>
+            A free, local-first desktop AI agent for Windows, macOS and Linux by
+            MershLab. It works inside installed apps with the model you bring,
+            asks before anything risky, and keeps a hash-chained receipt of every
+            run &mdash; 72+ built-in tools across 16 regulated verticals.
+          </dd>
+        </div>
+
+        <div class="answer">
+          <dt>What is Verticta?</dt>
+          <dd>
+            An independent B2B SaaS that audits why AI search recommends a
+            competitor instead of a given brand. It maps third-party consensus
+            gaps, generates technical fixes for AI crawlers, and builds
+            white-label prospect teardowns for agencies and SaaS teams. Launching
+            December 2026.
+          </dd>
+        </div>
+
+        <div class="answer">
+          <dt>Where are you based, and what are you looking for?</dt>
+          <dd>
+            Gurgaon, India. I am looking for hard problems in inference,
+            infrastructure and developer tools &mdash; India on-site or hybrid,
+            remote anywhere, or relocation to Singapore, Japan or the Nordics.
+          </dd>
+        </div>
+      </dl>
+    </section>
+  </main>
 
     <!-- ============================ BACK PAGE ============================ -->
     <footer class="backpage">
@@ -1105,12 +1418,20 @@
             </p>
             <p class="barcode" aria-hidden="true"></p>
             <p class="footer-seed">
-              &copy; 2027 Nishant Luhera · Issue #1 · MIT licensed
+              &copy; 2027 Nishant Luhera · Issue #1 · MIT licensed ·
+              <a href="/llms.txt">llms.txt</a>
             </p>
           </div>
         </div>
       </div>
-    </footer>
+      <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Kernel Panic · Issue #1 · Winter &rsquo;27 · Free &mdash; take one · Printed at 3&nbsp;am ·</span>
+        <span>Kernel Panic · Issue #1 · Winter &rsquo;27 · Free &mdash; take one · Printed at 3&nbsp;am ·</span>
+      </div>
+    </div>
+
+  </footer>
 
     <!-- Command palette -->
     <div

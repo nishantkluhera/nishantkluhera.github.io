@@ -167,6 +167,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // 8a. Stagger indices — children of these containers get --i so the CSS can
+  // cascade them in when their section reveals, instead of everything landing
+  // on one frame.
+  const STAGGER_GROUPS =
+    ".rants, .clippings, .builds, .skills-grid, .spread-head, .coupon-grid, .contents-list, .flyer-cta";
+  document.querySelectorAll(STAGGER_GROUPS).forEach((group) => {
+    Array.prototype.forEach.call(group.children, (child, i) => {
+      child.style.setProperty("--i", i);
+    });
+  });
+
   // 8. Scroll-reveal for sections
   const revealEls = document.querySelectorAll(".reveal");
   const revealAll = () =>

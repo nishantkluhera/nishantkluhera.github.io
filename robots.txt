@@ -1,4 +1,14 @@
-# Mainstream search engines — allowed so recruiters can find this site.
+# Kernel Panic — nishantkluhera.github.io
+#
+# Search engines and ANSWER engines may index and cite this site.
+# Model-training corpora and data brokers may not.
+#
+# The distinction matters: a crawler that fetches a page to answer a question
+# and cite the source is distribution. A crawler that swallows the corpus to
+# train a model is not. Being readable by the first and closed to the second is
+# the whole point of the split below.
+
+# ---- Search engines --------------------------------------------------------
 User-agent: Googlebot
 Allow: /
 
@@ -8,27 +18,39 @@ Allow: /
 User-agent: DuckDuckBot
 Allow: /
 
-# AI training / dataset crawlers — disallowed (honor-system, but the
-# well-behaved ones obey this).
-User-agent: GPTBot
-Disallow: /
+# ---- Answer engines (AEO / GEO) -------------------------------------------
+# These fetch a page in order to answer a question and attribute it. Blocking
+# them buys silence, not privacy.
 
 User-agent: OAI-SearchBot
-Disallow: /
+Allow: /
 
 User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# ---- Model-training crawlers — disallowed ---------------------------------
+User-agent: GPTBot
 Disallow: /
 
 User-agent: ClaudeBot
 Disallow: /
 
-User-agent: Claude-Web
-Disallow: /
-
 User-agent: anthropic-ai
-Disallow: /
-
-User-agent: CCBot
 Disallow: /
 
 User-agent: Google-Extended
@@ -37,7 +59,7 @@ Disallow: /
 User-agent: Applebot-Extended
 Disallow: /
 
-User-agent: PerplexityBot
+User-agent: CCBot
 Disallow: /
 
 User-agent: Bytespider
@@ -52,7 +74,7 @@ Disallow: /
 User-agent: FacebookBot
 Disallow: /
 
-# Data-broker / SEO-scraper bots that feed people-search & profiling databases.
+# ---- Data brokers and competitor-intel crawlers ---------------------------
 User-agent: Diffbot
 Disallow: /
 
@@ -74,8 +96,11 @@ Disallow: /
 User-agent: DotBot
 Disallow: /
 
-# Everything else: allowed (portfolio should stay findable).
+# Everything else: allowed. A portfolio should be findable.
 User-agent: *
 Allow: /
 
 Sitemap: https://nishantkluhera.github.io/sitemap.xml
+
+# A plain-text summary for LLM tooling and agentic fetchers:
+# https://nishantkluhera.github.io/llms.txt

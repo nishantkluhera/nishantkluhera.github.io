@@ -1926,6 +1926,58 @@ code {
   line-height: 1.6;
 }
 
+/* --------------------------------------------------------------- answers -- */
+.answers-help {
+  font-family: var(--marker);
+  font-size: 0.95rem;
+  color: var(--cyan-ink);
+  transform: rotate(-1deg);
+  margin-bottom: 1.3rem;
+  max-width: 32rem;
+}
+
+.answers {
+  display: grid;
+  gap: clamp(1rem, 2.4vw, 1.5rem);
+}
+
+.answer {
+  border-left: 3px solid var(--ink);
+  padding-left: 1rem;
+  max-width: 46rem;
+}
+
+.answer dt {
+  font-family: var(--display);
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.35rem;
+  color: var(--ink);
+}
+
+.answer dd {
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--ink-2);
+  margin: 0;
+}
+
+.answer dd code {
+  font-size: 0.86em;
+}
+
+@media (min-width: 900px) {
+  .answers {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 2.6rem;
+  }
+
+  .answer {
+    max-width: none;
+  }
+}
+
 /* ------------------------------------------------------------- back page -- */
 .backpage {
   position: relative;
@@ -2489,6 +2541,118 @@ code {
   transform: rotate(-3deg);
 }
 
+/* --------------------------------------------------------------- motion -- */
+/* Motion is the print process happening in front of you: things are laid down,
+   taped, stamped, and the colour plates draw themselves back into register.
+   Everything here is opt-out via prefers-reduced-motion at the foot of the file
+   and none of it can leave content invisible if JS never runs. */
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes reg-cyan {
+  from {
+    transform: translate(-0.2em, 0.13em);
+    opacity: 0;
+  }
+}
+
+@keyframes reg-pink {
+  from {
+    transform: translate(0.2em, -0.13em);
+    opacity: 0;
+  }
+}
+
+@keyframes tape-slap {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) rotate(-2.4deg) scaleX(0.35);
+  }
+}
+
+@keyframes tape-slap-corner {
+  from {
+    opacity: 0;
+    transform: rotate(27deg) scaleX(0.4);
+  }
+}
+
+@keyframes ink-settle {
+  from {
+    opacity: 0;
+    filter: blur(2.5px);
+  }
+}
+
+/* Items cascade rather than landing on one frame. --i is set by script.js. */
+.reveal.is-visible
+  :is(.rants > li, .clippings > *, .builds > *, .skills-grid > *, .spread-head > *, .coupon-grid > *, .contents-list > li, .flyer-cta > *) {
+  animation: fade-rise 0.6s var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+/* Registration error pulls itself together */
+.reveal.is-visible .plate::before {
+  animation: reg-cyan 0.65s var(--ease) 80ms backwards;
+}
+
+.reveal.is-visible .plate::after {
+  animation: reg-pink 0.65s var(--ease) 80ms backwards;
+}
+
+/* Tape is stuck on, not faded in */
+.ready .flyer .taped::before,
+.reveal.is-visible .taped::before {
+  animation: tape-slap 0.5s var(--ease) 120ms backwards;
+}
+
+.ready .flyer .taped::after,
+.reveal.is-visible .taped::after {
+  animation: tape-slap-corner 0.5s var(--ease) 220ms backwards;
+}
+
+/* Stamps land like ink on paper */
+.ready .flyer .stamp,
+.reveal.is-visible .stamp {
+  animation: ink-settle 0.55s ease 260ms backwards;
+}
+
+/* ------------------------------------------------------------- marquee -- */
+.marquee {
+  overflow: hidden;
+  border-top: 1px solid color-mix(in srgb, var(--paper) 22%, transparent);
+  padding: 0.55rem 0 0.6rem;
+  margin-top: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0;
+  animation: marquee 34s linear infinite;
+}
+
+.marquee-track span {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  white-space: nowrap;
+  padding-right: 1.4rem;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 /* ------------------------------------------------------------- printing -- */
 @media print {
   .bar,
@@ -2557,6 +2721,11 @@ code {
 
   .js .reveal:not(.is-visible) {
     opacity: 1;
+    transform: none;
+  }
+
+  .marquee-track {
+    animation: none;
     transform: none;
   }
 }
