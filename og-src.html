@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <style>
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+
+      .og {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        padding: 50px 64px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+        background: var(--paper);
+      }
+
+      .og-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--ink);
+        padding-bottom: 10px;
+      }
+
+      .og-name {
+        font-family: var(--font-display);
+        font-size: 86px;
+        line-height: 0.95;
+        letter-spacing: -0.035em;
+        font-variation-settings:
+          "SOFT" 24,
+          "WONK" 1,
+          "opsz" 144;
+        margin-top: 20px;
+      }
+
+      .og-deck {
+        font-family: var(--font-display);
+        font-size: 27px;
+        line-height: 1.36;
+        color: var(--ink-2);
+        font-variation-settings:
+          "SOFT" 45,
+          "opsz" 20;
+        max-width: 700px;
+        margin-top: 16px;
+      }
+
+      .og-deck em {
+        color: var(--accent);
+        font-style: italic;
+      }
+
+      .og-foot {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        border-top: 1px solid var(--rule);
+        padding-top: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="paper-tooth" aria-hidden="true"></div>
+    <div class="og">
+      <div
+        class="cover-ornament"
+        style="top: -250px; right: -210px; opacity: 0.42"
+      ></div>
+
+      <div>
+        <div class="og-top">
+          <span class="wordmark" style="font-size: 34px">The&nbsp;Kernel</span>
+          <span class="masthead-issue"
+            >Issue&nbsp;01 &middot; Winter&nbsp;2027</span
+          >
+        </div>
+        <div class="og-name">Nishant Luhera</div>
+        <div class="og-deck">
+          Co-founder at MershLab. Writes inference kernels by hand &mdash; and
+          runs a <em>35B mixture of experts on a single 24&nbsp;GB GPU.</em>
+        </div>
+      </div>
+
+      <div class="og-foot">
+        <span class="cover-story-tag" style="margin: 0"
+          >Cover story &mdash; why I write my own kernels</span
+        >
+        <span class="masthead-issue">nishantkluhera.github.io</span>
+      </div>
+    </div>
+  </body>
+</html>

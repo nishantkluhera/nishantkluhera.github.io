@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  <meta name="robots" content="noindex" />
+    <title>Nishant Luhera — Résumé</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <style>
+      @page {
+        size: A4;
+        margin: 13mm 14mm 12mm;
+      }
+
+      :root {
+        --ink: #191712;
+        --ink-2: #3a352c;
+        --muted: #6a6355;
+        --rule: #cfc6b2;
+        --rule-strong: #a99c84;
+        --accent: #a8341a;
+        --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --display: "Fraunces", Georgia, serif;
+        --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #ffffff;
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 9.6pt;
+        line-height: 1.42;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* ---- masthead ---- */
+      .top {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 10mm;
+        border-bottom: 1.1pt solid var(--ink);
+        padding-bottom: 2.2mm;
+      }
+
+      h1 {
+        font-family: var(--display);
+        font-weight: 500;
+        font-size: 25pt;
+        line-height: 1;
+        letter-spacing: -0.022em;
+        font-variation-settings:
+          "SOFT" 26,
+          "WONK" 1,
+          "opsz" 96;
+      }
+
+      .role {
+        font-family: var(--display);
+        font-style: italic;
+        font-size: 10.5pt;
+        color: var(--ink-2);
+        margin-top: 1.2mm;
+        font-variation-settings:
+          "SOFT" 45,
+          "opsz" 20;
+      }
+
+      .contact {
+        text-align: right;
+        font-family: var(--mono);
+        font-size: 7.6pt;
+        line-height: 1.62;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .contact strong {
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      /* ---- sections ---- */
+      section {
+        margin-top: 4.2mm;
+      }
+
+      h2 {
+        font-family: var(--mono);
+        font-size: 7.2pt;
+        font-weight: 500;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+        color: var(--accent);
+        border-bottom: 0.6pt solid var(--rule);
+        padding-bottom: 1.1mm;
+        margin-bottom: 2.2mm;
+      }
+
+      .entry {
+        margin-bottom: 2.8mm;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .entry:last-child {
+        margin-bottom: 0;
+      }
+
+      .entry-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6mm;
+      }
+
+      .entry-title {
+        font-weight: 600;
+        font-size: 10pt;
+        letter-spacing: -0.005em;
+      }
+
+      .entry-title .org {
+        font-weight: 500;
+        color: var(--ink-2);
+      }
+
+      .entry-meta {
+        font-family: var(--mono);
+        font-size: 7.4pt;
+        color: var(--muted);
+        white-space: nowrap;
+        text-align: right;
+      }
+
+      .where {
+        font-family: var(--mono);
+        font-size: 7.4pt;
+        color: var(--muted);
+        margin-top: 0.3mm;
+      }
+
+      ul {
+        list-style: none;
+        margin-top: 1.3mm;
+      }
+
+      li {
+        position: relative;
+        padding-left: 3.6mm;
+        margin-bottom: 0.75mm;
+        color: var(--ink-2);
+      }
+
+      li::before {
+        content: "—";
+        position: absolute;
+        left: 0;
+        color: var(--rule-strong);
+      }
+
+      li b,
+      li strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      code {
+        font-family: var(--mono);
+        font-size: 0.88em;
+        color: var(--ink);
+      }
+
+      .proj-link {
+        font-family: var(--mono);
+        font-size: 7.2pt;
+        color: var(--muted);
+      }
+
+      /* ---- skills ---- */
+      .skills {
+        display: grid;
+        gap: 1.1mm;
+        font-size: 9.2pt;
+        color: var(--ink-2);
+      }
+
+      .skills div {
+        display: grid;
+        grid-template-columns: 26mm 1fr;
+        gap: 3mm;
+      }
+
+      .skills dt {
+        font-family: var(--mono);
+        font-size: 7.2pt;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+        padding-top: 0.5mm;
+      }
+
+      .skills dd {
+        color: var(--ink-2);
+      }
+
+      .foot {
+        margin-top: 4mm;
+        padding-top: 1.6mm;
+        border-top: 0.6pt solid var(--rule);
+        font-family: var(--mono);
+        font-size: 7pt;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        gap: 6mm;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="top">
+      <div>
+        <h1>Nishant Luhera</h1>
+        <p class="role">Systems engineer &middot; co-founder at MershLab</p>
+      </div>
+      <div class="contact">
+        <div><strong>nishantkluhera@gmail.com</strong></div>
+        <div>(+91) 8700 121461</div>
+        <div>github.com/nishantkluhera</div>
+        <div>linkedin.com/in/nishantkluhera</div>
+        <div>nishantkluhera.github.io</div>
+      </div>
+    </div>
+
+    <section>
+      <h2>Experience</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            Co-Founder &amp; Founding Engineer
+            <span class="org">&middot; MershLab (AI research lab)</span>
+          </div>
+          <div class="entry-meta">
+            May 2026 — present<br />Gurgaon &amp; remote
+          </div>
+        </div>
+        <ul>
+          <li>
+            <b>Saturday</b> — desktop AI agent for Windows, macOS and Linux: 72
+            built-in tools across 22 providers, an approval before any risky
+            action, and a hash-chained receipt of every run. Free in beta,
+            managed plans from $5/mo.
+          </li>
+          <li>
+            <b>MershTrust</b> — tamper-evident audit layer for models and
+            agents: Python and TypeScript SDKs, hosted cloud API and Base L2
+            anchoring, so a disputed decision can be replayed and a changed one
+            cannot pass. Free tier, then $49 and $299 plans.
+          </li>
+          <li>
+            In development: <b>MershBrain</b> (a company's scattered knowledge
+            map, turned into skills an agent can run), <b>MershHuman</b> (agents
+            that read intent, register and tone) and <b>MershMarket</b> (growth
+            conversations run end to end).
+          </li>
+          <li>
+            Wrote three post-training submissions for the
+            <b>White Circle Halo Competition 2026</b> (1,500+ entries) — DPO,
+            verifiable DAPO offline GRPO and guardrail-to-weights distillation —
+            each published as a research site with a technical ledger.
+          </li>
+          <li>
+            Earlier, architected an AI-driven WhatsApp lead-acquisition platform
+            for Indian SMBs end to end: 4-package TypeScript monorepo (Next.js
+            14, Node.js, Express), a custom DAG workflow engine of 66 nodes on
+            multi-tenant SQLite (better-sqlite3, WAL), an event-driven job queue
+            with per-tenant fair scheduling, a provider-agnostic AI gateway with
+            token metering and BYOK, and AES-256-GCM credential encryption, JWT
+            auth, SSRF protection and DPDP-aware tenant isolation. Product since
+            shelved.
+          </li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            Open-Source Contributor
+            <span class="org">&middot; Livepeer (paid bounty)</span>
+          </div>
+          <div class="entry-meta">Oct — Nov 2025<br />Remote</div>
+        </div>
+        <ul>
+          <li>
+            Implemented an image-inpainting pipeline for Livepeer's AI Worker
+            (<code>ai-worker</code>), adding mask-guided diffusion image
+            generation to the network's decentralised GPU inference jobs.
+          </li>
+          <li>
+            Wrapped a Stable Diffusion inpainting model (HuggingFace diffusers)
+            behind the runner's standard pipeline contract — FastAPI route,
+            typed request/response schemas and a containerised GPU runtime.
+          </li>
+          <li>
+            Completed and paid as an <b>$850 bounty</b>; the core team carried
+            the contribution forward for upstream integration.
+          </li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            Research Intern, NLP <span class="org">&middot; IIT Bombay</span>
+          </div>
+          <div class="entry-meta">Mar — Jul 2024<br />Remote</div>
+        </div>
+        <ul>
+          <li>
+            Researched LLM-based script detection for multilingual text, focused
+            on Indic scripts (Devanagari, Bengali, Tamil).
+          </li>
+          <li>
+            Designed an evaluation pipeline benchmarking models across scripts,
+            and surfaced systematic failure cases on low-resource scripts.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected projects</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            AtlasInfer 3.0
+            <span class="org"
+              >&middot; quantization &amp; inference engine</span
+            >
+          </div>
+          <div class="entry-meta proj-link">
+            github.com/nishantkluhera/AtlasInfer
+          </div>
+        </div>
+        <ul>
+          <li>
+            From-scratch mixed-precision quantization on PyTorch — INT8, FP8
+            E4M3, NF4, MXFP4, NVFP4 — with no <code>bitsandbytes</code> or
+            <code>auto-gptq</code>. Runs a 35B mixture of experts (~108 GB in
+            BF16) on a single 24 GB L4 at 8.095 WikiText-2 perplexity; INT8 is
+            lossless (+0.000 / +0.001 on 4B / 9B).
+          </li>
+          <li>
+            Per-layer bit-widths chosen by dynamic programming over a
+            Fisher-information sensitivity profile: cuts
+            <b>31% of the 4-bit perplexity gap</b> at 4.47 bits. Hand-written
+            fused dequant-GEMM Triton kernels (W4A16, FP8A16) reach 85–95% of
+            the theoretical HBM bandwidth ceiling — 2.04× over FP16 for FP8A16,
+            3.54× for W4A16.
+          </li>
+          <li>
+            Quantized KV-cache, safetensors round-tripping, and CUDA → Apple MPS
+            → CPU device resolution so it runs on hardware people actually own.
+          </li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            CitePulse <span class="org">&middot; independent B2B SaaS</span>
+          </div>
+          <div class="entry-meta proj-link">launching Dec 2026</div>
+        </div>
+        <ul>
+          <li>
+            Audits why AI search recommends a brand's competitors instead of it:
+            maps third-party consensus gaps, generates technical AI-crawler
+            fixes, and builds white-label prospect teardowns for agencies and
+            SaaS teams.
+          </li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            CodeQuorum
+            <span class="org">&middot; collaborative code editor</span>
+          </div>
+          <div class="entry-meta proj-link">
+            github.com/nishantkluhera/CodeQuorum
+          </div>
+        </div>
+        <ul>
+          <li>
+            Real-time collaborative editor where concurrent edits converge
+            conflict-free via Yjs CRDTs over Socket.IO, with live cursors,
+            presence and follow/spotlight modes.
+          </li>
+          <li>
+            Server-side authorization (private and read-only rooms, dropped
+            viewer edits) behind scrypt+JWT and GitHub OAuth, authoritative
+            per-room document persisted to SQLite; typed shared protocol,
+            Docker, CI and a documented threat model.
+          </li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            ECG Analysis Suite <span class="org">&middot; medical AI</span>
+          </div>
+          <div class="entry-meta proj-link">
+            github.com/nishantkluhera/ECG-Heartbeat-Classification
+          </div>
+        </div>
+        <ul>
+          <li>
+            1D-CNN beat classifier at <b>98.5% test accuracy</b> (MIT-BIH) and a
+            1D-ResNet ensemble at <b>0.935 macro-AUROC</b> on PTB-XL official
+            folds, above the best published single-CNN benchmark.
+          </li>
+          <li>
+            ECG-image-to-diagnosis: OpenCV digitisation, calibrated ResNet and
+            Grad-CAM, plus clinical operating-point analysis (sensitivity ≥
+            0.90) showing why a high AUROC is not a deployable medical device.
+          </li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            MarkDraft <span class="org">&middot; shipped utility</span>
+          </div>
+          <div class="entry-meta proj-link">markdraft.onrender.com</div>
+        </div>
+        <ul>
+          <li>
+            Turns AI-generated Markdown into clean <code>.docx</code> and PDF
+            files with a live preview; sanitized HTML, a CSP with no third-party
+            origins, per-IP rate limiting, and a reused headless browser for PDF
+            generation.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            B.Tech, Computer Science &amp; Engineering
+            <span class="org">&middot; BML Munjal University</span>
+          </div>
+          <div class="entry-meta">2022 — 2026<br />India</div>
+        </div>
+        <ul>
+          <li>
+            Coursework: Data Structures &amp; Algorithms (C++), Probability
+            &amp; Statistics in CS (Python), Operating Systems, Database
+            Systems, Linear Algebra.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical skills</h2>
+      <div class="skills">
+        <div>
+          <dt>Languages</dt>
+          <dd>Python, TypeScript, Go, Rust, C/C++</dd>
+        </div>
+        <div>
+          <dt>AI / ML</dt>
+          <dd>
+            PyTorch, TensorFlow, CUDA, Triton, HuggingFace Diffusers, LLM APIs
+            (Anthropic, DeepSeek), quantization (INT8/FP8/NF4/MXFP4/NVFP4),
+            post-training (DPO, GRPO), scikit-learn, OpenCV
+          </dd>
+        </div>
+        <div>
+          <dt>Infrastructure</dt>
+          <dd>
+            Linux/Unix, Docker, Git, CI/CD, SQLite (WAL), cloud, multi-tenant
+            architecture
+          </dd>
+        </div>
+        <div>
+          <dt>Backend</dt>
+          <dd>
+            Node.js, Express, FastAPI, Django, Flask, REST APIs,
+            WebSockets/Socket.IO
+          </dd>
+        </div>
+        <div>
+          <dt>Frontend</dt>
+          <dd>React, Next.js, Tailwind CSS, HTML5/CSS3</dd>
+        </div>
+      </div>
+    </section>
+
+    <div class="foot">
+      <span>Nishant Luhera &middot; résumé</span>
+      <span>nishantkluhera.github.io</span>
+    </div>
+  </body>
+</html>
