@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="robots" content="noindex" />
-    <title>Kernel Panic — social card</title>
+    <title>Nishant Luhera — Social Card</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;700&family=Permanent+Marker&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+JP:wght@700&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
     />
     <style>
       * {
@@ -25,55 +25,26 @@
       }
 
       body {
-        background: #f3ead6;
-        color: #16130f;
-        font-family: "Inter", system-ui, sans-serif;
+        background: #f5eddc;
+        color: #14110d;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
         position: relative;
       }
 
-      .wash {
+      .backdrop {
         position: absolute;
-        filter: blur(60px);
+        inset: 0;
+        background-image: url("/src/assets/images/watercolor_zine_wash_1797958201193.jpg");
+        background-size: cover;
+        background-position: center;
+        opacity: 0.56;
         mix-blend-mode: multiply;
-      }
-      .w1 {
-        width: 560px;
-        height: 460px;
-        top: -140px;
-        left: -120px;
-        background: radial-gradient(
-          circle,
-          rgba(232, 29, 118, 0.42),
-          rgba(232, 29, 118, 0) 70%
-        );
-      }
-      .w2 {
-        width: 520px;
-        height: 420px;
-        bottom: -160px;
-        right: -80px;
-        background: radial-gradient(
-          circle,
-          rgba(15, 178, 207, 0.4),
-          rgba(15, 178, 207, 0) 70%
-        );
-      }
-      .w3 {
-        width: 420px;
-        height: 360px;
-        top: 300px;
-        right: 220px;
-        background: radial-gradient(
-          circle,
-          rgba(255, 210, 31, 0.5),
-          rgba(255, 210, 31, 0) 72%
-        );
       }
 
       .grain {
         position: absolute;
         inset: 0;
-        opacity: 0.4;
+        opacity: 0.32;
         mix-blend-mode: multiply;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         background-size: 170px 170px;
@@ -81,243 +52,296 @@
 
       .sheet {
         position: relative;
+        z-index: 2;
         width: 1200px;
         height: 630px;
-        padding: 40px 52px;
+        padding: 42px 54px;
         display: flex;
-        gap: 40px;
+        align-items: center;
+        gap: 44px;
       }
 
       .left {
-        width: 700px;
+        width: 660px;
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         align-self: stretch;
       }
 
+      .kicker-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+
       .kicker {
         display: inline-block;
         font-family: "JetBrains Mono", monospace;
-        font-size: 15px;
-        font-weight: 500;
-        letter-spacing: 0.14em;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
         text-transform: uppercase;
-        background: #ffd21f;
-        border: 3px solid #16130f;
-        padding: 8px 14px;
-        transform: rotate(-2deg);
-        box-shadow: 5px 5px 0 #16130f;
-        margin-bottom: 22px;
+        background: #ffd01e;
+        color: #14110d;
+        border: 3px solid #14110d;
+        padding: 7px 14px;
+        transform: rotate(-1.6deg);
+        box-shadow: 5px 5px 0 #14110d;
+      }
+
+      .jp-kicker {
+        font-family: "Noto Sans JP", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        color: #a5240e;
+        border: 2px solid #a5240e;
+        padding: 4px 10px;
+        background: rgba(245, 237, 220, 0.88);
+        transform: rotate(1.5deg);
       }
 
       .masthead {
         display: flex;
-        flex-wrap: wrap;
-        gap: 4px 12px;
-        margin-bottom: 10px;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 14px;
       }
+
       .word {
         display: inline-flex;
-        gap: 4px;
+        gap: 6px;
         align-items: flex-end;
       }
+
       .word i {
         font-style: normal;
         font-family: "Archivo Black", sans-serif;
-        font-size: 84px;
+        font-size: 68px;
         line-height: 0.92;
         text-transform: uppercase;
-        background: #f3ead6;
-        border: 3px solid #16130f;
-        padding: 2px 7px 7px;
-        box-shadow: 5px 5px 0 var(--t);
+        background: #f5eddc;
+        color: #14110d;
+        border: 3px solid #14110d;
+        padding: 4px 9px 9px;
+        transform: rotate(var(--r, 0deg));
+        box-shadow: 5px 5px 0 var(--t, #14110d);
+      }
+
+      .word i.xerox {
+        background: #14110d;
+        color: #f5edd8;
+      }
+      .word i.yellow {
+        background: #ffd01e;
+      }
+      .word i.pink {
+        background: #e8196f;
+        color: #fffaf0;
+      }
+      .word i.cyan {
+        background: #0ca9c9;
+      }
+      .word i.kraft {
+        background: #e5cfa6;
       }
 
       .scribble {
         font-family: "Permanent Marker", cursive;
-        font-size: 20px;
-        color: #a80f52;
-        transform: rotate(-1.6deg);
-        margin-bottom: 14px;
+        font-size: 21px;
+        color: #a60d4f;
+        transform: rotate(-1.4deg);
+        margin-bottom: 16px;
       }
 
       .hook {
         font-family: "Archivo Black", sans-serif;
-        font-size: 43px;
-        line-height: 1.02;
+        font-size: 34px;
+        line-height: 1.06;
         letter-spacing: -0.02em;
         text-transform: uppercase;
-        margin-bottom: 12px;
+        margin-bottom: 14px;
       }
+
       .hook em {
         font-style: normal;
-        color: #de3a1b;
+        color: #dc3518;
       }
 
       .byline {
         font-family: "JetBrains Mono", monospace;
         font-size: 13px;
-        letter-spacing: 0.09em;
+        font-weight: 700;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: #6d6455;
-        border-top: 2px dashed #cbbfa1;
+        color: #655b4b;
+        border-top: 2px dashed #c7b897;
         padding-top: 12px;
         margin-top: auto;
         align-self: stretch;
       }
+
       .byline b {
-        color: #16130f;
+        color: #14110d;
       }
 
-      .poster {
+      .right {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .plate {
         position: relative;
-        width: 356px;
-        align-self: flex-start;
-        background: #ece0c5;
-        border: 3px solid #16130f;
-        box-shadow: 8px 8px 0 #16130f;
-        padding: 22px 20px 18px;
-        margin-top: 16px;
+        background: #f5eddc;
+        padding: 10px;
+        border: 3px solid #14110d;
+        box-shadow:
+          8px 8px 0 #14110d,
+          14px 14px 0 rgba(12, 169, 201, 0.55);
+        transform: rotate(-1.2deg);
       }
-      .poster::before {
-        content: "";
+
+      .plate img {
+        width: 100%;
+        height: 292px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .hanko {
         position: absolute;
-        top: -13px;
-        left: 50%;
-        width: 108px;
-        height: 26px;
-        transform: translateX(-50%) rotate(-2.4deg);
-        background: rgba(255, 252, 240, 0.62);
-        border-left: 1px solid rgba(22, 19, 15, 0.08);
-        border-right: 1px solid rgba(22, 19, 15, 0.08);
+        bottom: 18px;
+        right: 18px;
+        width: 34px;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Noto Sans JP", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: #fff8f0;
+        background: #c82518;
+        border: 2px solid #8a160c;
+        box-shadow: 2px 2px 0 rgba(20, 17, 13, 0.45);
+        transform: rotate(-6deg);
       }
-      .halftone {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        opacity: 0.16;
-        background-image: radial-gradient(#16130f 1.15px, transparent 1.3px);
-        background-size: 5px 5px;
-        -webkit-mask-image: radial-gradient(
-          circle at 50% 100%,
-          #000 8%,
-          transparent 72%
-        );
-        mask-image: radial-gradient(
-          circle at 50% 100%,
-          #000 8%,
-          transparent 72%
-        );
-      }
-      .stamp {
-        display: inline-block;
+
+      .card {
         position: relative;
-        z-index: 2;
+        background: #ede1c8;
+        border: 3px solid #14110d;
+        box-shadow: 7px 7px 0 #14110d;
+        padding: 16px 18px;
+        transform: rotate(0.9deg);
+        margin-top: -12px;
+        margin-left: 16px;
+        overflow: hidden;
+      }
+
+      .card-label {
         font-family: "JetBrains Mono", monospace;
         font-size: 11px;
         font-weight: 700;
-        letter-spacing: 0.17em;
+        letter-spacing: 0.16em;
         text-transform: uppercase;
-        color: #a52b13;
-        border: 2.5px solid #a52b13;
-        padding: 3px 8px;
-        transform: rotate(-4deg);
-        margin-bottom: 12px;
+        color: #a60d4f;
+        margin-bottom: 10px;
       }
-      .num {
-        position: relative;
-        z-index: 2;
-        font-family: "Archivo Black", sans-serif;
-        font-size: 104px;
-        line-height: 0.86;
-        letter-spacing: -0.03em;
-        margin-bottom: 6px;
-      }
-      .label {
-        position: relative;
-        z-index: 2;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 12px;
-        line-height: 1.5;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        color: #3a342a;
-        margin-bottom: 14px;
-      }
-      .stats {
-        position: relative;
-        z-index: 2;
-        border-top: 2px dashed #cbbfa1;
-        padding-top: 12px;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 12px;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        color: #6d6455;
+
+      .pillars {
         display: grid;
-        gap: 6px;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #14110d;
       }
-      .stats b {
-        font-family: "Archivo Black", sans-serif;
-        font-size: 18px;
-        color: #a80f52;
-        margin-right: 6px;
-      }
-      .note {
-        position: relative;
-        z-index: 2;
-        font-family: "Permanent Marker", cursive;
-        font-size: 15px;
-        color: #0a6b7d;
-        transform: rotate(-1.5deg);
-        margin-top: 14px;
+
+      .pillars span {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        font-weight: 400;
+        color: #655b4b;
+        display: block;
       }
     </style>
   </head>
 
   <body>
-    <span class="wash w1"></span>
-    <span class="wash w2"></span>
-    <span class="wash w3"></span>
-    <span class="grain"></span>
+    <div class="backdrop"></div>
+    <div class="grain"></div>
 
     <div class="sheet">
       <div class="left">
-        <p class="kicker">Issue #1 · Winter &rsquo;27</p>
+        <div class="kicker-row">
+          <p class="kicker">Co-Founder, MershLab · Founder, Verticta</p>
+          <span class="jp-kicker" lang="ja">システム設計</span>
+        </div>
 
         <div class="masthead">
           <span class="word">
-            <i style="--t: #e81d76">K</i><i style="--t: #0fb2cf">E</i
-            ><i style="--t: #ffd21f">R</i><i style="--t: #16130f">N</i
-            ><i style="--t: #0fb2cf">E</i><i style="--t: #e81d76">L</i>
+            <i style="--r: -3deg; --t: #e8196f">N</i
+            ><i class="xerox" style="--r: 2deg; --t: #0ca9c9">I</i
+            ><i class="yellow" style="--r: -1.8deg; --t: #14110d">S</i
+            ><i style="--r: 2.5deg; --t: #e8196f">H</i
+            ><i class="pink" style="--r: -2deg; --t: #ffd01e">A</i
+            ><i class="kraft" style="--r: 1.6deg; --t: #0ca9c9">N</i
+            ><i style="--r: -2.2deg; --t: #e8196f">T</i>
           </span>
           <span class="word">
-            <i style="--t: #16130f">P</i><i style="--t: #ffd21f">A</i
-            ><i style="--t: #e81d76">N</i><i style="--t: #0fb2cf">I</i
-            ><i style="--t: #16130f">C</i>
+            <i class="xerox" style="--r: 2.2deg; --t: #e8196f">L</i
+            ><i class="cyan" style="--r: -2.2deg; --t: #14110d">U</i
+            ><i style="--r: 1.6deg; --t: #ffd01e">H</i
+            ><i class="yellow" style="--r: -2.5deg; --t: #e8196f">E</i
+            ><i style="--r: 2deg; --t: #0ca9c9">R</i
+            ><i class="kraft" style="--r: -1.8deg; --t: #14110d">A</i>
           </span>
         </div>
 
-        <p class="scribble">a zine about the layer below the stack</p>
+        <p class="scribble">
+          systems engineer · AI infrastructure · verifiable agents
+        </p>
 
-        <p class="hook">35 billion parameters.<br /><em>One 24 GB card.</em></p>
+        <p class="hook">
+          Building AI systems that run fast, stay checkable,
+          <em>and actually ship.</em>
+        </p>
 
-        <p class="byline"><b>Nishant Luhera</b> · co-founder, MershLab</p>
+        <p class="byline">
+          <b>nishantkluhera.github.io</b> · Gurgaon, IN &amp; Remote
+        </p>
       </div>
 
-      <div class="poster">
-        <span class="halftone"></span>
-        <p class="stamp">Measured, not described</p>
-        <p class="num">35B</p>
-        <p class="label">
-          mixture of experts, resident on a<br />single 24&nbsp;GB NVIDIA L4
-        </p>
-        <div class="stats">
-          <span><b>2.04&times;</b> FP8A16 kernel</span>
-          <span><b>31%</b> of the 4-bit gap cut</span>
+      <div class="right">
+        <div class="plate">
+          <img
+            src="/src/assets/images/hero_systems_collage_1797959953020.jpg"
+            alt="Mixed-media systems collage"
+          />
+          <span class="hanko" lang="ja">西</span>
         </div>
-        <p class="note">AtlasInfer 3.0 →</p>
+
+        <div class="card">
+          <p class="card-label">What I build</p>
+          <div class="pillars">
+            <div>
+              01 · AI Agents &amp; Security
+              <span>MershLab · Saturday, MershTrust &amp; Dural</span>
+            </div>
+            <div>
+              02 · Inference &amp; GPU Systems
+              <span>PyTorch, Triton, CUDA · AtlasInfer &amp; Livepeer</span>
+            </div>
+            <div>
+              03 · Products &amp; Developer Tools
+              <span>Verticta, CodeQuorum &amp; MarkDraft</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </body>

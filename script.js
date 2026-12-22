@@ -90,6 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 3. Skill Category Filtering
   const filterButtons = document.querySelectorAll(".filter-btn");
   const skillCards = document.querySelectorAll(".skill-category-card");
+  const skillsGrid = document.querySelector(".skills-grid");
 
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -99,6 +100,9 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.classList.add("active");
 
       const category = btn.dataset.category;
+      if (skillsGrid) {
+        skillsGrid.classList.toggle("is-filtered", category !== "all");
+      }
 
       skillCards.forEach((card) => {
         if (category === "all") {
@@ -128,7 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 6. Graceful fallback for third-party stat cards (free services that can be
   // down or rate-limited): swap a broken image for a link to the profile.
   document.querySelectorAll("img[data-fallback]").forEach((img) => {
-    img.addEventListener("error", () => {
+    const swapToFallback = () => {
       if (img.dataset.failed) return; // guard against re-entrancy
       img.dataset.failed = "true";
       const link = document.createElement("a");
@@ -138,7 +142,11 @@ document.addEventListener("DOMContentLoaded", () => {
       link.className = "stats-fallback";
       link.textContent = (img.dataset.fallbackLabel || "View profile") + " →";
       img.replaceWith(link);
-    });
+    };
+    img.addEventListener("error", swapToFallback);
+    if (img.complete && img.naturalWidth === 0) {
+      swapToFallback();
+    }
   });
 
   // 7. Mobile navigation toggle
@@ -753,10 +761,13 @@ const SKILL_USAGE = {
     ["CodeQuorum", "p"],
   ],
   "C/C++": "Coursework — Data Structures & Operating Systems",
+  Go: "Secondary systems language & tooling exploration",
+  Rust: "Systems & memory-safety exploration",
   PyTorch: [
     ["AtlasInfer", "p"],
     ["ECG Analysis Suite", "p"],
   ],
+  TensorFlow: "Secondary ML framework experience",
   CUDA: [["AtlasInfer", "p"]],
   Triton: [["AtlasInfer", "p"]],
   "HuggingFace Diffusers": [["Livepeer", "e"]],
@@ -768,6 +779,7 @@ const SKILL_USAGE = {
   "Quantization (INT8/NF4)": [["AtlasInfer", "p"]],
   "scikit-learn": [["ECG Analysis Suite", "p"]],
   OpenCV: [["ECG Analysis Suite", "p"]],
+  "Linux/Unix": "Daily development, GPU runners & deployment environment",
   Docker: [
     ["Livepeer", "e"],
     ["CodeQuorum", "p"],
@@ -781,6 +793,7 @@ const SKILL_USAGE = {
     ["MershLab", "e"],
     ["CodeQuorum", "p"],
   ],
+  "Cloud Computing": "GPU inference hosts, cloud APIs & deployment pipelines",
   "Multi-tenant Architecture": [["MershLab", "e"]],
   "Node.js": [
     ["MershLab", "e"],
@@ -792,6 +805,8 @@ const SKILL_USAGE = {
     ["MarkDraft", "p"],
   ],
   FastAPI: [["Livepeer", "e"]],
+  Django: "Secondary Python web framework experience",
+  Flask: "Lightweight Python APIs & prototypes",
   "REST APIs": [
     ["MershLab", "e"],
     ["Verticta", "e"],
@@ -805,6 +820,7 @@ const SKILL_USAGE = {
     ["MershLab", "e"],
     ["Verticta", "e"],
   ],
+  "Tailwind CSS": "UI styling across MershLab & Verticta web apps",
   "HTML5/CSS3": "Hand-crafted CSS & mixed-media layout on this portfolio",
 };
 

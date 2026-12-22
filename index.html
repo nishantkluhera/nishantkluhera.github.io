@@ -248,42 +248,34 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "What do you do?",
+                "name": "What kinds of engineering roles or collaborations are you open to?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "I am a systems engineer and co-founder at MershLab. I work across verifiable AI agents, agent security and audit infrastructure, custom LLM inference engines, and full-stack developer tools."
+                  "text": "I am open to systems engineering, AI infrastructure, inference optimization, agent security, and developer-tools roles — as well as select technical collaborations through MershLab."
                 }
               },
               {
                 "@type": "Question",
-                "name": "What are you building at MershLab?",
+                "name": "How do you validate performance and security claims?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "We build human-aware AI agents with verifiable execution: Saturday (a local-first desktop agent with 72+ tools and hash-chained receipts), MershTrust (a tamper-evident audit layer), and Dural (an open-source Apache-2.0 SDK for agent red-teaming, policy enforcement, and CI gates)."
+                  "text": "Every benchmark ships with reproducible scripts, explicit hardware/batch-size caveats, and a runnable CPU or eager fallback. Security work is backed by automated red-team harnesses, SARIF/JUnit CI gates, and documented threat models."
                 }
               },
               {
                 "@type": "Question",
-                "name": "What is AtlasInfer?",
+                "name": "How do MershLab and Verticta relate?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "A from-scratch mixed-precision quantization and inference engine for consumer GPUs and Apple Silicon, written in PyTorch and Triton. Version 3.0 runs a 35B mixture-of-experts model on a single 24 GB NVIDIA L4 with fused Triton kernels reaching 2.04x over FP16 for FP8A16."
+                  "text": "MershLab is the applied AI research lab I co-founded for verifiable desktop agents, audit trails, and agent security SDKs. Verticta is an independent B2B SaaS I founded separately for AI-search visibility audits."
                 }
               },
               {
                 "@type": "Question",
-                "name": "What is Verticta?",
+                "name": "Where are you based, and are you open to relocation?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "An independent B2B SaaS that audits why AI search recommends a competitor instead of a given brand, maps third-party consensus gaps, generates crawler fixes, and builds white-label agency teardowns."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Where are you based, and what are you looking for?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Gurgaon, India. I am open to hard problems in AI systems, inference, infrastructure, and developer tools — India on-site or hybrid, remote anywhere, or relocation to Singapore, Japan, or the Nordics."
+                  "text": "I am based in Gurgaon, India (IST) and open to India on-site or hybrid roles, remote teams across time zones, or relocation to Singapore, Japan, or the Nordics."
                 }
               }
             ]
@@ -330,7 +322,8 @@
           <a href="#experience" class="nav-link"><span>02</span> Experience</a>
           <a href="#projects" class="nav-link"><span>03</span> Projects</a>
           <a href="#skills" class="nav-link"><span>04</span> Stack</a>
-          <a href="#contact" class="nav-link"><span>05</span> Contact</a>
+          <a href="#stats" class="nav-link"><span>05</span> Activity</a>
+          <a href="#contact" class="nav-link"><span>06</span> Contact</a>
         </nav>
         <div class="bar-actions">
           <button
@@ -568,10 +561,10 @@
         <div class="spread-body">
           <div class="about-main">
             <p class="about-lead">
-              I work across the technical layers that decide whether an AI
-              product holds up once real users touch it — from low-level GPU
-              inference kernels and evaluation harnesses to desktop agents,
-              cryptographic audit trails, and real-time collaborative software.
+              Most AI demos break the moment they leave a notebook — either
+              inference costs blow up, an agent does something nobody can audit,
+              or the surrounding backend collapses under real traffic. I spend
+              my time working on the layer that makes them hold up.
             </p>
 
             <ol class="pillars">
@@ -580,12 +573,10 @@
                 <div>
                   <h3 class="pillar-title">Verifiable AI Agents &amp; Security</h3>
                   <p>
-                    At <strong>MershLab</strong>, I build agents that can prove
-                    what they did: <strong>Saturday</strong> (a local-first
-                    desktop agent with 72+ tools and hash-chained run receipts),
-                    <strong>MershTrust</strong> (tamper-evident execution
-                    audits), and <strong>Dural</strong> (an open-source SDK for
-                    red-teaming, tool policies, and CI gates).
+                    Autonomy without proof is a liability. I design local-first
+                    execution loops, explicit approval boundaries, hash-chained
+                    audit trails, and weight-level security evaluations so teams
+                    can verify exactly what an agent touched and why.
                   </p>
                 </div>
               </li>
@@ -595,12 +586,11 @@
                 <div>
                   <h3 class="pillar-title">LLM Inference &amp; GPU Infrastructure</h3>
                   <p>
-                    I enjoy going down to the metal when abstractions hide real
-                    costs — writing mixed-precision quantization and fused
-                    Triton kernels in <strong>AtlasInfer</strong>, shipping
-                    decentralized Stable Diffusion GPU pipelines for
-                    <strong>Livepeer</strong>, and evaluating multilingual LLMs
-                    at <strong>IIT Bombay</strong>.
+                    When memory bandwidth or quantization error is the real
+                    bottleneck, wrapping another library isn&rsquo;t enough. I
+                    write custom PyTorch &amp; Triton kernels, containerized GPU
+                    workers, and reproducible benchmarks that run on accessible
+                    hardware.
                   </p>
                 </div>
               </li>
@@ -608,13 +598,12 @@
               <li class="pillar cut stock-kraft">
                 <span class="pillar-num" style="--bg: var(--yellow); --fg: #14110d">03</span>
                 <div>
-                  <h3 class="pillar-title">Developer Tools &amp; Production Products</h3>
+                  <h3 class="pillar-title">Resilient Products &amp; Developer Tools</h3>
                   <p>
-                    Beyond research and kernels, I ship full products end to
-                    end: <strong>Verticta</strong> for AI-search visibility
-                    audits, <strong>CodeQuorum</strong> for conflict-free
-                    CRDT collaborative coding, and <strong>MarkDraft</strong>
-                    for clean Markdown-to-document workflows.
+                    Systems craft only counts when someone can use it. I ship
+                    end-to-end software with clean state models, strict security
+                    hardening, typed wire protocols, and zero-friction UX — from
+                    B2B audit platforms to CRDT editors and daily CLI utilities.
                   </p>
                 </div>
               </li>
@@ -690,18 +679,41 @@
             <p class="stamp sm rotate-r clip-stamp">current</p>
             <p class="clip-date">May 2026 — present · Gurgaon &amp; remote</p>
             <h3 class="clip-title">Co-Founder</h3>
-            <p class="clip-org">MershLab — Applied AI Research Lab</p>
+            <p class="clip-org">
+              <a
+                class="clip-org-link"
+                href="https://mershlab.com"
+                target="_blank"
+                rel="noopener"
+                >MershLab &nearr;</a
+              >
+              — Applied AI Research Lab
+            </p>
             <ul>
               <li>
                 <strong>Saturday</strong> — local-first desktop AI agent for
                 Windows, macOS, and Linux (v0.16.10): 72+ built-in tools across
                 16 regulated verticals, human approval before risky actions, and
                 a hash-chained receipt of every run.
+                <a
+                  class="clip-inline-link"
+                  href="https://saturday.mershlab.com"
+                  target="_blank"
+                  rel="noopener"
+                  >saturday.mershlab.com &nearr;</a
+                >
               </li>
               <li>
                 <strong>MershTrust</strong> — tamper-evident audit layer for
                 models and agents: Python and TypeScript SDKs, hosted cloud API,
                 and Base L2 anchoring for verifiable execution logs.
+                <a
+                  class="clip-inline-link"
+                  href="https://mershtrust.com"
+                  target="_blank"
+                  rel="noopener"
+                  >mershtrust.com &nearr;</a
+                >
               </li>
               <li>
                 <strong>Dural</strong> — pip-installable Apache-2.0 SDK for
@@ -1272,55 +1284,40 @@
 
         <dl class="answers">
           <div class="answer">
-            <dt>What do you do?</dt>
+            <dt>What roles or collaborations are you open to?</dt>
             <dd>
-              I am a systems engineer, co-founder of MershLab, and founder of
-              Verticta. I work across verifiable AI agents, agent security
-              infrastructure, custom LLM inference engines, and full-stack
-              developer tools.
+              Systems engineering, AI infrastructure, inference optimization,
+              agent security, and developer-tools roles — plus select research
+              or product collaborations with MershLab.
             </dd>
           </div>
 
           <div class="answer">
-            <dt>What are you building at MershLab?</dt>
+            <dt>How do you back up performance &amp; security claims?</dt>
             <dd>
-              We build human-aware AI agents with verifiable execution:
-              <strong>Saturday</strong> (a local-first desktop agent with 72+
-              tools and hash-chained run receipts),
-              <strong>MershTrust</strong> (a tamper-evident audit layer), and
-              <strong>Dural</strong> (an Apache-2.0 SDK for agent red-teaming,
-              tool policies, and CI gates).
+              Every benchmark ships with reproducible scripts, explicit hardware
+              and batch-size caveats, and an eager CPU fallback. Security work
+              is validated with automated red-team harnesses, SARIF/JUnit CI
+              gates, and written threat models.
             </dd>
           </div>
 
           <div class="answer">
-            <dt>What is AtlasInfer?</dt>
+            <dt>How do MershLab and Verticta relate?</dt>
             <dd>
-              A from-scratch mixed-precision quantization and inference engine
-              for consumer GPUs and Apple Silicon written in PyTorch and Triton.
-              Version 3.0 runs a 35B mixture-of-experts model on a single
-              24&nbsp;GB NVIDIA L4, with fused Triton kernels reaching
-              2.04&times; over FP16 on FP8A16.
+              <strong>MershLab</strong> is the applied AI research lab I
+              co-founded for verifiable desktop agents, audit trails, and agent
+              security tooling. <strong>Verticta</strong> is an independent B2B
+              SaaS I founded separately for AI-search visibility audits.
             </dd>
           </div>
 
           <div class="answer">
-            <dt>What is Verticta?</dt>
+            <dt>Where are you based, and are you open to relocating?</dt>
             <dd>
-              An independent B2B SaaS that audits why AI search recommends a
-              competitor instead of a given brand, maps third-party consensus
-              gaps, generates technical crawler fixes, and creates white-label
-              teardowns for agencies.
-            </dd>
-          </div>
-
-          <div class="answer">
-            <dt>Where are you based, and what are you looking for?</dt>
-            <dd>
-              Gurgaon, India. I am open to hard problems in AI systems,
-              inference, infrastructure, and developer tools &mdash; India
-              on-site or hybrid, remote anywhere, or relocation to Singapore,
-              Japan, or the Nordics.
+              Gurgaon, India (IST). Open to India on-site or hybrid roles,
+              distributed remote teams, or relocation to Singapore, Japan, or
+              the Nordics.
             </dd>
           </div>
         </dl>
@@ -1377,12 +1374,14 @@
       <div class="marquee" aria-hidden="true">
         <div class="marquee-track">
           <span
-            >Nishant Luhera · Systems Engineer · Co-Founder, MershLab · AI
-            Agents, Inference &amp; Developer Tools · Gurgaon, IN ·</span
+            >Nishant Luhera · Systems Engineer · Co-Founder, MershLab · Founder,
+            Verticta · AI Agents, Inference &amp; Developer Tools · Gurgaon, IN
+            ·</span
           >
           <span
-            >Nishant Luhera · Systems Engineer · Co-Founder, MershLab · AI
-            Agents, Inference &amp; Developer Tools · Gurgaon, IN ·</span
+            >Nishant Luhera · Systems Engineer · Co-Founder, MershLab · Founder,
+            Verticta · AI Agents, Inference &amp; Developer Tools · Gurgaon, IN
+            ·</span
           >
         </div>
       </div>
