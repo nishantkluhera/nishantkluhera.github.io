@@ -90,7 +90,6 @@ body {
   letter-spacing: -0.004em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
   position: relative;
   transition:
     background-color 0.4s var(--ease),
@@ -470,6 +469,36 @@ code {
 
 .flyer-left {
   min-width: 0;
+}
+
+/* The cover's closing rule: issue ephemera, set like a real zine spine */
+.spine-strip {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.3rem;
+  margin-top: 1.6rem;
+  padding-top: 0.85rem;
+  border-top: 3px solid var(--ink);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.spine-strip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.spine-strip span + span::before {
+  content: '\25C6';
+  color: var(--pink-ink);
+  font-size: 0.44rem;
 }
 
 /* Die-cut issue sticker */
@@ -891,12 +920,12 @@ code {
 
 .plate::before {
   color: var(--cyan);
-  transform: translate(-4px, 3px);
+  transform: translate(-0.055em, 0.032em);
 }
 
 .plate::after {
   color: var(--pink);
-  transform: translate(4px, -3px);
+  transform: translate(0.055em, -0.032em);
 }
 
 .spread-head .scribble {
@@ -1358,6 +1387,40 @@ code {
   box-shadow: 4px 4px 0 var(--ink);
 }
 
+/* Stencil tags are sprayed on at slightly wrong angles */
+.skill-badge:nth-child(3n) {
+  transform: rotate(-1.3deg);
+}
+
+.skill-badge:nth-child(4n) {
+  transform: rotate(1.1deg);
+}
+
+.skill-badge:nth-child(5n) {
+  transform: rotate(-0.6deg);
+}
+
+@media (min-width: 900px) {
+  .skills-grid {
+    gap: 0.9rem 0;
+  }
+
+  .skills-grid .skill-category-card {
+    position: relative;
+    margin: 0 -0.25rem;
+    padding-left: 1.9rem;
+    padding-right: 1.9rem;
+  }
+
+  .skills-grid .skill-category-card:nth-child(2n) {
+    margin-top: 1.3rem;
+  }
+
+  .skills-grid .skill-category-card:hover {
+    z-index: 20;
+  }
+}
+
 .skill-category-card:nth-child(2n) {
   transform: rotate(-0.4deg);
 }
@@ -1701,14 +1764,36 @@ code {
   box-shadow: 4px 4px 0 var(--ink);
 }
 
+@media (min-width: 760px) {
+  .stats-grid .stats-card:nth-child(2n) {
+    transform: rotate(0.7deg);
+    margin-top: 0.9rem;
+  }
+
+  .stats-grid .stats-card:nth-child(2n + 1) {
+    transform: rotate(-0.5deg);
+  }
+}
+
+/* The Codeforces and LeetCode cards arrive as dark screenshots. Instead of
+   letting them fight the paper, mount them like a print pasted into the zine:
+   white matte, ink edge, offset shadow, a degree off square. */
 .stats-content {
-  margin-top: 0.7rem;
-  padding-top: 0.6rem;
-  border-top: 2px dashed var(--line);
+  margin-top: 0.8rem;
+  padding: 7px 7px 5px;
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  transform: rotate(-0.7deg);
+}
+
+.stats-card:nth-child(2n) .stats-content {
+  transform: rotate(0.8deg);
 }
 
 .stats-content img {
   width: 100%;
+  display: block;
 }
 
 .stats-fallback {
@@ -1833,6 +1918,31 @@ code {
 .backpage a {
   color: var(--yellow);
   border-bottom: 2px solid var(--yellow);
+}
+
+/* Outline wordmark bleeding across the ink block, so the back page belongs to
+   the same sheet as everything above it. */
+.backpage .container {
+  position: relative;
+  z-index: 1;
+}
+
+.backpage::after {
+  content: 'KERNEL PANIC';
+  position: absolute;
+  right: 0;
+  bottom: -0.4rem;
+  z-index: 0;
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 9vw, 6.5rem);
+  line-height: 0.78;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
+  opacity: 0.24;
+  pointer-events: none;
+  user-select: none;
 }
 
 .backpage-grid {
@@ -2041,8 +2151,21 @@ code {
 /* Per-letter entrance on the masthead */
 .ransom i {
   animation: chip-drop 0.5s var(--ease) backwards;
-  animation-delay: calc(var(--o, 0) * 40ms);
 }
+
+/* Letters drop one at a time. The old calc() read a --o that was never set,
+   so every chip landed together. */
+.ransom .word:nth-child(1) i:nth-child(1) { animation-delay: 0.04s; }
+.ransom .word:nth-child(1) i:nth-child(2) { animation-delay: 0.08s; }
+.ransom .word:nth-child(1) i:nth-child(3) { animation-delay: 0.12s; }
+.ransom .word:nth-child(1) i:nth-child(4) { animation-delay: 0.16s; }
+.ransom .word:nth-child(1) i:nth-child(5) { animation-delay: 0.2s; }
+.ransom .word:nth-child(1) i:nth-child(6) { animation-delay: 0.24s; }
+.ransom .word:nth-child(2) i:nth-child(1) { animation-delay: 0.28s; }
+.ransom .word:nth-child(2) i:nth-child(2) { animation-delay: 0.32s; }
+.ransom .word:nth-child(2) i:nth-child(3) { animation-delay: 0.36s; }
+.ransom .word:nth-child(2) i:nth-child(4) { animation-delay: 0.4s; }
+.ransom .word:nth-child(2) i:nth-child(5) { animation-delay: 0.44s; }
 
 @keyframes chip-drop {
   from {
@@ -2169,6 +2292,46 @@ code {
 
 .night .ghost {
   opacity: 0.45;
+}
+
+/* Seven identical ghosts reads as a texture, not a decision. Alternate the
+   anchor, the lean and the weight so each spread is set slightly differently. */
+#about .ghost {
+  left: -0.4rem;
+  right: auto;
+  transform: rotate(1.6deg);
+  font-size: clamp(3.4rem, 15vw, 12.5rem);
+}
+
+#experience .ghost {
+  left: -0.4rem;
+  right: auto;
+  transform: rotate(-1.2deg);
+  -webkit-text-stroke-width: 2px;
+}
+
+#projects .ghost {
+  transform: rotate(2.1deg);
+  opacity: 0.75;
+}
+
+#skills .ghost {
+  left: -0.4rem;
+  right: auto;
+  transform: rotate(-2.6deg);
+  font-size: clamp(3rem, 13vw, 10rem);
+}
+
+#stats .ghost {
+  transform: rotate(1.1deg);
+  -webkit-text-stroke-width: 2px;
+}
+
+#contact .ghost {
+  left: -0.4rem;
+  right: auto;
+  transform: rotate(-1.4deg);
+  font-size: clamp(3.4rem, 15vw, 12.5rem);
 }
 
 /* Section furniture crosses the cut line above it */
@@ -2318,8 +2481,13 @@ code {
   .cutline,
   .scissors,
   .ghost,
-  .backpage-stamp {
+  .backpage-stamp,
+  .spine-strip {
     display: none !important;
+  }
+
+  .backpage::after {
+    display: none;
   }
 
   .taped::after {
