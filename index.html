@@ -647,7 +647,7 @@
       </section>
 
       <!-- =========================== 02 · CENTERFOLD =========================== -->
-      <section id="essay" class="spread reveal" aria-labelledby="fold-title">
+      <section id="essay" class="spread reveal bleed" aria-labelledby="fold-title">
         <div class="cutline" aria-hidden="true"><span>cut here</span></div>
 
         <span class="ghost" aria-hidden="true">FOLD</span>
@@ -705,10 +705,6 @@
               size will not fit. Small models gain less. A library tells you
               what is possible; only the source tells you what it costs.
             </p>
-            <p class="fold-marginalia" aria-hidden="true">
-            the eager CPU fallback is the least interesting code in the repo, and the
-            reason any of these numbers exist
-          </p>
           <p class="footnote">
               <strong>Footnote.</strong> Kernel figures via
               <code>triton.testing.do_bench</code>, coalesced
@@ -718,6 +714,10 @@
             </p>
           </div>
 
+            <p class="fold-marginalia" aria-hidden="true">
+              the eager CPU fallback is the least interesting code in the repo, and
+              the reason any of these numbers exist
+            </p>
           <span class="staple" aria-hidden="true"></span>
           <span class="staple s2" aria-hidden="true"></span>
         </div>

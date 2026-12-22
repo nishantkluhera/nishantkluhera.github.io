@@ -2347,7 +2347,10 @@ code {
 .ghost {
   position: absolute;
   top: -0.16em;
-  right: -0.5rem;
+  /* The spread box now spans the full width, so a negative right edge pokes
+     past the viewport. The inset also absorbs the extra width the -2.2deg
+     rotation adds to the bounding box. */
+  right: 0.3rem;
   z-index: -1;
   font-family: var(--display);
   font-size: clamp(3.4rem, 13vw, 11rem);
@@ -2370,15 +2373,11 @@ code {
 /* Seven identical ghosts reads as a texture, not a decision. Alternate the
    anchor, the lean and the weight so each spread is set slightly differently. */
 #about .ghost {
-  left: -0.4rem;
-  right: auto;
   transform: rotate(1.6deg);
   font-size: clamp(3.4rem, 15vw, 12.5rem);
 }
 
 #experience .ghost {
-  left: -0.4rem;
-  right: auto;
   transform: rotate(-1.2deg);
   -webkit-text-stroke-width: 2px;
 }
@@ -2389,8 +2388,6 @@ code {
 }
 
 #skills .ghost {
-  left: -0.4rem;
-  right: auto;
   transform: rotate(-2.6deg);
   font-size: clamp(3rem, 13vw, 10rem);
 }
@@ -2401,8 +2398,6 @@ code {
 }
 
 #contact .ghost {
-  left: -0.4rem;
-  right: auto;
   transform: rotate(-1.4deg);
   font-size: clamp(3.4rem, 15vw, 12.5rem);
 }
@@ -2650,6 +2645,247 @@ code {
 @keyframes marquee {
   to {
     transform: translateX(-50%);
+  }
+}
+
+/* ===================================================== structure, not paint ==
+   The page was one centred column of eight identical card grids wearing a zine
+   skin. Here the sheet owns its own margins so a spread can break out of the
+   column, and the spreads stop sharing a construction. */
+
+main.container {
+  max-width: none;
+  padding: 0;
+}
+
+.flyer,
+.spread {
+  max-width: 74rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* A pull-out is not in the column at all. */
+.flyer.bleed,
+.spread.bleed {
+  max-width: none;
+  padding-inline: 0;
+}
+
+.spread.bleed > .spread-head,
+.spread.bleed > .cutline {
+  padding-inline: var(--gutter);
+}
+
+.spread.bleed > .ghost {
+  right: var(--gutter);
+}
+
+/* ---------------------------------------------------------------- heads -- */
+/* One head arrangement repeated eight times is the thing that read as a
+   template. Four of these are now built differently from the rest. */
+#about .spread-head {
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+}
+
+#about .spread-head .scribble {
+  margin: 0 auto 0 0;
+  text-align: right;
+}
+
+#skills .spread-head {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+#skills .spread-head .scribble {
+  margin: 0;
+}
+
+#contact .spread-head {
+  margin-bottom: 0.4rem;
+}
+
+#answers .spread-head .scribble {
+  display: none;
+}
+
+/* Wide sheets only: let some ghosts start from the left margin. */
+@media (min-width: 1280px) {
+  #about .ghost,
+  #experience .ghost,
+  #skills .ghost,
+  #contact .ghost {
+    left: -0.4rem;
+    right: auto;
+  }
+}
+
+/* ------------------------------------------------------------ centerfold -- */
+/* Numbers scattered on the sheet like cut-outs, not a four-up grid. */
+.spread.bleed .fold {
+  padding-inline: clamp(1.4rem, 5vw, 4.5rem);
+}
+
+@media (min-width: 900px) {
+  .fold-chips {
+    position: relative;
+    display: block;
+    height: 15.5rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .fold-chips .chip-big {
+    position: absolute;
+    width: max-content;
+    margin: 0;
+  }
+
+  .fold-chips .chip-big:nth-child(1) {
+    top: 0;
+    left: 1%;
+    transform: rotate(-2.2deg);
+    z-index: 3;
+  }
+
+  .fold-chips .chip-big:nth-child(2) {
+    top: 5rem;
+    left: 23%;
+    transform: rotate(2.6deg);
+    z-index: 4;
+  }
+
+  .fold-chips .chip-big:nth-child(3) {
+    top: 0.8rem;
+    left: 50%;
+    transform: rotate(-1.4deg);
+    z-index: 2;
+  }
+
+  .fold-chips .chip-big:nth-child(4) {
+    top: 6.2rem;
+    left: 71%;
+    transform: rotate(3.2deg);
+    z-index: 5;
+  }
+}
+
+/* ---------------------------------------------------------------- builds -- */
+/* 4/2 then 2/4 on a six-column sheet: unequal columns, not a card row. */
+@media (min-width: 900px) {
+  .builds {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.5rem 1.6rem;
+  }
+
+  .builds .build {
+    margin: 0;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .builds .build:nth-child(1) {
+    grid-column: span 4;
+    margin-top: 0;
+  }
+
+  .builds .build:nth-child(2) {
+    grid-column: span 2;
+    margin-top: 3.2rem;
+    transform: rotate(0.9deg);
+  }
+
+  .builds .build:nth-child(3) {
+    grid-column: span 2;
+    margin-top: -1.6rem;
+    transform: rotate(-0.7deg);
+  }
+
+  .builds .build:nth-child(4) {
+    grid-column: span 4;
+    margin-top: 1.2rem;
+    transform: rotate(0.4deg);
+  }
+
+  .builds .build.wide {
+    grid-column: 1 / -1;
+    margin-top: 1.4rem;
+  }
+}
+
+/* -------------------------------------------------------------- stencils -- */
+/* A wall of tags flowing in columns, not five bordered cards. */
+.skills-grid {
+  display: block;
+  columns: 1;
+  column-gap: 1.6rem;
+}
+
+@media (min-width: 700px) {
+  .skills-grid {
+    columns: 2;
+  }
+}
+
+@media (min-width: 1150px) {
+  .skills-grid {
+    columns: 3;
+  }
+}
+
+.skills-grid .skill-category-card {
+  break-inside: avoid;
+  background: none;
+  border: none;
+  box-shadow: none;
+  margin: 0 0 1.3rem;
+  padding: 0;
+  transform: none;
+}
+
+.skills-grid .skill-category-card:hover {
+  transform: none;
+}
+
+.skill-category-title {
+  transform: none;
+  margin-bottom: 0.55rem;
+}
+
+/* --------------------------------------------------------------- answers -- */
+/* Plain two-column reading, no cards. */
+.answer {
+  border-left: none;
+  border-top: 2px dotted var(--line);
+  padding: 0.7rem 0 0;
+}
+
+.answer dt::before {
+  content: 'Q. ';
+  font-family: var(--mono);
+  font-size: 0.7em;
+  letter-spacing: 0.08em;
+  color: var(--pink-ink);
+  vertical-align: 0.12em;
+}
+
+/* ------------------------------------------------------------- clippings -- */
+/* Uneven scale and lean so the group reads as clippings, not a row. */
+@media (min-width: 900px) {
+  .clippings .clip:nth-child(2) {
+    transform: rotate(-1.4deg) scale(0.98);
+  }
+
+  .clippings .clip:nth-child(3) {
+    transform: rotate(1.7deg);
+    margin-top: 1.6rem;
+  }
+
+  .clippings .clip:nth-child(4) {
+    transform: rotate(-0.9deg);
+    margin-top: -0.8rem;
   }
 }
 
